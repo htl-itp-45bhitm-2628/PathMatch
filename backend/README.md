@@ -1,34 +1,54 @@
 # Backend (Java, Quarkus)
 
-Hier kommt das Quarkus-Projekt hin (REST-API, Matching-Algorithmus, Anbindung an MySQL).
+REST-API, Matching-Algorithmus und Anbindung an MySQL.
 
-**Stand:** Nur die Ordnerstruktur. Das Quarkus-Projekt selbst (`pom.xml`, `application.properties`, Java-Klassen)
-ist noch nicht angelegt.
+**Stand:** Quarkus-Projekt mit Schulliste (Datenbank → REST). Nicht enthalten sind noch Registrierung/Login,
+Profil und Matching.
 
-## Geplante Pakete (`src/main/java/at/htl/pathmatch/`)
+## Starten
 
-| Paket | Inhalt |
-|---|---|
-| `entity` | JPA-Entities (Tabellen) |
-| `repository` | Datenzugriff (Panache-Repositories) |
-| `dto` | Objekte, die die REST-API ein- und ausgibt |
-| `service` | Geschäftslogik (Profil, Favoriten, Angebote, …) |
-| `resource` | REST-Endpunkte |
-| `matching` | Matching-Algorithmus (Profil gegen Angebote) |
-| `importer` | Einlesen von Daten, z. B. die Schulliste aus `schulen_ooe.xml` |
-| `security` | Registrierung, Login, E-Mail-Bestätigung |
-
-Tests liegen unter `src/test/java/at/htl/pathmatch/` mit derselben Paketstruktur.
-
-## Quarkus-Projekt anlegen
-
-`quarkus create app` legt immer einen neuen Ordner an und bricht ab, wenn der Zielordner schon existiert.
-Darum das Projekt in einem leeren Ordner generieren und den Inhalt danach hier hineinkopieren (die vorhandenen
-Ordner bleiben dabei bestehen):
+Voraussetzungen: Java 21 und Maven (oder die [Quarkus-CLI](https://quarkus.io/guides/cli-tooling)); die Datenbank muss laufen.
 
 ```bash
-quarkus create app at.htl:pathmatch --extension=rest-jackson,hibernate-orm-panache,jdbc-mysql --output-directory=/tmp/pm
-cp -R /tmp/pm/pathmatch/. backend/
+./start-containers.sh        # im Hauptordner: Datenbank + phpMyAdmin + Frontend
+cd backend
+quarkus dev                  # oder: mvn quarkus:dev
 ```
 
-Die Extensions und der Paketname (`at.htl.pathmatch`) sind ein Vorschlag und lassen sich ändern.
+Dev-UI: http://localhost:8080/q/dev/ · Test: http://localhost:8080/api/schulen
+
+Alternative ohne lokales Java: `./start-containers.sh full` baut und startet das Backend als Container.
+
+## REST-Endpunkte
+
+| Endpunkt | Ergebnis |
+|---|---|
+| `GET /api/schulen` | Alle Schulen mit ihren Zweigen (JSON) |
+| `GET /api/schulen?q=leonding` | Suche in Name und Ort |
+| `GET /api/schulen?schultyp=Technische` | Nur ein Schultyp |
+| `GET /api/schulen/schultypen` | Alle Schultypen |
+| `GET /api/schulen/410427` | Eine Schule über die Schulkennzahl (404, wenn es sie nicht gibt) |
+
+## Aufbau (`src/main/java/at/htl/pathmatch/`)
+
+| Paket | Inhalt | Schon vorhanden |
+|---|---|---|
+| `entity` | JPA-Entities (Tabellen) | `Schule`, `Zweig` |
+| `repository` | Datenzugriff (Panache-Repositories) | `SchuleRepository` |
+| `dto` | Objekte, die die REST-API ausgibt | `SchuleDto`, `ZweigDto` |
+| `service` | Geschäftslogik | `SchuleService` |
+| `resource` | REST-Endpunkte | `SchuleResource` |
+| `matching` | Matching-Algorithmus | – |
+| `importer` | Einlesen von Daten | – (Schulen kommen aktuell über `database/seed/`) |
+| `security` | Registrierung, Login, E-Mail-Bestätigung | – |
+
+Die Datenbank-Verbindung steht in `src/main/resources/application.properties`. Die Tabellen legt **nicht** Hibernate an,
+sondern die SQL-Skripte in `database/schema/` (`quarkus.hibernate-orm.database.generation=none`). Ändert sich eine Tabelle,
+müssen SQL-Skript und Entity zusammen angepasst werden.
+
+Tests kommen nach `src/test/java/at/htl/pathmatch/` (gleiche Paketstruktur).
+
+## Noch nicht getestet
+
+Das Projekt konnte in der Umgebung, in der es geschrieben wurde, nicht gebaut werden (kein Zugriff auf Maven Central).
+Es ist auf Syntaxfehler geprüft, aber `mvn package` und der Start gegen die echte MySQL-Datenbank stehen noch aus.

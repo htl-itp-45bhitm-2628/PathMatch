@@ -72,7 +72,7 @@ services:
     container_name: pathmatch-backend
     environment:
       # Quarkus liest diese Umgebungsvariablen und überschreibt damit application.properties
-      QUARKUS_DATASOURCE_JDBC_URL: jdbc:mysql://db_server:3306/${MYSQL_DATABASE:-pathmatch}
+      QUARKUS_DATASOURCE_JDBC_URL: jdbc:mysql://db_server:3306/${MYSQL_DATABASE:-pathmatch}?allowPublicKeyRetrieval=true
       QUARKUS_DATASOURCE_USERNAME: ${MYSQL_USER:-pathmatch}
       QUARKUS_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD:-pathmatch}
       # Java-Debugger (statt Xdebug): in der IDE per "Remote JVM Debug" auf Port 5005 verbinden

@@ -1,1 +1,23 @@
+# macOS
 .DS_Store
+
+# Java / Maven / Quarkus
+target/
+*.class
+*.log
+.quarkus/
+quarkus.log
+dependency-reduced-pom.xml
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.project
+.classpath
+.settings/
+
+# Zugangsdaten und lokale Daten (nicht ins Git)
+.env
+*.env.local
+docker/mysql/data/

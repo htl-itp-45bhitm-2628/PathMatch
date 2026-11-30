@@ -36,15 +36,13 @@ cp .env.example .env            # einmalig, Passwörter anpassen
 ## Arbeiten mit Quarkus
 
 **Variante A: Backend lokal mit `quarkus dev` (zum Entwickeln empfohlen).** Live-Reload und Debugger funktionieren ohne Umweg.
-Nur Datenbank und Frontend laufen in Docker (`./start-containers.sh`). Im Backend in `application.properties`:
+Nur Datenbank und Frontend laufen in Docker (`./start-containers.sh`). Die Standardwerte in
+`backend/src/main/resources/application.properties` passen schon zu dieser Umgebung (`localhost:3306`, Benutzer `pathmatch`).
 
-```properties
-quarkus.datasource.db-kind=mysql
-quarkus.datasource.jdbc.url=jdbc:mysql://localhost:3306/pathmatch
-quarkus.datasource.username=pathmatch
-quarkus.datasource.password=pathmatch
-quarkus.http.cors.enabled=true
-quarkus.http.cors.origins=http://localhost:3000
+```bash
+cd backend
+quarkus dev          # oder ohne Quarkus-CLI:  mvn quarkus:dev
+# Test: http://localhost:8080/api/schulen
 ```
 
 **Variante B: alles in Docker** (`./start-containers.sh full`), z. B. zum Testen des Gesamtsystems. Hier setzt die

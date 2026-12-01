@@ -11,15 +11,18 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OrderColumn;
 import jakarta.persistence.Table;
 import org.hibernate.annotations.BatchSize;
 
-import java.util.HashSet;
-import java.util.Set;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Ein Zweig (Fachrichtung) einer Schule (Tabelle {@code zweig}),
  * z. B. "Informatik – Smart Cyber Systems" an der HTL Leonding.
+ * Bei einer Hochschule ist es ein Studium, z. B. "Informatik" an der JKU Linz
+ * (Diplomstudien enden auf "(Diplom)", alle anderen sind Bachelorstudien; Schulstufen sind leer).
  */
 @Entity
 @Table(name = "zweig")
@@ -44,10 +47,14 @@ public class Zweig extends PanacheEntityBase {
     @Column(name = "schulstufe_bis")
     public Integer schulstufeBis;
 
-    /** Themengebiete (Schlüssel wie im Frontend: prog, design, tech, biz, sci, lang) – Tabelle {@code zweig_thema}. */
+    /**
+     * Themengebiete (Schlüssel wie im Frontend: prog, design, tech, biz, sci, lang) – Tabelle {@code zweig_thema}.
+     * Die Reihenfolge zählt (Spalte {@code reihenfolge}): Das erste Themengebiet ist im Frontend vorausgewählt.
+     */
     @ElementCollection(fetch = FetchType.LAZY)
     @CollectionTable(name = "zweig_thema", joinColumns = @JoinColumn(name = "zweig_id"))
+    @OrderColumn(name = "reihenfolge")
     @Column(name = "thema", nullable = false)
     @BatchSize(size = 100)
-    public Set<String> themen = new HashSet<>();
+    public List<String> themen = new ArrayList<>();
 }

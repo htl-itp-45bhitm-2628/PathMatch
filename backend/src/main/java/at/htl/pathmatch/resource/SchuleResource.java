@@ -1,8 +1,10 @@
 package at.htl.pathmatch.resource;
 
 import at.htl.pathmatch.dto.SchuleDto;
+import at.htl.pathmatch.entity.Kategorie;
 import at.htl.pathmatch.service.SchuleService;
 import jakarta.inject.Inject;
+import jakarta.ws.rs.BadRequestException;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.NotFoundException;
 import jakarta.ws.rs.Path;
@@ -14,14 +16,16 @@ import jakarta.ws.rs.core.MediaType;
 import java.util.List;
 
 /**
- * Schulliste für das Frontend.
+ * Schulliste (Schulen und Hochschulen) für das Frontend.
  *
  * <pre>
- * GET /api/schulen                       alle Schulen mit Zweigen
- * GET /api/schulen?q=leonding            Suche in Name und Ort
- * GET /api/schulen?schultyp=Technische   nur ein Schultyp
- * GET /api/schulen/schultypen            Liste aller Schultypen
- * GET /api/schulen/410427                eine Schule (Schulkennzahl)
+ * GET /api/schulen                         alle Schulen und Hochschulen mit Zweigen bzw. Studien
+ * GET /api/schulen?kategorie=schule        nur Schulen
+ * GET /api/schulen?kategorie=hochschule    nur Hochschulen (gleich wie GET /api/hochschulen)
+ * GET /api/schulen?q=leonding              Suche in Name und Ort
+ * GET /api/schulen?schultyp=Technische     nur ein Schultyp
+ * GET /api/schulen/schultypen              Liste aller Schultypen (auch mit ?kategorie=…)
+ * GET /api/schulen/410427                  eine Schule (Schulkennzahl) oder Hochschule (z. B. HS402)
  * </pre>
  */
 @Path("/api/schulen")
@@ -32,14 +36,16 @@ public class SchuleResource {
     SchuleService service;
 
     @GET
-    public List<SchuleDto> liste(@QueryParam("q") String text, @QueryParam("schultyp") String schultyp) {
-        return service.suche(text, schultyp);
+    public List<SchuleDto> liste(@QueryParam("q") String text,
+                                 @QueryParam("schultyp") String schultyp,
+                                 @QueryParam("kategorie") String kategorie) {
+        return service.suche(text, schultyp, kategorieOderNull(kategorie));
     }
 
     @GET
     @Path("/schultypen")
-    public List<String> schultypen() {
-        return service.schultypen();
+    public List<String> schultypen(@QueryParam("kategorie") String kategorie) {
+        return service.schultypen(kategorieOderNull(kategorie));
     }
 
     @GET
@@ -47,5 +53,14 @@ public class SchuleResource {
     public SchuleDto eine(@PathParam("skz") String skz) {
         return service.findeNachSkz(skz)
                 .orElseThrow(() -> new NotFoundException("Keine Schule mit der Schulkennzahl " + skz));
+    }
+
+    /** Leer = keine Einschränkung, unbekannter Wert = 400 (statt still alles zu liefern). */
+    static Kategorie kategorieOderNull(String text) {
+        if (text == null || text.isBlank()) {
+            return null;
+        }
+        return Kategorie.parse(text).orElseThrow(() ->
+                new BadRequestException("Unbekannte Kategorie '" + text + "'. Erlaubt: schule, hochschule"));
     }
 }

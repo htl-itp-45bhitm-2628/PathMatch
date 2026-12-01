@@ -57,6 +57,8 @@ services:
     container_name: pathmatch-frontend
     volumes:
       - ./frontend:/usr/share/nginx/html:ro
+      # Kein Browser-Cache für Frontend-Dateien (sonst bleibt nach Änderungen eine alte script.js hängen)
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
     ports:
       - "3000:80"
     networks:

@@ -2,8 +2,8 @@
 
 REST-API, Matching-Algorithmus und Anbindung an MySQL.
 
-**Stand:** Quarkus-Projekt mit Schulliste (Datenbank → REST). Nicht enthalten sind noch Registrierung/Login,
-Profil und Matching.
+**Stand:** Quarkus-Projekt mit Schul- und Hochschulliste (Datenbank → REST), das Frontend lädt sie über `GET /api/schulen`.
+Nicht enthalten sind noch Registrierung/Login, Profil und Matching.
 
 ## Starten
 
@@ -23,23 +23,31 @@ Alternative ohne lokales Java: `./start-containers.sh full` baut und startet das
 
 | Endpunkt | Ergebnis |
 |---|---|
-| `GET /api/schulen` | Alle Schulen mit ihren Zweigen (JSON) |
+| `GET /api/schulen` | Alle Schulen **und Hochschulen** mit ihren Zweigen bzw. Studien (JSON). Das Frontend nutzt diesen Endpunkt. |
+| `GET /api/schulen?kategorie=schule` | Nur Schulen (`kategorie=hochschule`: nur Hochschulen, unbekannter Wert: 400) |
 | `GET /api/schulen?q=leonding` | Suche in Name und Ort |
 | `GET /api/schulen?schultyp=Technische` | Nur ein Schultyp |
-| `GET /api/schulen/schultypen` | Alle Schultypen |
-| `GET /api/schulen/410427` | Eine Schule über die Schulkennzahl (404, wenn es sie nicht gibt) |
+| `GET /api/schulen/schultypen` | Alle Schultypen (auch mit `?kategorie=…`) |
+| `GET /api/schulen/410427` | Eine Schule über die Schulkennzahl bzw. eine Hochschule über ihre ID, z. B. `HS402` (404, wenn es sie nicht gibt) |
+| `GET /api/hochschulen` | Kurzform für `?kategorie=hochschule`, auch mit `?q=` und `?schultyp=` |
+| `GET /api/hochschulen/typen` | Alle Hochschultypen (Universität, Fachhochschule, …) |
+| `GET /api/hochschulen/HS402` | Eine Hochschule (404 auch, wenn die ID eine Schule ist) |
+
+Jeder Eintrag hat das Feld `kategorie` (`SCHULE` oder `HOCHSCHULE`). Bei Hochschulen sind die `zweige` Studien
+(Bachelor, Diplomstudien enden auf „(Diplom)“), `schulstufeVon`/`schulstufeBis` sind dort immer `null`.
+`themen` kommen in der Reihenfolge aus der XML (das erste Themengebiet wählt das Frontend bei den Kenntnissen vor).
 
 ## Aufbau (`src/main/java/at/htl/pathmatch/`)
 
 | Paket | Inhalt | Schon vorhanden |
 |---|---|---|
-| `entity` | JPA-Entities (Tabellen) | `Schule`, `Zweig` |
+| `entity` | JPA-Entities (Tabellen) | `Schule`, `Zweig`, `Kategorie` (Enum) |
 | `repository` | Datenzugriff (Panache-Repositories) | `SchuleRepository` |
 | `dto` | Objekte, die die REST-API ausgibt | `SchuleDto`, `ZweigDto` |
-| `service` | Geschäftslogik | `SchuleService` |
-| `resource` | REST-Endpunkte | `SchuleResource` |
+| `service` | Geschäftslogik | `SchuleService`, `DatenbankCheck` (prüft beim Start, ob die Datenbank zum Code passt) |
+| `resource` | REST-Endpunkte | `SchuleResource`, `HochschuleResource` |
 | `matching` | Matching-Algorithmus | – |
-| `importer` | Einlesen von Daten | – (Schulen kommen aktuell über `database/seed/`) |
+| `importer` | Einlesen von Daten | – (Schulen und Hochschulen kommen aktuell über `database/seed/`) |
 | `security` | Registrierung, Login, E-Mail-Bestätigung | – |
 
 Die Datenbank-Verbindung steht in `src/main/resources/application.properties`. Die Tabellen legt **nicht** Hibernate an,
@@ -48,7 +56,17 @@ müssen SQL-Skript und Entity zusammen angepasst werden.
 
 Tests kommen nach `src/test/java/at/htl/pathmatch/` (gleiche Paketstruktur).
 
-## Noch nicht getestet
+## Nach dem Update auf Hochschulen
 
-Das Projekt konnte in der Umgebung, in der es geschrieben wurde, nicht gebaut werden (kein Zugriff auf Maven Central).
-Es ist auf Syntaxfehler geprüft, aber `mvn package` und der Start gegen die echte MySQL-Datenbank stehen noch aus.
+Die Tabellen haben neue Spalten (`schule.kategorie`, `zweig_thema.reihenfolge`). Eine bestehende Datenbank muss deshalb
+einmal neu aufgebaut werden, sonst schlägt `GET /api/schulen` mit einem SQL-Fehler fehl:
+
+```bash
+./reset-database.sh         # im Projektordner; löscht die Datenbank-Daten und baut sie neu auf
+```
+
+Beim Start schreibt das Backend ins Log, ob die Datenbank passt: `Datenbank: 213 Schulen und 77 Hochschulen.`
+Steht dort stattdessen `Datenbank passt nicht zum Backend …`, ist sie noch vom alten Stand.
+
+Die Hochschul-Änderungen wurden ohne Maven gegen Platzhalter der Quarkus-APIs kompiliert (kein Zugriff auf Maven Central).
+`mvn package` und ein Aufruf gegen die echte MySQL-Datenbank stehen noch aus. Test: `http://localhost:8080/api/hochschulen/HS402`.

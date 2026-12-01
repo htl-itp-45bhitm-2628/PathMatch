@@ -541,6 +541,10 @@ textarea.input { min-height: 160px; resize: vertical; line-height: 1.55; }
 .combo-name { font-weight: 700; color: var(--navy); }
 .combo-meta { font-size: 0.8125rem; color: var(--muted); }
 .combo-note { padding: 10px 12px; font-size: 0.875rem; color: var(--muted); }
+/* Umschalter Schule / Hochschule über dem Suchfeld (nutzt die .tab-Buttons der Favoriten) */
+.kind-tabs .tab { min-height: 44px; }
+.kind-tabs .tab .i { width: 18px; height: 18px; }
+
 .school-card {
   display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
   margin-top: 6px; padding: 16px 18px;

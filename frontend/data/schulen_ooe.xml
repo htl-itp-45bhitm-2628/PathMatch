@@ -7,6 +7,8 @@
   Die Felder zur Schulleitung (Amtstitel bis AkadTitel2) liest der Prototyp nicht ein.
 
   Änderungen gegenüber schoolguide.xml:
+    - Pädagogische Hochschule Oberösterreich (401660) und Private Pädagogische Hochschule der Diözese Linz
+      (401670) entfernt: sie stehen mit ihren Studien in hochschulen_oesterreich.xml (HS408, HS409).
     - Schultyp "-" (landwirtschaftliche Schulen, HBLA Elmberg, HLBLA St. Florian) wurde zu "Land- und forstwirtschaftliche".
     - Doppelte Präfixe in Webseiten (z. B. "http://https://") wurden bereinigt.
 
@@ -2117,45 +2119,7 @@
     </Zweige>
   </Schuldaten>
 
-  <Schuldaten>
-    <SKZ>401660</SKZ>
-    <Schule>Pädagogische Hochschule Oberösterreich</Schule>
-    <Straße>Kaplanhofstraße 40</Straße>
-    <PLZ>4020</PLZ>
-    <Ort>Linz</Ort>
-    <Telefon>0732 74 70-0</Telefon>
-    <Fax>0732 74 70-3090</Fax>
-    <E-Mail>personalabteilung@ph-ooe.at</E-Mail>
-    <Webseite>https://ph-ooe.at</Webseite>
-    <Amtstitel/>
-    <Anrede/>
-    <Nachname/>
-    <Vorname/>
-    <AkadTitel1/>
-    <Berufstitel/>
-    <AkadTitel2/>
-    <Schultyp>Lehrerbildende mittlere und höhere Schulen</Schultyp>
-  </Schuldaten>
 
-  <Schuldaten>
-    <SKZ>401670</SKZ>
-    <Schule>Private Pädagogische Hochschule der Diözese Linz</Schule>
-    <Straße>Salesianumweg 3</Straße>
-    <PLZ>4020</PLZ>
-    <Ort>Linz</Ort>
-    <Telefon>0732 772 666</Telefon>
-    <Fax/>
-    <E-Mail>office@ph-linz.at</E-Mail>
-    <Webseite>https://www.phdl.at</Webseite>
-    <Amtstitel/>
-    <Anrede/>
-    <Nachname/>
-    <Vorname/>
-    <AkadTitel1/>
-    <Berufstitel/>
-    <AkadTitel2/>
-    <Schultyp>Sonstige</Schultyp>
-  </Schuldaten>
 
   <Schuldaten>
     <SKZ>401689</SKZ>

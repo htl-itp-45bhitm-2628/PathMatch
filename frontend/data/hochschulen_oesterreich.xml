@@ -1,0 +1,4856 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  PathMatch – Hochschulverzeichnis Österreich (Universitäten, Privatuniversitäten/-hochschulen,
+  Fachhochschulen, Pädagogische Hochschulen)
+
+  Aufbau wie schulen.xml. Eine <Schuldaten>-Einheit = eine Hochschule.
+  Pflichtfelder pro Hochschule:  SKZ (eindeutig), Schule, Schultyp
+  Die Felder zur Leitung (Amtstitel bis AkadTitel2) und Fax sind leer; der Prototyp liest sie nicht ein.
+
+  Auswahl der Hochschulen: Liste der Hochschulen auf oesterreich.gv.at (Stand 13.08.2025):
+    23 öffentliche Universitäten, 19 Privatuniversitäten/Privathochschulen, 21 Fachhochschulen,
+    14 Pädagogische Hochschulen = 77 Einträge.
+
+  <SKZ>: Hochschulen haben keine Schulkennzahl. Eigene, eindeutige ID:
+    "HS" + Bundesland-Nummer + laufende Nummer, z. B. HS901 = erste Hochschule in Wien.
+    1 Burgenland, 2 Kärnten, 3 Niederösterreich, 4 Oberösterreich, 5 Salzburg,
+    6 Steiermark, 7 Tirol, 8 Vorarlberg, 9 Wien.
+    Innerhalb eines Bundeslands sortiert nach Hochschultyp, dann nach Name.
+
+  <Schultyp>: Universität | Privatuniversität | Privathochschule | Fachhochschule |
+              Pädagogische Hochschule | Private Pädagogische Hochschule
+
+  Stammdaten (Adresse, Telefon, E-Mail, Webseite): OeAD "Study in Austria – Higher Education Institutions",
+  ergänzt aus den Websites der Hochschulen. Bei mehreren Standorten steht der Hauptsitz bzw. die zentrale
+  Adresse. Felder ohne gefundene Angabe bleiben leer.
+
+  <Zweige>: Bachelor- und Diplomstudien sowie Lehramtsstudien (Bachelor), KEINE Master- und Doktoratsstudien.
+    - Diplomstudien sind mit "(Diplom)" gekennzeichnet; alle anderen Zweige sind Bachelorstudien.
+    - Lehramt Sekundarstufe: alle Unterrichtsfächer als ein Zweig zusammengefasst.
+    - Musik- und Kunstuniversitäten: einzelne Instrumente als "Instrumentalstudium Konzertfach" bzw.
+      "Instrumental- und Gesangspädagogik (IGP)" zusammengefasst.
+    - Gemeinsam angebotene Studien sind bei jeder beteiligten Hochschule eingetragen, wenn sie dort
+      gelistet sind (Hinweis in Klammern, z. B. "(NAWI Graz)").
+    - Keine <SchulstufeVon>/<SchulstufeBis>: Hochschulstudien haben keine Schulstufen.
+    - Hochschulen ohne <Zweige>-Block: keine ordentlichen Bachelor-/Diplomstudien
+      (Universität für Weiterbildung Krems, IT:U Linz – derzeit nur Master).
+    Quellen je Hochschule: Studienübersichten der Hochschulen selbst (Studienbroschüren, Studienseiten,
+    Entwicklungspläne), Hochschulatlas Niederösterreich 2024, OeAD; für einzelne Fachhochschulen
+    die Hochschulprofile auf studieren.at bzw. Studienprofile. Stand der Quellen 2023–2026; das
+    Studienangebot ändert sich laufend, vor der Veröffentlichung bitte stichprobenartig prüfen.
+
+  <Themengebiete> (vorgeschlagene Themengebiete für die Kenntnisse), je ein <Themengebiet>,
+  automatisch aus der Studienbezeichnung abgeleitet (höchstens zwei):
+    prog   = Programmieren
+    design = Design und Medien
+    tech   = Elektronik und Technik
+    biz    = Wirtschaft
+    sci    = Naturwissenschaften
+    lang   = Sprachen (hier auch Geistes-, Sozial- und Bildungswissenschaften, Lehramt)
+  Das erste Themengebiet ist beim Auswählen der Kenntnisse vorausgewählt.
+
+  Sonderzeichen in Texten in XML schreiben: &amp; für &, &lt; für <.
+-->
+<Schulen>
+
+  <!-- ===== Burgenland ===== -->
+
+  <Schuldaten>
+    <SKZ>HS101</SKZ>
+    <Schule>Joseph Haydn Privathochschule</Schule>
+    <Straße>Glorietteallee 2</Straße>
+    <PLZ>7000</PLZ>
+    <Ort>Eisenstadt</Ort>
+    <Telefon>+43 2682 63734</Telefon>
+    <Fax/>
+    <E-Mail>post@jhp.ac.at</E-Mail>
+    <Webseite>www.jhp.ac.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Privathochschule</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Instrumentalstudium Konzertfach</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Instrumental- und Gesangspädagogik (IGP)</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Jazz</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS102</SKZ>
+    <Schule>Hochschule Burgenland</Schule>
+    <Straße>Campus 1</Straße>
+    <PLZ>7000</PLZ>
+    <Ort>Eisenstadt</Ort>
+    <Telefon>+43 5 7705</Telefon>
+    <Fax/>
+    <E-Mail>beratung@fh-burgenland.at</E-Mail>
+    <Webseite>www.fh-burgenland.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Fachhochschule</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Angewandte Elektronik und Photonik</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Gebäude- und Energietechnik</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Energie- und Umweltmanagement</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>IT Infrastruktur-Management</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Software Engineering und vernetzte Systeme</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Internationale Wirtschaftsbeziehungen</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Gesundheitsmanagement und Integrierte Versorgung</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Gesundheits- und Krankenpflege</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Physiotherapie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Soziale Arbeit</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS103</SKZ>
+    <Schule>Private Pädagogische Hochschule Burgenland</Schule>
+    <Straße>Thomas-Alva-Edison-Straße 1</Straße>
+    <PLZ>7000</PLZ>
+    <Ort>Eisenstadt</Ort>
+    <Telefon>+43 2682 2481771</Telefon>
+    <Fax/>
+    <E-Mail/>
+    <Webseite>www.ph-burgenland.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Private Pädagogische Hochschule</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Lehramt Primarstufe</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lehramt Sekundarstufe Allgemeinbildung</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Elementarpädagogik</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <!-- ===== Kärnten ===== -->
+
+  <Schuldaten>
+    <SKZ>HS201</SKZ>
+    <Schule>Universität Klagenfurt</Schule>
+    <Straße>Universitätsstraße 65–67</Straße>
+    <PLZ>9020</PLZ>
+    <Ort>Klagenfurt am Wörthersee</Ort>
+    <Telefon>+43 463 2700-9325</Telefon>
+    <Fax/>
+    <E-Mail>studieninfo@aau.at</E-Mail>
+    <Webseite>www.aau.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Universität</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Betriebswirtschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Internationale Betriebswirtschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>International Business and Economics</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Wirtschaft und Recht</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Wirtschaftsinformatik</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Angewandte Informatik</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Informationstechnik</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Robotics and Artificial Intelligence</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Technische Mathematik</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Psychologie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Erziehungs- und Bildungswissenschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Medien- und Kommunikationswissenschaften</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Digital Media, Culture, and Communication</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Geographie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Geschichte</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Germanistik</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Worlds of English</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Slawistik</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Romanistik</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Angewandte Kulturwissenschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Philosophie</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Liberal Arts</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lehramt Sekundarstufe Allgemeinbildung</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS202</SKZ>
+    <Schule>Gustav Mahler Privatuniversität für Musik</Schule>
+    <Straße>Mießtaler Straße 8</Straße>
+    <PLZ>9020</PLZ>
+    <Ort>Klagenfurt am Wörthersee</Ort>
+    <Telefon>+43 50 536 165-55</Telefon>
+    <Fax/>
+    <E-Mail>international@gmpu.ac.at</E-Mail>
+    <Webseite>www.gmpu.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Privatuniversität</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Instrumentalstudium Konzertfach</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Instrumental- und Gesangspädagogik (IGP)</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Gesang</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Jazz und Popularmusik</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS203</SKZ>
+    <Schule>FH Kärnten (CUAS)</Schule>
+    <Straße>Europastraße 6</Straße>
+    <PLZ>9524</PLZ>
+    <Ort>Villach</Ort>
+    <Telefon>+43 5 90500-7700</Telefon>
+    <Fax/>
+    <E-Mail>info@fh-kaernten.at</E-Mail>
+    <Webseite>www.fh-kaernten.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Fachhochschule</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Architektur</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Bauingenieurwesen</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Systems Engineering</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Maschinenbau</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Wirtschaftsingenieurwesen</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Green Transition Engineering</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Multimediatechnik</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Netzwerk- und Kommunikationstechnik</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>IT – Medizintechnik</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Digital Business Management</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Intercultural Management</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Public Management</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Wirtschaftspsychologie</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Biomedizinische Analytik</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Ergotherapie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Gesundheits- und Krankenpflege</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Gesundheits- und Pflegemanagement</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Hebammen</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Logopädie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Physiotherapie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Radiologietechnologie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Soziale Arbeit</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Disability &amp; Diversity Studies</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Dolmetschen: Österreichische Gebärdensprache – Deutsch</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS204</SKZ>
+    <Schule>Pädagogische Hochschule Kärnten</Schule>
+    <Straße>Hubertusstraße 1</Straße>
+    <PLZ>9020</PLZ>
+    <Ort>Klagenfurt am Wörthersee</Ort>
+    <Telefon>+43 508508-888</Telefon>
+    <Fax/>
+    <E-Mail/>
+    <Webseite>www.ph-kaernten.ac.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Pädagogische Hochschule</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Lehramt Primarstufe</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lehramt Sekundarstufe Allgemeinbildung</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lehramt Sekundarstufe Berufsbildung</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Elementarpädagogik</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <!-- ===== Niederösterreich ===== -->
+
+  <Schuldaten>
+    <SKZ>HS301</SKZ>
+    <Schule>Universität für Weiterbildung Krems</Schule>
+    <Straße>Dr.-Karl-Dorrek-Straße 30</Straße>
+    <PLZ>3500</PLZ>
+    <Ort>Krems an der Donau</Ort>
+    <Telefon>+43 2732 893-0</Telefon>
+    <Fax/>
+    <E-Mail>info@donau-uni.ac.at</E-Mail>
+    <Webseite>www.donau-uni.ac.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Universität</Schultyp>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS302</SKZ>
+    <Schule>Bertha von Suttner Privatuniversität St. Pölten</Schule>
+    <Straße>Campus-Platz 1</Straße>
+    <PLZ>3100</PLZ>
+    <Ort>St. Pölten</Ort>
+    <Telefon>+43 2742 313 228-800</Telefon>
+    <Fax/>
+    <E-Mail>office@suttneruni.at</E-Mail>
+    <Webseite>www.suttneruni.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Privatuniversität</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Inklusive Pädagogik in außerschulischen Praxisfeldern</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Psychologie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Soziale Arbeit</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Psychosoziale Interventionen</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS303</SKZ>
+    <Schule>Danube Private University</Schule>
+    <Straße>Steiner Landstraße 124</Straße>
+    <PLZ>3500</PLZ>
+    <Ort>Krems an der Donau</Ort>
+    <Telefon>+43 676 842419312</Telefon>
+    <Fax/>
+    <E-Mail>info@dp-uni.ac.at</E-Mail>
+    <Webseite>www.dp-uni.ac.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Privatuniversität</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Dental Hygiene</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Humanmedizin (Diplom)</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Medizinjournalismus und Öffentlichkeitsarbeit</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Zahnmedizin (Diplom)</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS304</SKZ>
+    <Schule>Karl Landsteiner Privatuniversität für Gesundheitswissenschaften</Schule>
+    <Straße>Dr.-Karl-Dorrek-Straße 30</Straße>
+    <PLZ>3500</PLZ>
+    <Ort>Krems an der Donau</Ort>
+    <Telefon>+43 2732 72090-0</Telefon>
+    <Fax/>
+    <E-Mail/>
+    <Webseite>www.kl.ac.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Privatuniversität</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Medical Science</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Psychologie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS305</SKZ>
+    <Schule>New Design University Privatuniversität St. Pölten</Schule>
+    <Straße>Mariazeller Straße 97a</Straße>
+    <PLZ>3100</PLZ>
+    <Ort>St. Pölten</Ort>
+    <Telefon>+43 2742 851-24180</Telefon>
+    <Fax/>
+    <E-Mail>office@ndu.ac.at</E-Mail>
+    <Webseite>www.ndu.ac.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Privatuniversität</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Management by Design</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Design, Handwerk &amp; materielle Kultur</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Grafik- &amp; Informationsdesign</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Innenarchitektur &amp; 3D-Gestaltung</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Event Engineering</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS306</SKZ>
+    <Schule>FH Wiener Neustadt</Schule>
+    <Straße>Johannes Gutenberg-Straße 3</Straße>
+    <PLZ>2700</PLZ>
+    <Ort>Wiener Neustadt</Ort>
+    <Telefon>+43 5 0421-1</Telefon>
+    <Fax/>
+    <E-Mail/>
+    <Webseite>www.fhwn.ac.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Fachhochschule</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Business Consultancy International</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Journalismus &amp; Unternehmenskommunikation</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Polizeiliche Führung</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Produktmarketing &amp; Projektmanagement</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Wirtschaftsberatung</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Biomedizinische Analytik</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Ergotherapie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Gesundheits- und Krankenpflege</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Logopädie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Radiologietechnologie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Training &amp; Sport</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Agrartechnologie &amp; Digital Farming</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Biotechnische Verfahren</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Informatik</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Mechatronik | Mikrosystemtechnik</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Nachhaltige Produktion &amp; Kreislaufwirtschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Robotik</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Softwaretechnik und Digitaler Systembau</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Wirtschaftsingenieur</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS307</SKZ>
+    <Schule>Fachhochschule für angewandte Militärwissenschaften (Theresianische Militärakademie)</Schule>
+    <Straße>Burgplatz 1</Straße>
+    <PLZ>2700</PLZ>
+    <Ort>Wiener Neustadt</Ort>
+    <Telefon>+43 50 20120-28900</Telefon>
+    <Fax/>
+    <E-Mail/>
+    <Webseite>www.milak.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Fachhochschule</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Militärische Führung</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Militärische informations- und kommunikationstechnologische Führung</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS308</SKZ>
+    <Schule>Ferdinand Porsche FERNFH</Schule>
+    <Straße>Ferdinand Porsche Ring 3</Straße>
+    <PLZ>2700</PLZ>
+    <Ort>Wiener Neustadt</Ort>
+    <Telefon>+43 2622 32600</Telefon>
+    <Fax/>
+    <E-Mail>studieninfo@fernfh.ac.at</E-Mail>
+    <Webseite>www.fernfh.ac.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Fachhochschule</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Aging Services Management</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Betriebswirtschaft &amp; Wirtschaftspsychologie</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Wirtschaftsinformatik</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS309</SKZ>
+    <Schule>IMC Hochschule für angewandte Wissenschaften Krems</Schule>
+    <Straße>Piaristengasse 1</Straße>
+    <PLZ>3500</PLZ>
+    <Ort>Krems an der Donau</Ort>
+    <Telefon>+43 2732 802</Telefon>
+    <Fax/>
+    <E-Mail>information@imc.ac.at</E-Mail>
+    <Webseite>www.imc.ac.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Fachhochschule</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Betriebswirtschaft für das Gesundheitswesen</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Business Administration</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>International Business Management</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>International Wine Business</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Tourism and Leisure Management</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Unternehmensführung</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Applied Chemistry</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Informatics</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Medical and Pharmaceutical Biotechnology</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Ergotherapie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Gesundheits- und Krankenpflege</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Hebammen</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Musiktherapie</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Physiotherapie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS310</SKZ>
+    <Schule>USTP – Hochschule für Angewandte Wissenschaften St. Pölten</Schule>
+    <Straße>Campus-Platz 1</Straße>
+    <PLZ>3100</PLZ>
+    <Ort>St. Pölten</Ort>
+    <Telefon>+43 2742 313228</Telefon>
+    <Fax/>
+    <E-Mail>csc@fhstp.ac.at</E-Mail>
+    <Webseite>www.ustp.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Fachhochschule</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Bahntechnologie und Mobilität</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Schienenfahrzeugtechnologie</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Management &amp; Digital Business</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Marketing &amp; Kommunikation</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Diätologie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Gesundheits- und Krankenpflege PLUS</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Physiotherapie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Data Science and Artificial Intelligence</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>IT Security</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Creative Computing</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Medienmanagement</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Medientechnik</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Smart Engineering of Production Technologies and Processes</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Soziale Arbeit</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Sozialpädagogik</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS311</SKZ>
+    <Schule>Pädagogische Hochschule Niederösterreich</Schule>
+    <Straße>Mühlgasse 67</Straße>
+    <PLZ>2500</PLZ>
+    <Ort>Baden</Ort>
+    <Telefon>+43 2252 88570-155</Telefon>
+    <Fax/>
+    <E-Mail>studien@ph-noe.ac.at</E-Mail>
+    <Webseite>www.ph-noe.ac.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Pädagogische Hochschule</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Lehramt Primarstufe</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lehramt Sekundarstufe Allgemeinbildung</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lehramt Sekundarstufe Berufsbildung</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Elementarbildung: Inklusion und Leadership</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <!-- ===== Oberösterreich ===== -->
+
+  <Schuldaten>
+    <SKZ>HS401</SKZ>
+    <Schule>IT:U Interdisciplinary Transformation University Austria</Schule>
+    <Straße>Altenberger Straße 66c</Straße>
+    <PLZ>4040</PLZ>
+    <Ort>Linz</Ort>
+    <Telefon>+43 676 851 307 230</Telefon>
+    <Fax/>
+    <E-Mail>office@it-u.at</E-Mail>
+    <Webseite>www.it-u.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Universität</Schultyp>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS402</SKZ>
+    <Schule>Johannes Kepler Universität Linz</Schule>
+    <Straße>Altenberger Straße 69</Straße>
+    <PLZ>4040</PLZ>
+    <Ort>Linz</Ort>
+    <Telefon>+43 732 2468-0</Telefon>
+    <Fax/>
+    <E-Mail/>
+    <Webseite>www.jku.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Universität</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Artificial Intelligence</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Betriebswirtschaftslehre</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Biological Chemistry</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Chemistry and Chemical Technology</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Elektronik und Informationstechnik</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Humanmedizin</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Informatik</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>International Business Administration</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Kulturwissenschaften</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lehramt Sekundarstufe Allgemeinbildung</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Maschinenbau</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Mechatronik</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Medical Engineering</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Molekulare Biowissenschaften</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Nachhaltige Kunststofftechnik und Kreislaufwirtschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Naturwissenschaftliche Grundlagen der Technik (NawiTec)</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Quantum Science and Technology</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Rechtswissenschaften (Diplom)</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Sozialwirtschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Soziologie</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Statistik und Data Science</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Technische Mathematik</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Technische Physik</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Transformation Studies. Art x Science</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Wirtschaftsinformatik</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Wirtschaftspädagogik (Diplom)</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Wirtschaftsrecht</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Wirtschaftswissenschaften</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS403</SKZ>
+    <Schule>Kunstuniversität Linz</Schule>
+    <Straße>Hauptplatz 6</Straße>
+    <PLZ>4020</PLZ>
+    <Ort>Linz</Ort>
+    <Telefon>+43 732 7898-0</Telefon>
+    <Fax/>
+    <E-Mail/>
+    <Webseite>www.kunstuni-linz.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Universität</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Architektur</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lehramt Bildnerische Erziehung / Gestaltung: Technik.Textil</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Fashion &amp; Technology</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Grafik-Design und Fotografie</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Industrial Design</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Kulturwissenschaften</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Mediengestaltung</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Plastische Konzeptionen / Keramik</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Raum- und Designstrategien</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Textil · Kunst · Design</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Zeitbasierte und Interaktive Medienkunst</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Bildende Kunst (Diplom)</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS404</SKZ>
+    <Schule>Anton Bruckner Privatuniversität</Schule>
+    <Straße>Alice-Harnoncourt-Platz 1</Straße>
+    <PLZ>4040</PLZ>
+    <Ort>Linz</Ort>
+    <Telefon>+43 732 701000-0</Telefon>
+    <Fax/>
+    <E-Mail/>
+    <Webseite>www.bruckneruni.ac.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Privatuniversität</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Instrumentalstudium Konzertfach</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Instrumental- und Gesangspädagogik (IGP)</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Gesang</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Jazz und improvisierte Musik</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Komposition</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Dirigieren</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Elementare Musikpädagogik</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Schauspiel</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Zeitgenössischer Bühnentanz</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lehramt Musikerziehung / Instrumentalmusikerziehung</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS405</SKZ>
+    <Schule>Katholische Privat-Universität Linz</Schule>
+    <Straße>Bethlehemstraße 20</Straße>
+    <PLZ>4020</PLZ>
+    <Ort>Linz</Ort>
+    <Telefon>+43 732 784293</Telefon>
+    <Fax/>
+    <E-Mail>studium@ku-linz.at</E-Mail>
+    <Webseite>www.ku-linz.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Privatuniversität</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Philosophie</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Kunstwissenschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Katholische Fachtheologie (Diplom)</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Katholische Religionspädagogik</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lehramt Katholische Religion</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS406</SKZ>
+    <Schule>FH Gesundheitsberufe OÖ</Schule>
+    <Straße>Semmelweisstraße 34/D3</Straße>
+    <PLZ>4020</PLZ>
+    <Ort>Linz</Ort>
+    <Telefon>+43 50344-20000</Telefon>
+    <Fax/>
+    <E-Mail>office@fhgooe.ac.at</E-Mail>
+    <Webseite>www.fh-gesundheitsberufe.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Fachhochschule</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Biomedizinische Analytik</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Diätologie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Ergotherapie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Gesundheits- und Krankenpflege</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Hebammen</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Logopädie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Orthoptik</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Physiotherapie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Radiologietechnologie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS407</SKZ>
+    <Schule>FH Oberösterreich</Schule>
+    <Straße>Roseggerstraße 15</Straße>
+    <PLZ>4600</PLZ>
+    <Ort>Wels</Ort>
+    <Telefon>+43 50804-10</Telefon>
+    <Fax/>
+    <E-Mail>info@fh-ooe.at</E-Mail>
+    <Webseite>www.fh-ooe.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Fachhochschule</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Artificial Intelligence Solutions</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Automotive Computing</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Hardware-Software-Design</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Medizin- und Bioinformatik</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Mobile Computing</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Sichere Informationssysteme</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Software Engineering</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Design of Digital Products</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Digital Arts</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Kommunikation, Wissen, Medien</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Media Technology and Design</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Human Enhancement Engineering and Ethics</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Medizintechnik</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Soziale Arbeit</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Sozial-, Public- und Nonprofit-Management</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Controlling, Rechnungswesen und Finanzmanagement</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Global Sales and Marketing</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Internationales Logistik-Management</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Marketing und Digital Business</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Prozessmanagement und Business Intelligence</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Smart Production und Management</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Agrartechnologie und -management</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Bio- und Umwelttechnik</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lebensmitteltechnologie und Ernährung</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Green Science</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Sustainable Solutions</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Angewandte Energietechnik</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Automatisierungstechnik</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Electrical Engineering</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Entwicklungsingenieur*in Maschinenbau</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Leichtbau und Composite-Werkstoffe</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lightweight and Materials Engineering</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Mechatronik &amp; Wirtschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Verfahrenstechnische Produktion</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Werkstoffwissenschaften und Fertigungstechnik</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Innovation, Product and Engineering Management</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Produktdesign und Technische Kommunikation</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Architektur</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Bauingenieurwesen im Hochbau</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS408</SKZ>
+    <Schule>Pädagogische Hochschule Oberösterreich</Schule>
+    <Straße>Kaplanhofstraße 40</Straße>
+    <PLZ>4020</PLZ>
+    <Ort>Linz</Ort>
+    <Telefon>+43 732 7470-0</Telefon>
+    <Fax/>
+    <E-Mail>office@ph-ooe.at</E-Mail>
+    <Webseite>www.ph-ooe.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Pädagogische Hochschule</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Lehramt Primarstufe</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lehramt Sekundarstufe Allgemeinbildung</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lehramt Sekundarstufe Berufsbildung</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Elementarpädagogik</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS409</SKZ>
+    <Schule>Private Pädagogische Hochschule der Diözese Linz</Schule>
+    <Straße>Salesianumweg 3</Straße>
+    <PLZ>4020</PLZ>
+    <Ort>Linz</Ort>
+    <Telefon>+43 732 772666</Telefon>
+    <Fax/>
+    <E-Mail>ausbildung@ph-linz.at</E-Mail>
+    <Webseite>www.ph-linz.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Private Pädagogische Hochschule</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Lehramt Primarstufe</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lehramt Sekundarstufe Allgemeinbildung</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <!-- ===== Salzburg ===== -->
+
+  <Schuldaten>
+    <SKZ>HS501</SKZ>
+    <Schule>Paris Lodron Universität Salzburg</Schule>
+    <Straße>Kapitelgasse 4–6</Straße>
+    <PLZ>5020</PLZ>
+    <Ort>Salzburg</Ort>
+    <Telefon>+43 662 8044-0</Telefon>
+    <Fax/>
+    <E-Mail/>
+    <Webseite>www.plus.ac.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Universität</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Artificial Intelligence</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Digitalisierung – Innovation – Gesellschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Informatik</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Mathematik</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Geschichte</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Kommunikationswissenschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Pädagogik</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Philosophie an der GW Fakultät</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Philosophie, Politik, Ökonomie</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Politikwissenschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Soziologie</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Christliche Kultur, Transformation &amp; Kommunikation</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Katholische Fachtheologie (Diplom)</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Katholische Religionspädagogik</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Philosophie an der KTH</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Altertumswissenschaften</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Anglistik und Amerikanistik</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Germanistik</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Kunstgeschichte</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Linguistik</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Musik- und Tanzwissenschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Romanistik</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Slawistik</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Sprache – Wirtschaft – Kultur</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Biologie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Ernährung – Bewegung – Gesundheit</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Geographie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Geologie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Ingenieur- und Werkstoffwissenschaften</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Materialien und Nachhaltigkeit</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Medizinische Biologie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Molekulare Biowissenschaften</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Psychologie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Sport- und Bewegungswissenschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Recht und Wirtschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Rechtswissenschaften (Diplom)</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lehramt Sekundarstufe Allgemeinbildung</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS502</SKZ>
+    <Schule>Universität Mozarteum Salzburg</Schule>
+    <Straße>Mirabellplatz 1</Straße>
+    <PLZ>5020</PLZ>
+    <Ort>Salzburg</Ort>
+    <Telefon>+43 676 88122-523</Telefon>
+    <Fax/>
+    <E-Mail>info@moz.ac.at</E-Mail>
+    <Webseite>www.moz.ac.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Universität</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Instrumentalstudium Konzertfach</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Gesang</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Komposition</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Dirigieren</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Instrumental- und Gesangspädagogik (IGP)</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Elementare Musik- und Tanzpädagogik (Orff-Institut)</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Schauspiel</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Regie</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lehramt Musikerziehung / Instrumentalmusikerziehung</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lehramt Kunst und Gestaltung / Technik und Design</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS503</SKZ>
+    <Schule>Paracelsus Medizinische Privatuniversität</Schule>
+    <Straße>Strubergasse 21</Straße>
+    <PLZ>5020</PLZ>
+    <Ort>Salzburg</Ort>
+    <Telefon>+43 662 2420-0</Telefon>
+    <Fax/>
+    <E-Mail/>
+    <Webseite>www.pmu.ac.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Privatuniversität</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Humanmedizin (Diplom)</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Pflegewissenschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS504</SKZ>
+    <Schule>Privatuniversität Schloss Seeburg</Schule>
+    <Straße>Seeburgstraße 8</Straße>
+    <PLZ>5201</PLZ>
+    <Ort>Seekirchen am Wallersee</Ort>
+    <Telefon>+43 6212 2626-10</Telefon>
+    <Fax/>
+    <E-Mail/>
+    <Webseite>www.uni-seeburg.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Privatuniversität</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Betriebswirtschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Wirtschaftspsychologie</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS505</SKZ>
+    <Schule>FH Salzburg</Schule>
+    <Straße>Urstein Süd 1</Straße>
+    <PLZ>5412</PLZ>
+    <Ort>Puch bei Hallein</Ort>
+    <Telefon>+43 50 2211-0</Telefon>
+    <Fax/>
+    <E-Mail>office@fh-salzburg.ac.at</E-Mail>
+    <Webseite>www.fh-salzburg.ac.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Fachhochschule</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Soziale Arbeit</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Betriebswirtschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Innovation &amp; Management in Tourism</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>KMU-Management &amp; Unternehmertum</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>MultiMediaArt</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>MultiMediaTechnology</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Design &amp; Produktmanagement</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Green Building – Design and Engineering</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Green Engineering</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Holztechnologie &amp; Holzbau</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Biomedizinische Analytik</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Ergotherapie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Gesundheits- und Krankenpflege</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Hebammen</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Orthoptik</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Physiotherapie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Radiologietechnologie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Informationstechnik &amp; System-Management</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Wirtschaftsinformatik &amp; Digitale Transformation</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Elementarpädagogik</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS506</SKZ>
+    <Schule>Pädagogische Hochschule Salzburg Stefan Zweig</Schule>
+    <Straße>Akademiestraße 23</Straße>
+    <PLZ>5020</PLZ>
+    <Ort>Salzburg</Ort>
+    <Telefon>+43 662 6388-0</Telefon>
+    <Fax/>
+    <E-Mail>office@phsalzburg.at</E-Mail>
+    <Webseite>www.phsalzburg.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Pädagogische Hochschule</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Lehramt Primarstufe</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lehramt Sekundarstufe Allgemeinbildung</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lehramt Sekundarstufe Berufsbildung</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <!-- ===== Steiermark ===== -->
+
+  <Schuldaten>
+    <SKZ>HS601</SKZ>
+    <Schule>Medizinische Universität Graz</Schule>
+    <Straße>Neue Stiftingtalstraße 6</Straße>
+    <PLZ>8010</PLZ>
+    <Ort>Graz</Ort>
+    <Telefon>+43 316 385-72011</Telefon>
+    <Fax/>
+    <E-Mail/>
+    <Webseite>www.medunigraz.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Universität</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Humanmedizin (Diplom)</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Zahnmedizin (Diplom)</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Pflegewissenschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS602</SKZ>
+    <Schule>Montanuniversität Leoben</Schule>
+    <Straße>Franz-Josef-Straße 18</Straße>
+    <PLZ>8700</PLZ>
+    <Ort>Leoben</Ort>
+    <Telefon>+43 3842 402-0</Telefon>
+    <Fax/>
+    <E-Mail/>
+    <Webseite>www.unileoben.ac.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Universität</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Angewandte Geowissenschaften</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Energietechnik</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Geoenergy Engineering</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Rohstoffingenieurwesen</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Materialwissenschaft und Werkstofftechnologie</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Montanmaschinenbau</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Circular Engineering</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Industrielogistik</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Industrial Data Science</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Metallurgie und Metallkreisläufe</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Recyclingtechnik</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>New Science and Technology (EURECA-PRO)</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Umwelt- und Klimaschutztechnik</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS603</SKZ>
+    <Schule>Technische Universität Graz</Schule>
+    <Straße>Rechbauerstraße 12</Straße>
+    <PLZ>8010</PLZ>
+    <Ort>Graz</Ort>
+    <Telefon>+43 316 873-6419</Telefon>
+    <Fax/>
+    <E-Mail>study@tugraz.at</E-Mail>
+    <Webseite>www.tugraz.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Universität</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Architektur</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Bauingenieurwissenschaften und Wirtschaftsingenieurwesen</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Geodäsie</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Mathematik (NAWI Graz)</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Physik (NAWI Graz)</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Chemie (NAWI Graz)</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Geowissenschaften (NAWI Graz)</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Molekularbiologie (NAWI Graz)</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Umweltsystemwissenschaften/Naturwissenschaften – Technologie (NAWI Graz)</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Chemical and Process Engineering</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Elektrotechnik</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Elektrotechnik – Toningenieur (mit KUG)</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Digital Engineering</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Biomedical Engineering</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Informatik</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Information and Computer Engineering</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Software Engineering and Management</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Maschinenbau</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Wirtschaftsingenieurwesen – Maschinenbau</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lehramt Sekundarstufe Allgemeinbildung</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS604</SKZ>
+    <Schule>Universität Graz</Schule>
+    <Straße>Universitätsplatz 3</Straße>
+    <PLZ>8010</PLZ>
+    <Ort>Graz</Ort>
+    <Telefon>+43 316 380-0</Telefon>
+    <Fax/>
+    <E-Mail>info@uni-graz.at</E-Mail>
+    <Webseite>www.uni-graz.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Universität</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Alte Geschichte und Altertumskunde</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Archäologie</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Kunstgeschichte</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Kunstwissenschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Biologie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Betriebswirtschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Katholische Fachtheologie (Diplom)</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Chemie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Klassische Philologie</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Wirtschaftsrecht für technische Berufe</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Rechtswissenschaften (Diplom)</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Elementarpädagogik</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Erdwissenschaften</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Volkswirtschaftslehre</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Erziehungs- und Bildungswissenschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Anglistik/Amerikanistik</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Umweltsystemwissenschaften – Volkswirtschaftslehre</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Umweltsystemwissenschaften – Geographie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Umweltsystemwissenschaften – Betriebswirtschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Umweltsystemwissenschaften – Naturwissenschaften-Technologie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Europäische Ethnologie</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Grundlagen theologischer Studien</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Geographie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Germanistik</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Geschichte</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Sprachwissenschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Mathematik</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Molekularbiologie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Mehrsprachigkeit, Translation und digitale Kommunikation</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Musikologie</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Pharmazeutische Wissenschaften</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Philosophie</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Physik</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Psychologie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Romanistik – Französisch</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Romanistik – Italienisch</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Romanistik – Spanisch</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Slawistik</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Soziologie</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Sportwissenschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lehramt Primarstufe – Katholische Religion</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lehramt Primarstufe – Deutsch als Zweitsprache</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lehramt Primarstufe – Inklusive Pädagogik</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lehramt Sekundarstufe Allgemeinbildung</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS605</SKZ>
+    <Schule>Universität für Musik und darstellende Kunst Graz</Schule>
+    <Straße>Leonhardstraße 15</Straße>
+    <PLZ>8010</PLZ>
+    <Ort>Graz</Ort>
+    <Telefon>+43 316 389-1234</Telefon>
+    <Fax/>
+    <E-Mail>welcome@kug.ac.at</E-Mail>
+    <Webseite>www.kug.ac.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Universität</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Instrumentalstudium Konzertfach</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Instrumental- und Gesangspädagogik (IGP)</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Gesang</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Jazz</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Komposition und Musiktheorie</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Dirigieren</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Kirchenmusik</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Musikologie (mit Uni Graz)</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Elektrotechnik-Toningenieur (mit TU Graz)</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Schauspiel (Diplom)</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Bühnengestaltung (Diplom)</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lehramt Musikerziehung / Instrumentalmusikerziehung</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS606</SKZ>
+    <Schule>FH CAMPUS 02</Schule>
+    <Straße>Körblergasse 126</Straße>
+    <PLZ>8010</PLZ>
+    <Ort>Graz</Ort>
+    <Telefon>+43 316 6002-0</Telefon>
+    <Fax/>
+    <E-Mail>info@campus02.at</E-Mail>
+    <Webseite>www.campus02.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Fachhochschule</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Automatisierungstechnik</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Innovationsmanagement</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Informationstechnologien &amp; Wirtschaftsinformatik</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Rechnungswesen &amp; Controlling</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Marketing &amp; Sales</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS607</SKZ>
+    <Schule>FH JOANNEUM</Schule>
+    <Straße>Alte Poststraße 147</Straße>
+    <PLZ>8020</PLZ>
+    <Ort>Graz</Ort>
+    <Telefon>+43 316 5453-0</Telefon>
+    <Fax/>
+    <E-Mail>info@fh-joanneum.at</E-Mail>
+    <Webseite>www.fh-joanneum.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Fachhochschule</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Gesundheitsinformatik / eHealth</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Mobile Software Development</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Software Design und Cloud Computing</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Wirtschaftsinformatik</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Bauplanung und Bauwirtschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Umweltmanagement</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Soziale Arbeit</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Elektronik und Computer Engineering</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Fahrzeugtechnik / Automotive Engineering</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Industrielle Mechatronik</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Luftfahrt / Aviation</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Nachhaltiges Lebensmittelmanagement</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Produktionstechnik und Organisation</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Biomedizinische Analytik</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Diätologie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Ergotherapie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Gesundheits- und Krankenpflege</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Hebammen</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Logopädie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Physiotherapie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Radiologietechnologie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Bank-, Versicherungs- und Finanzwirtschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Gesundheits- und Tourismusmanagement</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Industrial Management</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Internationales Management</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Industrial Design</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Informationsdesign</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Journalismus und Public Relations (PR)</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS608</SKZ>
+    <Schule>Pädagogische Hochschule Steiermark</Schule>
+    <Straße>Hasnerplatz 12</Straße>
+    <PLZ>8010</PLZ>
+    <Ort>Graz</Ort>
+    <Telefon>+43 316 8067-0</Telefon>
+    <Fax/>
+    <E-Mail/>
+    <Webseite>www.phst.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Pädagogische Hochschule</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Lehramt Primarstufe</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lehramt Sekundarstufe Allgemeinbildung</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lehramt Sekundarstufe Berufsbildung</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Elementarpädagogik</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS609</SKZ>
+    <Schule>Private Pädagogische Hochschule Augustinum</Schule>
+    <Straße>Lange Gasse 2</Straße>
+    <PLZ>8010</PLZ>
+    <Ort>Graz</Ort>
+    <Telefon>+43 316 581670-0</Telefon>
+    <Fax/>
+    <E-Mail>office@pph-augustinum.at</E-Mail>
+    <Webseite>www.pph-augustinum.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Private Pädagogische Hochschule</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Lehramt Primarstufe</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lehramt Sekundarstufe Allgemeinbildung</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Elementarpädagogik</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <!-- ===== Tirol ===== -->
+
+  <Schuldaten>
+    <SKZ>HS701</SKZ>
+    <Schule>Medizinische Universität Innsbruck</Schule>
+    <Straße>Innrain 52</Straße>
+    <PLZ>6020</PLZ>
+    <Ort>Innsbruck</Ort>
+    <Telefon>+43 512 9003-0</Telefon>
+    <Fax/>
+    <E-Mail/>
+    <Webseite>www.i-med.ac.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Universität</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Humanmedizin (Diplom)</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Zahnmedizin (Diplom)</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Molekulare Medizin</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS702</SKZ>
+    <Schule>Universität Innsbruck</Schule>
+    <Straße>Innrain 52</Straße>
+    <PLZ>6020</PLZ>
+    <Ort>Innsbruck</Ort>
+    <Telefon>+43 512 507-0</Telefon>
+    <Fax/>
+    <E-Mail/>
+    <Webseite>www.uibk.ac.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Universität</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Architektur</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Internationale Wirtschaftswissenschaften</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Wirtschaftswissenschaften – Management and Economics</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Wirtschaft, Gesundheits- und Sporttourismus</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Biologie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Chemie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Pharmazie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Geographie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Informatik</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Mathematik</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Physik</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Psychologie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Sportmanagement</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Sportwissenschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Politikwissenschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Soziologie</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Erziehungswissenschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Bau- und Umweltingenieurwissenschaften</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Elektrotechnik</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Mechatronik</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Katholische Religionspädagogik</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Philosophie an der Katholisch-Theologischen Fakultät</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Katholische Fachtheologie (Diplom)</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Anglistik und Amerikanistik</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Französisch</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Germanistik</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Italienisch</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Slawistik</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Spanisch</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Sprachwissenschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Translationswissenschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Vergleichende Literaturwissenschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Archäologien</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Classica et Orientalia</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Empirische Kulturwissenschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Geschichte</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Kunstgeschichte</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Musikwissenschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Philosophie</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Wirtschaftsrecht</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Integriertes Diplomstudium der Rechtswissenschaften – Italienisches Recht (Diplom)</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Rechtswissenschaften (Diplom)</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lehramt Sekundarstufe Allgemeinbildung</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS703</SKZ>
+    <Schule>UMIT TIROL – Private Universität für Gesundheitswissenschaften und -technologie</Schule>
+    <Straße>Eduard-Wallnöfer-Zentrum 1</Straße>
+    <PLZ>6060</PLZ>
+    <Ort>Hall in Tirol</Ort>
+    <Telefon>+43 50 8648-3000</Telefon>
+    <Fax/>
+    <E-Mail>studentservice@umit-tirol.at</E-Mail>
+    <Webseite>www.umit-tirol.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Privatuniversität</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Psychologie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Pflegewissenschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Mechatronik</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS704</SKZ>
+    <Schule>HOK – Hochschule Kufstein Tirol</Schule>
+    <Straße>Andreas Hofer-Straße 7</Straße>
+    <PLZ>6330</PLZ>
+    <Ort>Kufstein</Ort>
+    <Telefon>+43 5372 71819-0</Telefon>
+    <Fax/>
+    <E-Mail>bewerbung@fh-kufstein.ac.at</E-Mail>
+    <Webseite>www.fh-kufstein.ac.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Fachhochschule</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Data Science &amp; Intelligent Analytics</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Digital Marketing</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Energie- &amp; Nachhaltigkeitsmanagement</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Facility- &amp; Immobilienmanagement</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Internationale Wirtschaft &amp; Management</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Marketing &amp; Kommunikationsmanagement</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Sport-, Kultur- &amp; Veranstaltungsmanagement</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Unternehmensführung</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Web Business &amp; Technology</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Wirtschaftsingenieurwesen</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS705</SKZ>
+    <Schule>MCI | Die Unternehmerische Hochschule</Schule>
+    <Straße>Universitätsstraße 15</Straße>
+    <PLZ>6020</PLZ>
+    <Ort>Innsbruck</Ort>
+    <Telefon>+43 512 2070-0</Telefon>
+    <Fax/>
+    <E-Mail>info@mci.edu</E-Mail>
+    <Webseite>www.mci.edu</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Fachhochschule</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Betriebswirtschaft Online</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Betriebswirtschaft &amp; Wirtschaftspsychologie</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Bio- &amp; Lebensmitteltechnologie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Business &amp; Management</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Digital Business &amp; Software Engineering</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Management, Communication &amp; IT</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Management &amp; Recht</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Mechatronik</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Medizin-, Gesundheits- und Sporttechnologie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Smart Building Technologies</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Soziale Arbeit</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Sozial-, Gesundheits- &amp; Public Management</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Umwelt-, Verfahrens- &amp; Energietechnik</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Unternehmensführung, Tourismus- &amp; Freizeitwirtschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Wirtschaft &amp; Management for Professionals</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Wirtschaftsingenieurwesen</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS706</SKZ>
+    <Schule>fh gesundheit Tirol</Schule>
+    <Straße>Innrain 98</Straße>
+    <PLZ>6020</PLZ>
+    <Ort>Innsbruck</Ort>
+    <Telefon>+43 512 5322-0</Telefon>
+    <Fax/>
+    <E-Mail>bachelor-ssc@fhg-tirol.ac.at</E-Mail>
+    <Webseite>www.fhg-tirol.ac.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Fachhochschule</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Biomedizinische Analytik</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Diätologie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Ergotherapie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Gesundheits- und Krankenpflege</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Hebammen</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Logopädie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Orthoptik</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Physiotherapie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Radiologietechnologie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS707</SKZ>
+    <Schule>Pädagogische Hochschule Tirol</Schule>
+    <Straße>Pastorstraße 7</Straße>
+    <PLZ>6010</PLZ>
+    <Ort>Innsbruck</Ort>
+    <Telefon>+43 512 59923</Telefon>
+    <Fax/>
+    <E-Mail>office@ph-tirol.ac.at</E-Mail>
+    <Webseite>www.ph-tirol.ac.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Pädagogische Hochschule</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Lehramt Primarstufe</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lehramt Sekundarstufe Allgemeinbildung</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lehramt Sekundarstufe Berufsbildung</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Elementarpädagogik</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS708</SKZ>
+    <Schule>KPH Edith Stein</Schule>
+    <Straße>Rennweg 19</Straße>
+    <PLZ>6020</PLZ>
+    <Ort>Innsbruck</Ort>
+    <Telefon>+43 512 2230-5601</Telefon>
+    <Fax/>
+    <E-Mail>info@kph-es.at</E-Mail>
+    <Webseite>www.kph-es.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Private Pädagogische Hochschule</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Lehramt Primarstufe</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lehramt Sekundarstufe Allgemeinbildung</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <!-- ===== Vorarlberg ===== -->
+
+  <Schuldaten>
+    <SKZ>HS801</SKZ>
+    <Schule>Stella Vorarlberg Privathochschule für Musik</Schule>
+    <Straße>Reichenfeldgasse 9</Straße>
+    <PLZ>6800</PLZ>
+    <Ort>Feldkirch</Ort>
+    <Telefon>+43 5522 71110-0</Telefon>
+    <Fax/>
+    <E-Mail>office@stella-musikhochschule.ac.at</E-Mail>
+    <Webseite>www.stella-musikhochschule.ac.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Privathochschule</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Instrumentalstudium Konzertfach</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Instrumental- und Gesangspädagogik (IGP)</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS802</SKZ>
+    <Schule>FH Vorarlberg</Schule>
+    <Straße>Hochschulstraße 1</Straße>
+    <PLZ>6850</PLZ>
+    <Ort>Dornbirn</Ort>
+    <Telefon>+43 5572 792-0</Telefon>
+    <Fax/>
+    <E-Mail>studium@fhv.at</E-Mail>
+    <Webseite>www.fhv.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Fachhochschule</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Betriebswirtschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>International Business Administration</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Wirtschaftsinformatik – Digital Business Solutions</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Informatik – Software and Information Engineering</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Elektronik und Informationstechnik</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Mechatronik</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Wirtschaftsingenieurwesen</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>InterMedia</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Soziale Arbeit</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Gesundheits- und Krankenpflege</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS803</SKZ>
+    <Schule>Pädagogische Hochschule Vorarlberg</Schule>
+    <Straße>Liechtensteinerstraße 33–37</Straße>
+    <PLZ>6800</PLZ>
+    <Ort>Feldkirch</Ort>
+    <Telefon>+43 5522 31199-0</Telefon>
+    <Fax/>
+    <E-Mail>studienabteilung@ph-vorarlberg.ac.at</E-Mail>
+    <Webseite>www.ph-vorarlberg.ac.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Pädagogische Hochschule</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Lehramt Primarstufe</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lehramt Sekundarstufe Allgemeinbildung</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lehramt Sekundarstufe Berufsbildung</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <!-- ===== Wien ===== -->
+
+  <Schuldaten>
+    <SKZ>HS901</SKZ>
+    <Schule>Akademie der bildenden Künste Wien</Schule>
+    <Straße>Schillerplatz 3</Straße>
+    <PLZ>1010</PLZ>
+    <Ort>Wien</Ort>
+    <Telefon>+43 1 588 16-0</Telefon>
+    <Fax/>
+    <E-Mail>info@akbild.ac.at</E-Mail>
+    <Webseite>www.akbild.ac.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Universität</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Architektur</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Bildende Kunst (Diplom)</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Bühnengestaltung (Diplom)</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Konservierung und Restaurierung (Diplom)</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lehramt Kunst und Bild / Textil und Gestaltung</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS902</SKZ>
+    <Schule>BOKU University</Schule>
+    <Straße>Gregor-Mendel-Straße 33</Straße>
+    <PLZ>1180</PLZ>
+    <Ort>Wien</Ort>
+    <Telefon>+43 1 47654-0</Telefon>
+    <Fax/>
+    <E-Mail/>
+    <Webseite>www.boku.ac.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Universität</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Lebensmittel- und Biotechnologie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Landschaftsplanung und Landschaftsarchitektur</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Forstwirtschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Holz- und Naturfasertechnologie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Umwelt- und Bioressourcenmanagement</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Umweltingenieurwissenschaften</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Agrarwissenschaften</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Pferdewissenschaften (mit VetMed)</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS903</SKZ>
+    <Schule>Medizinische Universität Wien</Schule>
+    <Straße>Spitalgasse 23</Straße>
+    <PLZ>1090</PLZ>
+    <Ort>Wien</Ort>
+    <Telefon>+43 1 40160-0</Telefon>
+    <Fax/>
+    <E-Mail/>
+    <Webseite>www.meduniwien.ac.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Universität</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Humanmedizin (Diplom)</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Zahnmedizin (Diplom)</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS904</SKZ>
+    <Schule>Technische Universität Wien</Schule>
+    <Straße>Karlsplatz 13</Straße>
+    <PLZ>1040</PLZ>
+    <Ort>Wien</Ort>
+    <Telefon>+43 1 58801-0</Telefon>
+    <Fax/>
+    <E-Mail/>
+    <Webseite>www.tuwien.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Universität</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Architektur</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Bauingenieurwesen</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Elektrotechnik und Informationstechnik</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Geodäsie und Geoinformation</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Informatik</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Wirtschaftsinformatik</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Technische Informatik</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Maschinenbau</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Wirtschaftsingenieurwesen – Maschinenbau</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Raumplanung und Raumordnung</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Technische Chemie</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Verfahrenstechnik</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Technische Mathematik</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Technische Physik</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Umweltingenieurwesen</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lehramt Sekundarstufe Allgemeinbildung</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS905</SKZ>
+    <Schule>Universität Wien</Schule>
+    <Straße>Universitätsring 1</Straße>
+    <PLZ>1010</PLZ>
+    <Ort>Wien</Ort>
+    <Telefon>+43 1 4277-0</Telefon>
+    <Fax/>
+    <E-Mail/>
+    <Webseite>www.univie.ac.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Universität</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Afrikawissenschaften</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Ägyptologie</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Alte Geschichte und Altertumskunde</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Astronomie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Betriebswirtschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Bildungswissenschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Biologie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Byzantinistik und Neogräzistik</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Chemie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Deutsche Philologie</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>English and American Studies</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Erdwissenschaften</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Ernährungswissenschaften</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Europäische Ethnologie</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Evangelische Fachtheologie</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Geographie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Geschichte</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Hungarologie und Fennistik</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Informatik</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Internationale Betriebswirtschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Internationale Rechtswissenschaften</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Islamisch-Theologische Studien</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Japanologie</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Judaistik</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Katholische Fachtheologie (Diplom)</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Klassische Archäologie</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Klassische Philologie</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Koreanologie</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Kultur- und Sozialanthropologie</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Kunstgeschichte</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lehramt Sekundarstufe Allgemeinbildung</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Mathematical Foundations of Data Science</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Mathematik</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Meteorologie und Klima</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Musikwissenschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Orientalistik</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Pharmazie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Philosophie</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Physik</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Politikwissenschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Psychologie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Publizistik- und Kommunikationswissenschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Rechtswissenschaften (Diplom)</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Religionspädagogik</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Romanistik</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Sinologie</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Skandinavistik</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Slawistik</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Soziologie</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Sport- und Bewegungswissenschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Sprachen und Kulturen Südasiens und Tibets</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Sprachwissenschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Statistik und Data Analytics</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Theater-, Film- und Medienwissenschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Transkulturelle Kommunikation</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Urgeschichte und Historische Archäologie</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Vergleichende Literaturwissenschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Volkswirtschaftslehre</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Wirtschaftsinformatik</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS906</SKZ>
+    <Schule>Universität für angewandte Kunst Wien</Schule>
+    <Straße>Oskar-Kokoschka-Platz 2</Straße>
+    <PLZ>1010</PLZ>
+    <Ort>Wien</Ort>
+    <Telefon>+43 1 71133-2160</Telefon>
+    <Fax/>
+    <E-Mail>info@uni-ak.ac.at</E-Mail>
+    <Webseite>www.dieangewandte.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Universität</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Konservierung und Restaurierung (Diplom)</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Design (Diplom)</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Bildende Kunst (Diplom)</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Industrial Design Investigations (Diplom)</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Medienkunst (Diplom)</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Bühnengestaltung (Diplom)</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lehramt Kunst und Gestaltung / Technik und Design</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Cross-Disciplinary Strategies</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Sprachkunst</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>TransArts – Transdisziplinäre Kunst</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Transformation Studies. Art x Science</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS907</SKZ>
+    <Schule>Veterinärmedizinische Universität Wien</Schule>
+    <Straße>Veterinärplatz 1</Straße>
+    <PLZ>1210</PLZ>
+    <Ort>Wien</Ort>
+    <Telefon>+43 1 25077-0</Telefon>
+    <Fax/>
+    <E-Mail/>
+    <Webseite>www.vetmeduni.ac.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Universität</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Veterinärmedizin (Diplom)</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Biomedizin und Biotechnologie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Pferdewissenschaften (mit BOKU)</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS908</SKZ>
+    <Schule>Wirtschaftsuniversität Wien</Schule>
+    <Straße>Welthandelsplatz 1</Straße>
+    <PLZ>1020</PLZ>
+    <Ort>Wien</Ort>
+    <Telefon>+43 1 31336-0</Telefon>
+    <Fax/>
+    <E-Mail/>
+    <Webseite>www.wu.ac.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Universität</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Wirtschafts- und Sozialwissenschaften</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Business and Economics</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Wirtschaftsrecht</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS909</SKZ>
+    <Schule>mdw – Universität für Musik und darstellende Kunst Wien</Schule>
+    <Straße>Anton-von-Webern-Platz 1</Straße>
+    <PLZ>1030</PLZ>
+    <Ort>Wien</Ort>
+    <Telefon>+43 1 71155</Telefon>
+    <Fax/>
+    <E-Mail/>
+    <Webseite>www.mdw.ac.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Universität</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Instrumentalstudium Konzertfach</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Instrumental- und Gesangspädagogik (IGP)</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Popularmusik</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Gesang</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Dirigieren</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Komposition und Musiktheorie</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Tonmeister*in (Diplom)</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Musik- und Bewegungspädagogik / Rhythmik</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Musiktherapie</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Film und Fernsehen (Filmakademie Wien)</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Schauspiel (Max Reinhardt Seminar) (Diplom)</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lehramt Musikerziehung / Instrumentalmusikerziehung</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS910</SKZ>
+    <Schule>Central European University (CEU)</Schule>
+    <Straße>Quellenstraße 51</Straße>
+    <PLZ>1100</PLZ>
+    <Ort>Wien</Ort>
+    <Telefon>+43 1 252307111</Telefon>
+    <Fax/>
+    <E-Mail>admissions@ceu.edu</E-Mail>
+    <Webseite>www.ceu.edu</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Privatuniversität</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Culture, Politics and Society</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Data Science and Society</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Philosophy, Politics and Economics</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS911</SKZ>
+    <Schule>Charlotte Fresenius Privatuniversität</Schule>
+    <Straße>Christine-Touaillon-Straße 11</Straße>
+    <PLZ>1220</PLZ>
+    <Ort>Wien</Ort>
+    <Telefon>+43 800 333 401</Telefon>
+    <Fax/>
+    <E-Mail/>
+    <Webseite>www.charlotte-freseniusuni.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Privatuniversität</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Psychologie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS912</SKZ>
+    <Schule>JAM MUSIC LAB Private University for Jazz and Popular Music Vienna</Schule>
+    <Straße>Guglgasse 8, Gasometer B</Straße>
+    <PLZ>1110</PLZ>
+    <Ort>Wien</Ort>
+    <Telefon>+43 1 9466846</Telefon>
+    <Fax/>
+    <E-Mail>office@jammusiclab.at</E-Mail>
+    <Webseite>www.jammusiclab.com</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Privatuniversität</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Jazz und Popularmusik (Instrumental / Gesang)</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Komposition und Arrangement</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Musikpädagogik (IGP)</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS913</SKZ>
+    <Schule>MODUL University Vienna</Schule>
+    <Straße>Am Kahlenberg 1</Straße>
+    <PLZ>1190</PLZ>
+    <Ort>Wien</Ort>
+    <Telefon>+43 1 3203555-0</Telefon>
+    <Fax/>
+    <E-Mail/>
+    <Webseite>www.modul.ac.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Privatuniversität</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>International Management</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Tourism and Hospitality Management</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Applied Data Science</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS914</SKZ>
+    <Schule>MUK – Musik und Kunst Privatuniversität der Stadt Wien</Schule>
+    <Straße>Johannesgasse 4a</Straße>
+    <PLZ>1010</PLZ>
+    <Ort>Wien</Ort>
+    <Telefon>+43 1 512 7747-0</Telefon>
+    <Fax/>
+    <E-Mail/>
+    <Webseite>www.muk.ac.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Privatuniversität</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Instrumentalstudium Konzertfach</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Instrumental- und Gesangspädagogik (IGP)</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Gesang</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Jazz</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Komposition</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Alte Musik</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Schauspiel</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Musikalisches Unterhaltungstheater (Musical)</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Tanz</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS915</SKZ>
+    <Schule>Sigmund Freud PrivatUniversität</Schule>
+    <Straße>Freudplatz 1</Straße>
+    <PLZ>1020</PLZ>
+    <Ort>Wien</Ort>
+    <Telefon>+43 1 7984098</Telefon>
+    <Fax/>
+    <E-Mail/>
+    <Webseite>www.sfu.ac.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Privatuniversität</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Psychologie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Psychotherapiewissenschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Humanmedizin</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Rechtswissenschaften</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS916</SKZ>
+    <Schule>Webster Vienna Private University</Schule>
+    <Straße>Praterstraße 23</Straße>
+    <PLZ>1020</PLZ>
+    <Ort>Wien</Ort>
+    <Telefon>+43 1 269 9293-0</Telefon>
+    <Fax/>
+    <E-Mail>admissions@webster.ac.at</E-Mail>
+    <Webseite>www.webster.ac.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Privatuniversität</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Business Administration</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>International Relations</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Psychology</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Media Communications</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Computer Science</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS917</SKZ>
+    <Schule>FH Technikum Wien</Schule>
+    <Straße>Höchstädtplatz 6</Straße>
+    <PLZ>1200</PLZ>
+    <Ort>Wien</Ort>
+    <Telefon>+43 1 3334077-0</Telefon>
+    <Fax/>
+    <E-Mail>studienberatung@technikum-wien.at</E-Mail>
+    <Webseite>www.technikum-wien.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Fachhochschule</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Biomedical Engineering</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Elektronik</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Erneuerbare Energien</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Human Factors and Sports Engineering</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Informatik</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Informations- und Kommunikationssysteme</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Internationales Wirtschaftsingenieurwesen</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Maschinenbau</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Mechatronik und Robotik</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Nachhaltige Umwelt- und Bioprozesstechnik</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Wasserstofftechnik</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Wirtschaftsinformatik</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS918</SKZ>
+    <Schule>FH des BFI Wien</Schule>
+    <Straße>Wohlmutstraße 22</Straße>
+    <PLZ>1020</PLZ>
+    <Ort>Wien</Ort>
+    <Telefon>+43 1 7201286</Telefon>
+    <Fax/>
+    <E-Mail>info@fh-vie.ac.at</E-Mail>
+    <Webseite>www.fh-vie.ac.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Fachhochschule</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Europäische Wirtschafts- und Unternehmensführung</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Bank- und Finanzwirtschaft</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Logistik und Transportmanagement</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Human Resource Management</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Film-, TV- und Games-Produktion</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Sales &amp; Marketing</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Sustainable Management</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS919</SKZ>
+    <Schule>FHWien der WKW</Schule>
+    <Straße>Währinger Gürtel 97</Straße>
+    <PLZ>1180</PLZ>
+    <Ort>Wien</Ort>
+    <Telefon>+43 1 47677-5744</Telefon>
+    <Fax/>
+    <E-Mail>servicepoint@fh-wien.ac.at</E-Mail>
+    <Webseite>www.fh-wien.ac.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Fachhochschule</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Kommunikationsmanagement</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Digital Economy</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Financial Management</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Human Resources &amp; Organisation</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Journalismus &amp; Medienmanagement</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Management &amp; Entrepreneurship</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Marketing &amp; Sales Management</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Real Estate Management</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Tourism &amp; Hospitality Management</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS920</SKZ>
+    <Schule>Hochschule Campus Wien</Schule>
+    <Straße>Favoritenstraße 226</Straße>
+    <PLZ>1100</PLZ>
+    <Ort>Wien</Ort>
+    <Telefon>+43 1 6066877</Telefon>
+    <Fax/>
+    <E-Mail>rektorat@fh-campuswien.ac.at</E-Mail>
+    <Webseite>www.fh-campuswien.ac.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Fachhochschule</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Angewandte Elektronik und Technische Informatik</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet><Themengebiet>prog</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Architektur – Green Building</Bezeichnung>
+        <Themengebiete><Themengebiet>design</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Bauingenieurwesen – Baumanagement</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Bioengineering</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Clinical Engineering</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Computer Science and Digital Communications</Bezeichnung>
+        <Themengebiete><Themengebiet>prog</Themengebiet><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Molekulare Biotechnologie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>High Tech Manufacturing</Bezeichnung>
+        <Themengebiete><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Nachhaltige Verpackungstechnologie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Nachhaltiges Ressourcenmanagement</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Integriertes Sicherheitsmanagement</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Public Management</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Tax Management</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Soziale Arbeit</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Elementarpädagogik</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Sozialmanagement in der Elementarpädagogik</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Biomedizinische Analytik</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Diätologie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Ergotherapie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Gesundheits- und Krankenpflege</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Hebammen</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Logopädie – Phoniatrie – Audiologie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Orthoptik</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Physiotherapie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Radiologietechnologie</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>tech</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS921</SKZ>
+    <Schule>Lauder Business School</Schule>
+    <Straße>Hofzeile 18–20</Straße>
+    <PLZ>1190</PLZ>
+    <Ort>Wien</Ort>
+    <Telefon>+43 1 369-1818</Telefon>
+    <Fax/>
+    <E-Mail>admission@lbs.ac.at</E-Mail>
+    <Webseite>www.lbs.ac.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Fachhochschule</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>International Business Administration</Bezeichnung>
+        <Themengebiete><Themengebiet>biz</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS922</SKZ>
+    <Schule>Hochschule für Agrar- und Umweltpädagogik</Schule>
+    <Straße>Angermayergasse 1</Straße>
+    <PLZ>1130</PLZ>
+    <Ort>Wien</Ort>
+    <Telefon>+43 1 877 22 66-0</Telefon>
+    <Fax/>
+    <E-Mail/>
+    <Webseite>www.haup.ac.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Pädagogische Hochschule</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Agrar- und Umweltpädagogik</Bezeichnung>
+        <Themengebiete><Themengebiet>sci</Themengebiet><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lehramt Sekundarstufe Berufsbildung – Agrarpädagogik</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet><Themengebiet>sci</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS923</SKZ>
+    <Schule>Pädagogische Hochschule Wien</Schule>
+    <Straße>Grenzackerstraße 18</Straße>
+    <PLZ>1100</PLZ>
+    <Ort>Wien</Ort>
+    <Telefon>+43 1 60118-0</Telefon>
+    <Fax/>
+    <E-Mail>office@phwien.ac.at</E-Mail>
+    <Webseite>www.phwien.ac.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Pädagogische Hochschule</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Lehramt Primarstufe</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lehramt Sekundarstufe Allgemeinbildung</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lehramt Sekundarstufe Berufsbildung</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Elementarpädagogik</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+  <Schuldaten>
+    <SKZ>HS924</SKZ>
+    <Schule>KPH Wien/Krems</Schule>
+    <Straße>Mayerweckstraße 1</Straße>
+    <PLZ>1210</PLZ>
+    <Ort>Wien</Ort>
+    <Telefon>+43 1 29108-106</Telefon>
+    <Fax/>
+    <E-Mail>office@kphvie.ac.at</E-Mail>
+    <Webseite>www.kphvie.ac.at</Webseite>
+    <Amtstitel/>
+    <Anrede/>
+    <Nachname/>
+    <Vorname/>
+    <AkadTitel1/>
+    <Berufstitel/>
+    <AkadTitel2/>
+    <Schultyp>Private Pädagogische Hochschule</Schultyp>
+    <Zweige>
+      <Zweig>
+        <Bezeichnung>Lehramt Primarstufe</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Lehramt Sekundarstufe Allgemeinbildung</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+      <Zweig>
+        <Bezeichnung>Elementarbildung: Inklusion und Leadership</Bezeichnung>
+        <Themengebiete><Themengebiet>lang</Themengebiet></Themengebiete>
+      </Zweig>
+    </Zweige>
+  </Schuldaten>
+
+</Schulen>

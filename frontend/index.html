@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sansation:wght@400;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2026-12-01">
 </head>
 <body>
 
@@ -339,30 +339,37 @@
     <form class="signup-form" data-step="signup-school" novalidate hidden>
       <div class="form-head">
         <p class="eyebrow" data-eyebrow></p>
-        <h1 class="h1" tabindex="-1">Deine aktuelle <em>Schule</em>.</h1>
-        <p class="sub"><span class="text-desktop">Such deine Schule und wähl deinen Zweig und deine Schulstufe aus. Damit wissen wir, wo du gerade stehst und welche Themen für dich passen.</span><span class="text-mobile">Wähle deine Schule, deinen Zweig und deine Schulstufe.</span></p>
+        <h1 class="h1" tabindex="-1">Deine aktuelle <em data-kind-f data-schule="Schule" data-hochschule="Uni, FH oder PH">Schule</em>.</h1>
+        <p class="sub"><span class="text-desktop" data-kind-f data-schule="Such deine Schule und wähl deinen Zweig und deine Schulstufe aus. Damit wissen wir, wo du gerade stehst und welche Themen für dich passen." data-hochschule="Such deine Uni, FH oder PH und wähl dein Studium und dein Semester aus. Damit wissen wir, wo du gerade stehst und welche Themen für dich passen.">Such deine Schule und wähl deinen Zweig und deine Schulstufe aus. Damit wissen wir, wo du gerade stehst und welche Themen für dich passen.</span><span class="text-mobile" data-kind-f data-schule="Wähle deine Schule, deinen Zweig und deine Schulstufe." data-hochschule="Wähle deine Uni, FH oder PH, dein Studium und dein Semester.">Wähle deine Schule, deinen Zweig und deine Schulstufe.</span></p>
       </div>
       <div class="field">
-        <label class="label" for="f-school">Welche Schule besuchst du gerade?<span class="req" aria-hidden="true">*</span></label>
+        <span class="label" id="f-kind-label">Wo bist du gerade?</span>
+        <div class="tabs kind-tabs" id="f-kind" role="group" aria-labelledby="f-kind-label">
+          <button type="button" class="tab" data-kind="schule" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Schule</button>
+          <button type="button" class="tab" data-kind="hochschule" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-cap"/></svg>Uni, FH oder PH</button>
+        </div>
+      </div>
+      <div class="field">
+        <label class="label" for="f-school"><span data-kind-f data-schule="Welche Schule besuchst du gerade?" data-hochschule="An welcher Uni, FH oder PH studierst du gerade?">Welche Schule besuchst du gerade?</span><span class="req" aria-hidden="true">*</span></label>
         <div class="combo">
           <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
           <input class="input" id="f-school" type="text" role="combobox" aria-expanded="false" aria-controls="f-school-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Name, Ort oder Postleitzahl eingeben" data-required data-combo="f" aria-required="true" aria-describedby="f-school-hint">
-          <ul class="combo-list" id="f-school-list" role="listbox" aria-label="Schulen" hidden></ul>
+          <ul class="combo-list" id="f-school-list" role="listbox" aria-label="Schulen" data-kind-f-attr="aria-label" data-schule="Schulen" data-hochschule="Unis, FHs und PHs" hidden></ul>
         </div>
-        <p class="hint" id="f-school-hint">Tipp: Such nach dem Namen, dem Ort oder der Postleitzahl und wähl deine Schule aus der Liste.</p>
+        <p class="hint" id="f-school-hint" data-kind-f data-schule="Tipp: Such nach dem Namen, dem Ort oder der Postleitzahl und wähl deine Schule aus der Liste." data-hochschule="Tipp: Such nach dem Namen (z. B. JKU, TU Graz, FH Technikum, PH Wien), dem Ort oder der Postleitzahl. Privatuniversitäten und Privathochschulen sind auch dabei.">Tipp: Such nach dem Namen, dem Ort oder der Postleitzahl und wähl deine Schule aus der Liste.</p>
         <p class="sr-only" id="f-school-status" aria-live="polite"></p>
         <p class="error" id="f-school-err" hidden></p>
       </div>
       <div class="grid-2">
         <div class="field">
-          <label class="label" for="f-branch">Zweig<span class="req" aria-hidden="true">*</span></label>
-          <select class="input select" id="f-branch" data-required data-msg="Bitte wähle deinen Zweig aus." disabled></select>
+          <label class="label" for="f-branch"><span data-kind-f data-schule="Zweig" data-hochschule="Studium">Zweig</span><span class="req" aria-hidden="true">*</span></label>
+          <select class="input select" id="f-branch" data-required data-msg="Bitte wähle deinen Zweig aus." data-kind-f-attr="data-msg" data-schule="Bitte wähle deinen Zweig aus." data-hochschule="Bitte wähle dein Studium aus." disabled></select>
           <p class="hint" id="f-branch-hint" hidden></p>
           <p class="error" id="f-branch-err" hidden></p>
         </div>
         <div class="field">
-          <label class="label" for="f-level">Schulstufe<span class="req" aria-hidden="true">*</span></label>
-          <select class="input select" id="f-level" data-required data-msg="Bitte wähle deine Schulstufe aus." disabled></select>
+          <label class="label" for="f-level"><span data-kind-f data-schule="Schulstufe" data-hochschule="Semester">Schulstufe</span><span class="req" aria-hidden="true">*</span></label>
+          <select class="input select" id="f-level" data-required data-msg="Bitte wähle deine Schulstufe aus." data-kind-f-attr="data-msg" data-schule="Bitte wähle deine Schulstufe aus." data-hochschule="Bitte wähle dein Semester aus." disabled></select>
           <p class="hint" id="f-level-hint" aria-live="polite"></p>
           <p class="error" id="f-level-err" hidden></p>
         </div>
@@ -380,7 +387,7 @@
       <div class="form-head">
         <p class="eyebrow" data-eyebrow></p>
         <h1 class="h1" tabindex="-1">Dein bisheriger <em>Abschluss</em>.</h1>
-        <p class="sub"><span class="text-desktop">Die Pflichtschule dauert 9 Schuljahre. Ob du sie schon abgeschlossen hast, haben wir aus deiner Schulstufe abgeleitet.</span><span class="text-mobile">Wir haben aus deiner Schulstufe abgeleitet, ob du die Pflichtschule abgeschlossen hast.</span></p>
+        <p class="sub"><span class="text-desktop" data-kind-f data-schule="Die Pflichtschule dauert 9 Schuljahre. Ob du sie schon abgeschlossen hast, haben wir aus deiner Schulstufe abgeleitet." data-hochschule="Da du schon studierst, hast du die Pflichtschule abgeschlossen. Wähl noch aus, mit welchem Abschluss du zum Studium gekommen bist.">Die Pflichtschule dauert 9 Schuljahre. Ob du sie schon abgeschlossen hast, haben wir aus deiner Schulstufe abgeleitet.</span><span class="text-mobile" data-kind-f data-schule="Wir haben aus deiner Schulstufe abgeleitet, ob du die Pflichtschule abgeschlossen hast." data-hochschule="Du studierst, die Pflichtschule hast du also abgeschlossen.">Wir haben aus deiner Schulstufe abgeleitet, ob du die Pflichtschule abgeschlossen hast.</span></p>
       </div>
       <div class="fieldset">
         <label class="check check-card"><input type="checkbox" id="f-compulsory" aria-describedby="f-compulsory-hint" disabled> Pflichtschule abgeschlossen</label>
@@ -763,26 +770,33 @@
               <dl class="acc-view" id="view-school"></dl>
               <form class="acc-form" id="form-school" novalidate hidden>
                 <div class="field">
-        <label class="label" for="a-school">Welche Schule besuchst du gerade?</label>
+        <span class="label" id="a-kind-label">Wo bist du gerade?</span>
+        <div class="tabs kind-tabs" id="a-kind" role="group" aria-labelledby="a-kind-label">
+          <button type="button" class="tab" data-kind="schule" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Schule</button>
+          <button type="button" class="tab" data-kind="hochschule" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-cap"/></svg>Uni, FH oder PH</button>
+        </div>
+      </div>
+      <div class="field">
+        <label class="label" for="a-school"><span data-kind-a data-schule="Welche Schule besuchst du gerade?" data-hochschule="An welcher Uni, FH oder PH studierst du gerade?">Welche Schule besuchst du gerade?</span></label>
         <div class="combo">
           <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
           <input class="input" id="a-school" type="text" role="combobox" aria-expanded="false" aria-controls="a-school-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Name, Ort oder Postleitzahl eingeben" data-required data-combo="a" aria-required="true" aria-describedby="a-school-hint">
-          <ul class="combo-list" id="a-school-list" role="listbox" aria-label="Schulen" hidden></ul>
+          <ul class="combo-list" id="a-school-list" role="listbox" aria-label="Schulen" data-kind-a-attr="aria-label" data-schule="Schulen" data-hochschule="Unis, FHs und PHs" hidden></ul>
         </div>
-        <p class="hint" id="a-school-hint">Tipp: Such nach dem Namen, dem Ort oder der Postleitzahl und wähl deine Schule aus der Liste.</p>
+        <p class="hint" id="a-school-hint" data-kind-a data-schule="Tipp: Such nach dem Namen, dem Ort oder der Postleitzahl und wähl deine Schule aus der Liste." data-hochschule="Tipp: Such nach dem Namen (z. B. JKU, TU Graz, FH Technikum, PH Wien), dem Ort oder der Postleitzahl. Privatuniversitäten und Privathochschulen sind auch dabei.">Tipp: Such nach dem Namen, dem Ort oder der Postleitzahl und wähl deine Schule aus der Liste.</p>
         <p class="sr-only" id="a-school-status" aria-live="polite"></p>
         <p class="error" id="a-school-err" hidden></p>
       </div>
       <div class="grid-2">
         <div class="field">
-          <label class="label" for="a-branch">Zweig</label>
-          <select class="input select" id="a-branch" data-required data-msg="Bitte wähle deinen Zweig aus." disabled></select>
+          <label class="label" for="a-branch"><span data-kind-a data-schule="Zweig" data-hochschule="Studium">Zweig</span></label>
+          <select class="input select" id="a-branch" data-required data-msg="Bitte wähle deinen Zweig aus." data-kind-a-attr="data-msg" data-schule="Bitte wähle deinen Zweig aus." data-hochschule="Bitte wähle dein Studium aus." disabled></select>
           <p class="hint" id="a-branch-hint" hidden></p>
           <p class="error" id="a-branch-err" hidden></p>
         </div>
         <div class="field">
-          <label class="label" for="a-level">Schulstufe</label>
-          <select class="input select" id="a-level" data-required data-msg="Bitte wähle deine Schulstufe aus." disabled></select>
+          <label class="label" for="a-level"><span data-kind-a data-schule="Schulstufe" data-hochschule="Semester">Schulstufe</span></label>
+          <select class="input select" id="a-level" data-required data-msg="Bitte wähle deine Schulstufe aus." data-kind-a-attr="data-msg" data-schule="Bitte wähle deine Schulstufe aus." data-hochschule="Bitte wähle dein Semester aus." disabled></select>
           <p class="hint" id="a-level-hint" aria-live="polite"></p>
           <p class="error" id="a-level-err" hidden></p>
         </div>
@@ -980,9 +994,9 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"><svg class="i"><use href="#i-check"/></svg><span id="toast-text"></span></div>
 
-<script src="data/schulen-fallback.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="script.js"></script>
+<!-- ?v=…: neue Adresse, damit Browser keine alte Kopie aus dem Cache nehmen. Bei größeren Änderungen hochzählen. -->
+<script src="script.js?v=2026-12-01"></script>
 </body>
 </html>

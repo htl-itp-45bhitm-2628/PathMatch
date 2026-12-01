@@ -1,5 +1,6 @@
 /* PathMatch – Click-Dummy
-   Reines Vanilla-JS. Alle Daten sind Beispieldaten, es gibt kein Backend.
+   Reines Vanilla-JS. Die Schul- und Hochschulliste kommt vom Backend (GET /api/schulen), ohne Backend aus den
+   XML-Dateien in data/. Alle anderen Daten (Angebote, Matching) sind noch Beispieldaten.
    Favoriten und Kategorien werden nur im Browser (localStorage) gemerkt. */
 (function () {
   'use strict';
@@ -137,17 +138,37 @@
   var OFFER_BY_ID = {};
   OFFERS.forEach(function (o) { OFFER_BY_ID[o.id] = o; });
 
-  /* ---------- Schulen (kommen aus einer XML-Datei im Ordner data) ---------- */
-  // Welche Liste der Prototyp nutzt: data/schulen_ooe.xml (echte Daten) oder data/dummySchulen.xml (Beispieldaten).
-  // Nach dem Umstellen einmal `python3 tools/sync-fallback.py` ausführen (siehe README).
-  var SCHOOLS_URL = 'data/schulen_ooe.xml';
+  /* ---------- Schulen und Hochschulen ----------
+     Woher die Liste kommt (der Reihe nach):
+       1. Backend: GET API_BASE + /api/schulen (Quarkus, Daten aus MySQL)
+       2. Läuft das Backend nicht: direkt die XML-Dateien aus SCHOOL_SOURCES
+       3. Per Doppelklick geöffnet (file://): die eingebettete Kopie aus data/schulen-fallback.js
+          (erzeugt mit `python3 tools/sync-fallback.py`) */
+  // Adresse des Backends. Standard: gleicher Rechner, Port 8080 (passt zu docker-compose und `quarkus dev`).
+  // Zum Umstellen vor script.js setzen: <script>window.PATHMATCH_API_BASE = 'https://…';</script>
+  var API_BASE = window.PATHMATCH_API_BASE ||
+    (/^https?:$/.test(location.protocol) ? location.protocol + '//' + (location.hostname || 'localhost') + ':8080' : 'http://localhost:8080');
+  // So lange warten wir aufs Backend, danach gelten die XML-Dateien. `quarkus dev` kompiliert beim ersten Aufruf nach
+  // einer Code-Änderung neu, das dauert ein paar Sekunden.
+  var API_TIMEOUT_MS = 8000;
+  // Die XML-Listen. kind: 'schule' oder 'hochschule' (wie die Spalte kategorie in der Datenbank)
+  var SCHOOL_SOURCES = [
+    { kind: 'schule', url: 'data/schulen_ooe.xml' },
+    { kind: 'hochschule', url: 'data/hochschulen_oesterreich.xml' }
+  ];
+  var KINDS = {
+    schule:     { label: 'Schule', plural: 'Schulen', branch: 'Zweig', level: 'Schulstufe', noun: 'deine Schule' },
+    // Für Nutzer heißt es nicht nur "Hochschule", weil auch Unis, Privatunis, FH und PH gemeint sind
+    hochschule: { label: 'Uni, FH oder PH', plural: 'Unis, FHs und PHs', branch: 'Studium', level: 'Semester', noun: 'deine Uni, FH oder PH' }
+  };
   // Vorausgewählte Schule der Beispiel-Schülerin (SKZ, Name des Zweigs, Schulstufe)
   // (HTL Leonding in schulen_ooe.xml. Für dummySchulen.xml: skz '401901', branch 'Informatik'.)
-  var DEFAULT_PICK = { skz: '410427', branch: 'Informatik – Smart Cyber Systems', stufe: 13 };
+  var DEFAULT_PICK = { kind: 'schule', skz: '410427', branch: 'Informatik – Smart Cyber Systems', stufe: 13 };
   // Falls die Schulliste nicht geladen werden kann, gelten diese Werte
-  var PROFILE_FALLBACK = { school: 'HTL Leonding', skz: '', schoolType: '', branch: 'Informatik', level: '13. Schulstufe', stufe: 13, year: '5. Jahrgang', topics: ['prog', 'tech'], compulsory: true, degree: 'Pflichtschulabschluss' };
+  var PROFILE_FALLBACK = { kind: 'schule', school: 'HTL Leonding', skz: '', schoolType: '', branch: 'Informatik', level: '13. Schulstufe', stufe: 13, year: '5. Jahrgang', topics: ['prog', 'tech'], compulsory: true, degree: 'Pflichtschulabschluss' };
   var COMPULSORY_YEARS = 9;   // Schulpflicht in Österreich: 9 Schuljahre
   var MAX_HITS = 8;           // so viele Treffer zeigt die Schulsuche auf einmal
+  var MAX_SEMESTER = 12;      // Auswahl beim Semester (Bachelor dauert meist 6–8, Diplom bis 12 Semester)
 
   // Schulstufen je Schultyp. Gilt, wenn ein Zweig keine Angabe hat oder die Schule gar keine Zweige.
   // Reihenfolge zählt: der erste Treffer im Schultyp gewinnt.
@@ -169,12 +190,13 @@
   var SCHOOL_BY_ID = {};
   var schools = { ready: false, error: '', source: '' };
 
+  function isUni(school) { return !!school && school.kind === 'hochschule'; }
   function stufenForType(type) {
     var t = String(type || '').toLowerCase();
     for (var i = 0; i < STUFEN_BY_TYPE.length; i++) if (t.indexOf(STUFEN_BY_TYPE[i][0]) > -1) return [STUFEN_BY_TYPE[i][1], STUFEN_BY_TYPE[i][2]];
     return STUFEN_FALLBACK;
   }
-  function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss'); }
+  function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ß/g, 'ss'); }
   function topicKey(txt) {
     var t = String(txt || '').trim().toLowerCase();
     var keys = Object.keys(TOPICS);
@@ -193,78 +215,165 @@
     return k ? k.textContent.replace(/\s+/g, ' ').trim() : '';
   }
 
-  // Offizielle Schulnamen sind lang. Damit man auch mit den gängigen Abkürzungen findet (z. B. "HAK Wels"),
-  // hängen wir sie an den Suchtext an.
+  // Offizielle Namen sind lang. Damit man auch mit den gängigen Abkürzungen findet (z. B. "HAK Wels", "FH Kärnten",
+  // "JKU"), hängen wir sie an den Suchtext an.
   var SEARCH_ABBREVIATIONS = [
     [/handelsakademie/, 'hak'], [/handelsschule/, 'has'], [/technische bundeslehranstalt|hohere technische/, 'htl'],
     [/oberstufenrealgymnasium/, 'borg'], [/realgymnasium/, 'brg'], [/wirtschaftliche berufe/, 'hlw'],
-    [/elementarpadagogik/, 'bafep'], [/polytechnische/, 'pts']
+    [/elementarpadagogik/, 'bafep'], [/polytechnische/, 'pts'],
+    // Hochschulen
+    [/fachhochschule|hochschule fur angewandte|angewandte wissenschaften/, 'fh'],
+    [/padagogische hochschule/, 'ph'], [/technische universitat/, 'tu'], [/medizinische universitat/, 'meduni'],
+    [/wirtschaftsuniversitat/, 'wu'], [/johannes kepler/, 'jku'],
+    [/angewandte kunst|bildenden kunste/, 'kunstuni'], [/(universitat|hochschule).*musik|musik.*(universitat|hochschule)/, 'musikuni']
   ];
   function searchAbbreviations(text) {
     var t = norm(text);
     return SEARCH_ABBREVIATIONS.filter(function (a) { return a[0].test(t); }).map(function (a) { return a[1]; }).join(' ');
   }
 
-  function parseSchools(xmlText) {
+  /* Vereinheitlicht einen Eintrag (aus XML oder Backend): Standardwerte, Suchtext.
+     Bei Hochschulen sind die Zweige Studien, statt Schulstufen gibt es Semester (1 bis MAX_SEMESTER). */
+  function makeSchool(raw) {
+    var kind = raw.kind === 'hochschule' ? 'hochschule' : 'schule';
+    var def = kind === 'hochschule' ? [1, MAX_SEMESTER] : stufenForType(raw.type);
+    var zweige = (raw.zweige || []).map(function (z) {
+      if (!z || !z.name) return null;
+      var von = kind === 'hochschule' ? def[0] : parseInt(z.von, 10), bis = kind === 'hochschule' ? def[1] : parseInt(z.bis, 10);
+      if (!(von > 0)) von = def[0];
+      if (!(bis > 0)) bis = def[1];
+      if (bis < von) bis = von;
+      var topics = [];
+      (z.topics || []).forEach(function (t) { var k = topicKey(t); if (k && topics.indexOf(k) === -1) topics.push(k); });
+      return { name: z.name, von: von, bis: bis, topics: topics, diplom: / \(Diplom\)/.test(z.name) };
+    }).filter(Boolean);
+    var school = {
+      id: raw.id, kind: kind, name: raw.name, type: raw.type || '', zweige: zweige,
+      street: raw.street || '', zip: raw.zip || '', city: raw.city || '',
+      phone: raw.phone || '', email: raw.email || '', web: raw.web || ''
+    };
+    school.hay = norm([school.name, school.type, school.zip, school.city].join(' ')) + ' ' + searchAbbreviations(school.name + ' ' + school.type);
+    school.nameN = norm(school.name);
+    return school;
+  }
+
+  function parseSchools(xmlText, kind) {
     var doc = new DOMParser().parseFromString(xmlText, 'application/xml');
     var bad = doc.getElementsByTagName('parsererror')[0];
     if (bad) throw new Error('Die Schulliste ist kein gültiges XML: ' + bad.textContent.trim().split('\n')[0]);
-    var list = [], seen = {};
+    var list = [];
     Array.prototype.forEach.call(doc.getElementsByTagName('Schuldaten'), function (el, i) {
       var name = kidText(el, 'Schule');
       if (!name) return;
-      var id = kidText(el, 'SKZ') || ('schule-' + (i + 1));
-      if (seen[id]) return;
-      seen[id] = true;
-      var type = kidText(el, 'Schultyp');
-      var def = stufenForType(type);
       var zEl = kids(el, 'Zweige')[0];
-      var zweige = zEl ? kids(zEl, 'Zweig').map(function (z) {
-        var zname = kidText(z, 'Bezeichnung');
-        if (!zname) return null;
-        var von = parseInt(kidText(z, 'SchulstufeVon'), 10), bis = parseInt(kidText(z, 'SchulstufeBis'), 10);
-        if (!(von > 0)) von = def[0];
-        if (!(bis > 0)) bis = def[1];
-        if (bis < von) bis = von;
-        var topics = [], tEl = kids(z, 'Themengebiete')[0];
-        if (tEl) kids(tEl, 'Themengebiet').forEach(function (t) {
-          var k = topicKey(t.textContent);
-          if (k && topics.indexOf(k) === -1) topics.push(k);
-        });
-        return { name: zname, von: von, bis: bis, topics: topics };
-      }).filter(Boolean) : [];
-      var school = {
-        id: id, name: name, type: type, zweige: zweige,
+      list.push(makeSchool({
+        kind: kind, id: kidText(el, 'SKZ') || (kind + '-' + (i + 1)), name: name, type: kidText(el, 'Schultyp'),
         street: kidText(el, 'Straße'), zip: kidText(el, 'PLZ'), city: kidText(el, 'Ort'),
-        phone: kidText(el, 'Telefon'), email: kidText(el, 'E-Mail'), web: kidText(el, 'Webseite')
-      };
-      school.hay = norm([name, type, school.zip, school.city].join(' ')) + ' ' + searchAbbreviations(name + ' ' + type);
-      school.nameN = norm(name);
-      list.push(school);
+        phone: kidText(el, 'Telefon'), email: kidText(el, 'E-Mail'), web: kidText(el, 'Webseite'),
+        zweige: zEl ? kids(zEl, 'Zweig').map(function (z) {
+          var tEl = kids(z, 'Themengebiete')[0];
+          return {
+            name: kidText(z, 'Bezeichnung'), von: kidText(z, 'SchulstufeVon'), bis: kidText(z, 'SchulstufeBis'),
+            topics: tEl ? kids(tEl, 'Themengebiet').map(function (t) { return t.textContent; }) : []
+          };
+        }) : []
+      }));
     });
     if (!list.length) throw new Error('In der Schulliste wurde keine Schule gefunden (erwartet: <Schulen><Schuldaten>…).');
-    list.sort(function (a, b) { return a.name.localeCompare(b.name, 'de'); });
     return list;
   }
 
-  // Lädt die Schulliste (SCHOOLS_URL). Beim Öffnen per Doppelklick (file://) verbietet der Browser fetch();
-  // dann gilt die eingebettete Kopie aus data/schulen-fallback.js (erzeugt mit tools/sync-fallback.py).
+  // Ein Eintrag aus GET /api/schulen (SchuleDto im Backend)
+  function schoolFromApi(d) {
+    return makeSchool({
+      kind: String(d.kategorie || '').toLowerCase() === 'hochschule' ? 'hochschule' : 'schule',
+      id: d.skz, name: d.name, type: d.schultyp, street: d.strasse, zip: d.plz, city: d.ort,
+      phone: d.telefon, email: d.email, web: d.webseite,
+      zweige: (d.zweige || []).map(function (z) {
+        return { name: z.bezeichnung, von: z.schulstufeVon, bis: z.schulstufeBis, topics: z.themen || [] };
+      })
+    });
+  }
+
+  function fetchWithTimeout(url, ms) {
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, ms) : null;
+    return fetch(url, ctrl ? { signal: ctrl.signal, cache: 'no-store' } : { cache: 'no-store' })
+      .then(function (r) { clearTimeout(timer); return r; }, function (err) {
+        clearTimeout(timer);
+        throw new Error(err && err.name === 'AbortError' ? 'keine Antwort nach ' + ms / 1000 + ' s' : (err && err.message) || 'nicht erreichbar');
+      });
+  }
+
+  function loadFromApi() {
+    return fetchWithTimeout(API_BASE + '/api/schulen', API_TIMEOUT_MS)
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (data) {
+        if (!Array.isArray(data) || !data.length) throw new Error('das Backend liefert keine Schulen');
+        var list = data.map(schoolFromApi);
+        // Ältere Datenbank ohne Hochschulen (Spalte kategorie fehlt): dann lieber die XML-Dateien nehmen
+        if (!list.some(isUni)) throw new Error('das Backend liefert keine Hochschulen – Datenbank neu aufbauen: ./reset-database.sh im Projektordner');
+        return { list: list, source: 'api' };
+      });
+  }
+
+  // Die eingebettete Kopie (knapp 0,5 MB) wird nur geladen, wenn sie gebraucht wird. <script> geht auch bei file://.
+  var EMBEDDED_URL = 'data/schulen-fallback.js';
+  var embeddedPromise = null;
+  function loadEmbedded() {
+    if (!embeddedPromise) embeddedPromise = new Promise(function (resolve) {
+      if (window.PATHMATCH_SCHULEN_XML) { resolve(); return; }
+      var s = document.createElement('script');
+      s.src = EMBEDDED_URL;
+      s.onload = function () { resolve(); };
+      s.onerror = function () { resolve(); };   // fehlt die Datei, gibt es eben keine Kopie
+      document.head.appendChild(s);
+    }).then(function () {
+      var e = window.PATHMATCH_SCHULEN_XML || {};
+      return typeof e === 'string' ? { schule: e } : e;   // altes Format: nur eine Liste
+    });
+    return embeddedPromise;
+  }
+
+  // Liest alle XML-Listen. Fehlt eine Datei, gilt ihre eingebettete Kopie (data/schulen-fallback.js).
+  function loadFromXml() {
+    var usedFallback = false, problems = [];
+    return Promise.all(SCHOOL_SOURCES.map(function (src) {
+      return fetch(src.url, { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+        .catch(function (err) {
+          return loadEmbedded().then(function (embedded) {
+            if (embedded[src.kind]) { usedFallback = true; return embedded[src.kind]; }
+            throw new Error(src.url + ' konnte nicht geladen werden (' + err.message + ').');
+          });
+        })
+        .then(function (text) { return parseSchools(text, src.kind); })
+        .catch(function (err) { problems.push(err.message); return []; });
+    })).then(function (lists) {
+      var list = [].concat.apply([], lists);
+      if (!list.length) throw new Error(problems.join(' ') || 'Keine Schulliste gefunden.');
+      if (problems.length && window.console) console.warn('PathMatch: ' + problems.join(' '));
+      if (usedFallback && window.console) console.warn('PathMatch: Die XML-Dateien konnten nicht per fetch() geladen werden. Es wird die eingebettete Kopie aus data/schulen-fallback.js genutzt. Für die echten Dateien den Prototyp über einen lokalen Server öffnen.');
+      return { list: list, source: usedFallback ? 'fallback' : 'xml' };
+    });
+  }
+
   function loadSchools() {
-    return fetch(SCHOOLS_URL, { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
-      .then(function (text) { return { text: text, source: 'xml' }; }, function (err) {
-        if (window.PATHMATCH_SCHULEN_XML) {
-          if (window.console) console.warn('PathMatch: ' + SCHOOLS_URL + ' konnte nicht geladen werden (' + err.message + '). Es wird die eingebettete Kopie aus data/schulen-fallback.js genutzt. Für die echte Datei den Prototyp über einen lokalen Server öffnen.');
-          return { text: window.PATHMATCH_SCHULEN_XML, source: 'fallback' };
-        }
-        throw new Error(SCHOOLS_URL + ' konnte nicht geladen werden (' + err.message + ').');
+    return loadFromApi()
+      .catch(function (err) {
+        if (window.console) console.info('PathMatch: Backend (' + API_BASE + '/api/schulen) nicht genutzt: ' + err.message + '. Die Schulliste kommt aus den XML-Dateien.');
+        return loadFromXml();
       })
       .then(function (res) {
-        SCHOOLS = parseSchools(res.text);
+        var seen = {};
+        SCHOOLS = res.list.filter(function (sc) { if (seen[sc.id]) return false; seen[sc.id] = true; return true; });
+        SCHOOLS.sort(function (a, b) { return a.name.localeCompare(b.name, 'de'); });
         SCHOOL_BY_ID = {};
         SCHOOLS.forEach(function (sc) { SCHOOL_BY_ID[sc.id] = sc; });
         schools.source = res.source;
         schools.ready = true;
+        if (window.console) console.info('PathMatch: ' + SCHOOLS.filter(function (s) { return !isUni(s); }).length + ' Schulen und ' +
+          SCHOOLS.filter(isUni).length + ' Hochschulen geladen (Quelle: ' + { api: 'Backend', xml: 'XML-Dateien', fallback: 'eingebettete Kopie' }[res.source] + ').');
       })
       .catch(function (err) {
         schools.error = err.message;
@@ -272,10 +381,12 @@
       });
   }
 
-  function searchSchools(query) {
+  // kind: nur Schulen bzw. nur Hochschulen durchsuchen (leer = alle)
+  function searchSchools(query, kind) {
+    var pool = kind ? SCHOOLS.filter(function (sc) { return sc.kind === kind; }) : SCHOOLS;
     var terms = norm(query).split(/\s+/).filter(Boolean);
-    if (!terms.length) return SCHOOLS.slice();
-    return SCHOOLS.filter(function (sc) {
+    if (!terms.length) return pool.slice();
+    return pool.filter(function (sc) {
       return terms.every(function (t) { return sc.hay.indexOf(t) > -1; });
     }).map(function (sc) {
       return { sc: sc, rank: sc.nameN.indexOf(terms[0]) === 0 ? 0 : sc.nameN.indexOf(terms[0]) > -1 ? 1 : 2 };
@@ -283,21 +394,27 @@
       .map(function (x) { return x.sc; });
   }
 
-  // Schulstufen, die es im Zweig (oder, ohne Zweig, im Schultyp) gibt
+  // Schulstufen (bzw. Semester), die es im Zweig oder, ohne Zweig, im Schultyp gibt
   function stufeRange(school, zweig) {
-    return zweig ? [zweig.von, zweig.bis] : stufenForType(school ? school.type : '');
+    if (zweig) return [zweig.von, zweig.bis];
+    return isUni(school) ? [1, MAX_SEMESTER] : stufenForType(school ? school.type : '');
   }
-  // Wievielte Klasse bzw. welcher Jahrgang ist das? Rechnet sich aus der Schulstufe.
+  function levelText(school, stufe) {
+    return stufe ? stufe + '. ' + (isUni(school) ? 'Semester' : 'Schulstufe') : '';
+  }
+  // Wievielte Klasse bzw. welcher Jahrgang ist das? Rechnet sich aus der Schulstufe (Hochschule: aus dem Semester).
   function yearText(school, zweig, stufe) {
     if (!school || !stufe) return '';
+    if (isUni(school)) return Math.ceil(stufe / 2) + '. Studienjahr';
     var r = stufeRange(school, zweig), n = stufe - r[0] + 1, t = school.type.toLowerCase();
     var unit = t.indexOf('berufsschule') > -1 ? 'Lehrjahr'
       : (t.indexOf('oberstufenreal') === -1 && /volksschule|sonderschule|mittelschule|hauptschule|polytechn|allgemeinbildende|gymnasium|^ahs$/.test(t)) ? 'Klasse'
       : 'Jahrgang';
     return n + '. ' + unit;
   }
-  // Pflichtschule = 9 Schuljahre. Wer in der 10. Schulstufe oder höher ist, hat sie abgeschlossen.
-  function compulsoryInfo(stufe) {
+  // Pflichtschule = 9 Schuljahre. Wer in der 10. Schulstufe oder höher ist (oder studiert), hat sie abgeschlossen.
+  function compulsoryInfo(stufe, school) {
+    if (isUni(school)) return { done: true, text: 'Du studierst bereits, die 9 Pflichtschuljahre hast du damit schon hinter dir.' };
     if (!stufe) return { done: false, text: 'Sobald du deine Schulstufe gewählt hast, tragen wir das für dich ein.' };
     if (stufe > COMPULSORY_YEARS) return { done: true, text: 'Du bist in der ' + stufe + '. Schulstufe, die 9 Pflichtschuljahre hast du damit schon hinter dir.' };
     if (stufe === COMPULSORY_YEARS) return { done: false, text: 'Du bist in der 9. Schulstufe, dem letzten Pflichtschuljahr. Abgeschlossen hast du die Pflichtschule, sobald du dieses Schuljahr bestehst.' };
@@ -305,7 +422,9 @@
   }
   // Welche höchsten Abschlüsse zur aktuellen Schule passen: Wer gerade in einer Matura-Schule ist, hat noch keine Matura.
   // Wer in der Berufsschule ist, steckt mitten in der Lehre (also noch kein Lehrabschluss), kann aber schon maturiert haben.
+  // Wer studiert, ist mit Matura, Berufsreifeprüfung, Studienberechtigungsprüfung oder (an der FH) Lehrabschluss gekommen.
   function degreeChoices(school) {
+    if (isUni(school)) return ['Reifeprüfung (Matura)', 'Berufsreifeprüfung', 'Studienberechtigungsprüfung', 'Lehrabschluss', 'Bachelor'];
     var t = school ? school.type.toLowerCase() : '';
     if (t.indexOf('berufsschule') > -1) return ['Pflichtschulabschluss', 'Reifeprüfung (Matura)', 'Berufsreifeprüfung'];
     return ['Pflichtschulabschluss', 'Lehrabschluss'];
@@ -600,7 +719,8 @@
   function validate(input) {
     if (input.dataset.combo) {
       if (pickers[input.dataset.combo] && pickers[input.dataset.combo].hasSchool()) return '';
-      return schools.error ? 'Die Schulliste konnte nicht geladen werden.' : 'Bitte such deine Schule und wähl sie aus der Liste aus.';
+      var kind = pickers[input.dataset.combo] ? pickers[input.dataset.combo].kind() : 'schule';
+      return schools.error ? 'Die Schulliste konnte nicht geladen werden.' : 'Bitte such ' + KINDS[kind].noun + ' und wähl sie aus der Liste aus.';
     }
     var v = input.value.trim();
     if (!v) return input.dataset.msg || 'Bitte ausfüllen.';
@@ -643,8 +763,10 @@
     });
   });
 
-  /* ---------- Schulauswahl: Schule -> Zweig -> Schulstufe -> Pflichtschule und Abschluss ----------
-     Gleicher Baustein für die Registrierung (Präfix "f") und das Konto (Präfix "a"). */
+  /* ---------- Schulauswahl: Schule oder Hochschule -> Zweig/Studium -> Schulstufe/Semester -> Pflichtschule und Abschluss ----------
+     Gleicher Baustein für die Registrierung (Präfix "f") und das Konto (Präfix "a").
+     Texte, die von Schule/Hochschule abhängen, stehen im HTML: data-kind-f (Text) bzw. data-kind-f-attr="…" (Attribut),
+     jeweils mit data-schule="…" und data-hochschule="…". */
   var pickers = {};
   function setHint(node, text) {
     var target = node.querySelector('span') || node;
@@ -653,24 +775,53 @@
 
   function createPicker(x) {
     var el = {
+      kind: $('#' + x + '-kind'),
       school: $('#' + x + '-school'), list: $('#' + x + '-school-list'), status: $('#' + x + '-school-status'), card: $('#' + x + '-school-card'),
       branch: $('#' + x + '-branch'), branchHint: $('#' + x + '-branch-hint'),
       level: $('#' + x + '-level'), levelHint: $('#' + x + '-level-hint'),
       compulsory: $('#' + x + '-compulsory'), compHint: $('#' + x + '-compulsory-hint'),
       degWrap: $('#' + x + '-degree-wrap'), degree: $('#' + x + '-degree')
     };
-    var pk = { school: null, zweig: null, stufe: 0, hits: [], active: -1, open: false };
+    // touched: hat der Nutzer schon etwas angeklickt oder getippt? Dann überschreibt die Beispiel-Schule nichts.
+    var pk = { kind: 'schule', school: null, zweig: null, stufe: 0, hits: [], active: -1, open: false, touched: false };
+    var K = function () { return KINDS[pk.kind]; };
+    // Ohne gewählte Schule zählt die Auswahl im Umschalter (z. B. für Pflichtschule und Abschlüsse)
+    var current = function () { return pk.school || { kind: pk.kind, type: '' }; };
+
+    /* Umschalter Schule / Hochschule */
+    function setKind(kind) {
+      if (!has(KINDS, kind)) kind = 'schule';
+      pk.kind = kind;
+      $$('[data-kind]', el.kind).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.kind === kind)); });
+      $$('[data-kind-' + x + ']').forEach(function (n) { if (n.dataset[kind] != null) n.textContent = n.dataset[kind]; });
+      $$('[data-kind-' + x + '-attr]').forEach(function (n) { if (n.dataset[kind] != null) n.setAttribute(n.getAttribute('data-kind-' + x + '-attr'), n.dataset[kind]); });
+      if (pk.school && pk.school.kind !== kind) { el.school.value = ''; pk.school = null; pk.zweig = null; pk.stufe = 0; }
+      [el.school, el.branch, el.level].forEach(function (i) { setError(i, ''); });
+      fillBranches();
+      syncAll();
+    }
+    el.kind.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-kind]');
+      if (!b) return;
+      pk.touched = true;
+      if (b.dataset.kind === pk.kind) return;
+      setKind(b.dataset.kind);
+      el.school.focus();
+    });
 
     /* Kärtchen mit Überblick über die gewählte Schule */
     function renderCard() {
       var sc = pk.school;
       if (!sc) { el.card.hidden = true; el.card.innerHTML = ''; return; }
       var addr = [sc.street, [sc.zip, sc.city].filter(Boolean).join(' ')].filter(Boolean).join(', ');
-      var html = '';
+      var html = '', n = sc.zweige.length;
       if (sc.type) html += '<span class="tag">' + icon('i-cap') + esc(sc.type) + '</span>';
       html += '<p class="school-card-name">' + esc(sc.name) + '</p>';
       if (addr) html += '<p class="school-card-line">' + icon('i-pin') + '<span>' + esc(addr) + '</span></p>';
-      if (sc.zweige.length) html += '<p class="school-card-line">' + icon('i-list') + '<span>' + sc.zweige.length + (sc.zweige.length === 1 ? ' Zweig' : ' Zweige') + ' an dieser Schule</span></p>';
+      if (n) {
+        var what = isUni(sc) ? (n === 1 ? ' Bachelor- oder Diplomstudium' : ' Bachelor- und Diplomstudien') : (n === 1 ? ' Zweig' : ' Zweige');
+        html += '<p class="school-card-line">' + icon('i-list') + '<span>' + n + what + (isUni(sc) ? ' im Angebot' : ' an dieser Schule') + '</span></p>';
+      }
       if (pk.zweig && pk.zweig.topics.length) {
         html += '<div class="school-card-topics"><span>Vorgeschlagene Themengebiete für „' + esc(pk.zweig.name) + '“. Du siehst sie bei den Kenntnissen zuerst:</span><div class="mini-chips">' +
           pk.zweig.topics.map(function (k) { return '<span class="pill">' + esc(TOPICS[k].label) + '</span>'; }).join('') + '</div></div>';
@@ -679,47 +830,55 @@
       el.card.hidden = false;
     }
 
-    /* Zweig */
+    /* Zweig bzw. Studium */
     function fillBranches() {
-      var sc = pk.school, sel = el.branch;
+      var sc = pk.school, sel = el.branch, k = K();
       setError(sel, '');
       el.branchHint.hidden = true;
-      if (!sc) { sel.innerHTML = '<option value="">Zuerst Schule wählen</option>'; sel.disabled = true; return; }
+      if (!sc) { sel.innerHTML = '<option value="">Zuerst ' + k.label + ' wählen</option>'; sel.disabled = true; return; }
       if (!sc.zweige.length) {
-        sel.innerHTML = '<option value="">Kein Zweig hinterlegt</option>';
+        sel.innerHTML = '<option value="">Kein ' + k.branch + ' hinterlegt</option>';
         sel.disabled = true;
-        el.branchHint.textContent = 'Für diese Schule sind noch keine Zweige hinterlegt. Du kannst trotzdem weitermachen.';
+        el.branchHint.textContent = isUni(sc)
+          ? 'Hier sind keine Bachelor- oder Diplomstudien hinterlegt (zum Beispiel, weil es nur Masterstudien gibt). Du kannst trotzdem weitermachen.'
+          : 'Für diese Schule sind noch keine Zweige hinterlegt. Du kannst trotzdem weitermachen.';
         el.branchHint.hidden = false;
         return;
       }
       sel.disabled = false;
-      sel.innerHTML = '<option value="">Zweig auswählen</option>' + sc.zweige.map(function (z, i) {
-        return '<option value="' + i + '">' + esc(z.name) + '</option>';
-      }).join('');
+      var opt = function (z) { var i = sc.zweige.indexOf(z); return '<option value="' + i + '">' + esc(z.name) + '</option>'; };
+      var html = '<option value="">' + k.branch + ' auswählen</option>';
+      // Hochschulen: Bachelor- und Diplomstudien getrennt, wenn es beide gibt
+      var diplom = sc.zweige.filter(function (z) { return z.diplom; }), bachelor = sc.zweige.filter(function (z) { return !z.diplom; });
+      if (isUni(sc) && diplom.length && bachelor.length) {
+        html += '<optgroup label="Bachelorstudien">' + bachelor.map(opt).join('') + '</optgroup>' +
+          '<optgroup label="Diplomstudien">' + diplom.map(opt).join('') + '</optgroup>';
+      } else html += sc.zweige.map(opt).join('');
+      sel.innerHTML = html;
       sel.value = pk.zweig ? String(sc.zweige.indexOf(pk.zweig)) : '';
     }
-    /* Schulstufe */
+    /* Schulstufe bzw. Semester */
     function fillLevels() {
-      var sc = pk.school, sel = el.level;
+      var sc = pk.school, sel = el.level, k = K();
       setError(sel, '');
-      if (!sc) { pk.stufe = 0; sel.innerHTML = '<option value="">Zuerst Schule wählen</option>'; sel.disabled = true; return; }
-      if (sc.zweige.length && !pk.zweig) { pk.stufe = 0; sel.innerHTML = '<option value="">Zuerst Zweig wählen</option>'; sel.disabled = true; return; }
+      if (!sc) { pk.stufe = 0; sel.innerHTML = '<option value="">Zuerst ' + k.label + ' wählen</option>'; sel.disabled = true; return; }
+      if (sc.zweige.length && !pk.zweig) { pk.stufe = 0; sel.innerHTML = '<option value="">Zuerst ' + k.branch + ' wählen</option>'; sel.disabled = true; return; }
       var r = stufeRange(sc, pk.zweig);
       if (pk.stufe < r[0] || pk.stufe > r[1]) pk.stufe = 0;
       if (r[0] === r[1]) pk.stufe = r[0];      // gibt es nur eine Schulstufe, ist sie klar
-      var html = '<option value="">Schulstufe auswählen</option>';
-      for (var n = r[0]; n <= r[1]; n++) html += '<option value="' + n + '">' + n + '. Schulstufe</option>';
+      var html = '<option value="">' + k.level + ' auswählen</option>';
+      for (var n = r[0]; n <= r[1]; n++) html += '<option value="' + n + '">' + levelText(sc, n) + '</option>';
       sel.innerHTML = html;
       sel.disabled = false;
       sel.value = pk.stufe ? String(pk.stufe) : '';
     }
-    /* Pflichtschule und Abschluss hängen an der Schulstufe */
+    /* Pflichtschule und Abschluss hängen an der Schulstufe (bzw. daran, dass man studiert) */
     function syncCompulsory() {
-      var info = compulsoryInfo(pk.stufe);
+      var info = compulsoryInfo(pk.stufe, current());
       el.compulsory.checked = info.done;
       el.degWrap.hidden = !info.done;
       setHint(el.compHint, info.text);
-      var choices = degreeChoices(pk.school), cur = el.degree.value;
+      var choices = degreeChoices(current()), cur = el.degree.value;
       el.degree.innerHTML = choices.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('');
       el.degree.value = choices.indexOf(cur) > -1 ? cur : choices[0];
     }
@@ -731,7 +890,7 @@
       syncCompulsory();
     }
 
-    /* Schulsuche (Combobox) */
+    /* Schulsuche (Combobox), durchsucht nur Schulen bzw. nur Hochschulen */
     function setActive(i) {
       pk.active = i;
       $$('.combo-opt', el.list).forEach(function (o, k) { o.classList.toggle('is-active', k === i); });
@@ -742,23 +901,28 @@
     function renderList() {
       // Steht die gewählte Schule im Feld, zeigen wir die ganze Liste, damit man leicht wechseln kann
       var q = pk.school && norm(el.school.value) === pk.school.nameN ? '' : el.school.value;
-      var html = '', all = [];
+      var html = '', all = [], uni = pk.kind === 'hochschule';
       pk.hits = [];
       if (schools.error) html = '<li class="combo-note" role="presentation">Die Schulliste konnte nicht geladen werden.</li>';
-      else if (!schools.ready) html = '<li class="combo-note" role="presentation">Schulen werden geladen …</li>';
+      else if (!schools.ready) html = '<li class="combo-note" role="presentation">' + K().plural + ' werden geladen …</li>';
+      // Fehlt eine ganze Liste (z. B. hochschulen_oesterreich.xml nicht gefunden), das sagen statt "nichts gefunden"
+      else if (!SCHOOLS.some(function (sc) { return sc.kind === pk.kind; })) html = '<li class="combo-note" role="presentation">Die Liste der ' +
+        K().plural + ' konnte nicht geladen werden. Details stehen in der Browser-Konsole.</li>';
       else {
-        all = searchSchools(q);
+        all = searchSchools(q, pk.kind);
         pk.hits = all.slice(0, MAX_HITS);
         html = pk.hits.map(function (sc, i) {
           var meta = [sc.type, [sc.zip, sc.city].filter(Boolean).join(' ')].filter(Boolean).join(' · ');
           return '<li class="combo-opt" role="option" id="' + x + '-school-opt-' + i + '" data-i="' + i + '" aria-selected="' + !!(pk.school && pk.school.id === sc.id) + '">' +
             '<span class="combo-name">' + esc(sc.name) + '</span>' + (meta ? '<span class="combo-meta">' + esc(meta) + '</span>' : '') + '</li>';
         }).join('');
-        if (!all.length) html = '<li class="combo-note" role="presentation">Keine Schule gefunden. Versuch es mit dem Ort oder der Postleitzahl.</li>';
+        if (!all.length) html = '<li class="combo-note" role="presentation">' + (uni
+          ? 'Nichts gefunden. Versuch es mit dem Ort oder einer Abkürzung wie JKU, TU, FH oder PH.'
+          : 'Keine Schule gefunden. Versuch es mit dem Ort oder der Postleitzahl.') + '</li>';
         else if (all.length > pk.hits.length) html += '<li class="combo-note" role="presentation">Und ' + (all.length - pk.hits.length) + ' weitere. Gib mehr vom Namen ein, um die Liste einzugrenzen.</li>';
       }
       el.list.innerHTML = html;
-      el.status.textContent = !schools.ready ? '' : all.length === 1 ? '1 Schule gefunden.' : all.length + ' Schulen gefunden.';
+      el.status.textContent = !schools.ready ? '' : all.length + ' ' + (all.length === 1 ? K().label : K().plural) + ' gefunden.';
       pk.active = -1;
       el.school.removeAttribute('aria-activedescendant');
     }
@@ -784,8 +948,9 @@
     }
 
     el.school.addEventListener('input', function () {
+      pk.touched = true;
       if (pk.school && norm(el.school.value) !== pk.school.nameN) clearSchool();
-      var exact = SCHOOLS.filter(function (sc) { return sc.nameN === norm(el.school.value.trim()); });
+      var exact = SCHOOLS.filter(function (sc) { return sc.kind === pk.kind && sc.nameN === norm(el.school.value.trim()); });
       if (!pk.school && exact.length === 1) { pickSchool(exact[0]); return; }
       showList();
     });
@@ -817,25 +982,33 @@
     });
 
     el.branch.addEventListener('change', function () {
+      pk.touched = true;
       pk.zweig = el.branch.value === '' ? null : pk.school.zweige[+el.branch.value];
       syncAll();
     });
     el.level.addEventListener('change', function () {
+      pk.touched = true;
       pk.stufe = el.level.value ? +el.level.value : 0;
       syncAll();
     });
 
     var api = {
       hasSchool: function () { return !!pk.school; },
+      kind: function () { return pk.kind; },
+      touched: function () { return pk.touched; },
+      // Nach dem Laden der Liste: eine schon offene Trefferliste ("werden geladen …") neu aufbauen
+      refresh: function () { if (pk.open) renderList(); },
       setValue: function (v) {
-        pk.school = SCHOOL_BY_ID[v.skz] || null;
-        el.school.value = pk.school ? pk.school.name : '';
+        var sc = SCHOOL_BY_ID[v.skz] || null;
+        setKind(sc ? sc.kind : (v.kind || 'schule'));
+        pk.school = sc;
+        el.school.value = sc ? sc.name : '';
         pk.zweig = null;
-        if (pk.school) {
+        if (sc) {
           var zi = -1;
-          pk.school.zweige.forEach(function (z, i) { if (z.name === v.branch) zi = i; });
-          if (zi > -1) pk.zweig = pk.school.zweige[zi];
-          else if (pk.school.zweige.length === 1) pk.zweig = pk.school.zweige[0];
+          sc.zweige.forEach(function (z, i) { if (z.name === v.branch) zi = i; });
+          if (zi > -1) pk.zweig = sc.zweige[zi];
+          else if (sc.zweige.length === 1) pk.zweig = sc.zweige[0];
         }
         pk.stufe = v.stufe || 0;
         setError(el.school, '');
@@ -848,15 +1021,15 @@
       read: function () {
         var sc = pk.school, z = pk.zweig, st = pk.stufe;
         return {
+          kind: sc ? sc.kind : pk.kind,
           skz: sc ? sc.id : '', school: sc ? sc.name : '', schoolType: sc ? sc.type : '',
-          branch: z ? z.name : '', stufe: st, level: st ? st + '. Schulstufe' : '',
+          branch: z ? z.name : '', stufe: st, level: levelText(current(), st),
           year: yearText(sc, z, st), topics: z ? z.topics.slice() : [],
           compulsory: el.compulsory.checked, degree: el.degree.value
         };
       }
     };
-    fillBranches();
-    syncAll();
+    setKind('schule');
     return api;
   }
   pickers.f = createPicker('f');
@@ -870,6 +1043,7 @@
       first: $('#f-first').value.trim() || 'Lena',
       last: $('#f-last').value.trim() || 'Hofer',
       email: $('#f-email').value.trim() || 'lena.hofer@example.com',
+      kind: hasSchool ? pick.kind : fb.kind,
       school: hasSchool ? pick.school : fb.school,
       skz: hasSchool ? pick.skz : fb.skz,
       schoolType: hasSchool ? pick.schoolType : fb.schoolType,
@@ -1728,9 +1902,10 @@
     $('#acc-email').textContent = p.email;
     $('#acc-schoolline').textContent = [p.school, p.branch].filter(Boolean).join(' · ');
     $('#view-personal').innerHTML = dl([['Vorname', p.first], ['Nachname', p.last], ['E-Mail', p.email]]);
+    var k = KINDS[p.kind] || KINDS.schule;
     $('#view-school').innerHTML = dl([
-      ['Schule', p.school], ['Zweig', p.branch || 'Kein Zweig hinterlegt'],
-      ['Schulstufe', p.level + (p.year ? ' (' + p.year + ')' : '')],
+      [k.label, p.school], [k.branch, p.branch || 'Kein ' + k.branch + ' hinterlegt'],
+      [k.level, (p.level || '–') + (p.year ? ' (' + p.year + ')' : '')],
       ['Höchster Abschluss', p.compulsory ? p.degree : 'Pflichtschule noch nicht abgeschlossen']
     ]);
     $('#view-goal').innerHTML = dl([['Dein Ziel', GOAL_TEXT[state.goal]]]);
@@ -1750,7 +1925,7 @@
   function fillAccountForm(sec) {
     var p = state.profile;
     if (sec === 'personal') { $('#a-first').value = p.first; $('#a-last').value = p.last; $('#a-email').value = p.email; }
-    if (sec === 'school') pickers.a.setValue({ skz: p.skz, branch: p.branch, stufe: p.stufe, degree: p.degree });
+    if (sec === 'school') pickers.a.setValue({ kind: p.kind, skz: p.skz, branch: p.branch, stufe: p.stufe, degree: p.degree });
     if (sec === 'goal') $('#a-goal').value = state.goal;
     if (sec === 'password') { $('#a-pw-old').value = ''; $('#a-pw-new').value = ''; $('#a-pw-repeat').value = ''; }
   }
@@ -1791,7 +1966,7 @@
     e.preventDefault();
     if (!validateAll(this)) return;
     var p = state.profile, v = pickers.a.read();
-    ['school', 'skz', 'schoolType', 'branch', 'stufe', 'level', 'year', 'topics', 'compulsory', 'degree'].forEach(function (k) { p[k] = v[k]; });
+    ['kind', 'school', 'skz', 'schoolType', 'branch', 'stufe', 'level', 'year', 'topics', 'compulsory', 'degree'].forEach(function (k) { p[k] = v[k]; });
     pickers.f.setValue(v);   // Registrierung und Konto zeigen dieselben Angaben
     finishEdit(this, 'Schule und Abschluss wurden gespeichert.');
   });
@@ -1892,7 +2067,10 @@
     var bar = r.querySelector('.ring-bar'); if (bar && v) bar.style.stroke = ringColor(v);
   });
   function init() {
-    if (schools.ready) pickers.f.setValue(DEFAULT_PICK);
+    // Beispiel-Schule nur vorauswählen, wenn während des Ladens noch niemand selbst gewählt hat
+    if (schools.ready && !pickers.f.touched()) pickers.f.setValue(DEFAULT_PICK);
+    pickers.f.refresh();
+    pickers.a.refresh();
     readProfile();
     var initial = (location.hash || '').replace('#', '');
     go(ALIASES[initial] || initial || 'start', { noFocus: true });

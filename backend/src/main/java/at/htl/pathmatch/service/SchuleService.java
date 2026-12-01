@@ -1,6 +1,7 @@
 package at.htl.pathmatch.service;
 
 import at.htl.pathmatch.dto.SchuleDto;
+import at.htl.pathmatch.entity.Kategorie;
 import at.htl.pathmatch.entity.Schule;
 import at.htl.pathmatch.repository.SchuleRepository;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -11,8 +12,8 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Lesezugriff auf die Schulliste. {@code @Transactional}, weil die Zweige und Themen erst beim
- * Umwandeln in DTOs nachgeladen werden und dafür die Datenbank-Sitzung noch offen sein muss.
+ * Lesezugriff auf die Schulliste (Schulen und Hochschulen). {@code @Transactional}, weil die Zweige und Themen
+ * erst beim Umwandeln in DTOs nachgeladen werden und dafür die Datenbank-Sitzung noch offen sein muss.
  */
 @ApplicationScoped
 public class SchuleService {
@@ -20,9 +21,10 @@ public class SchuleService {
     @Inject
     SchuleRepository repository;
 
+    /** @param kategorie null = Schulen und Hochschulen */
     @Transactional
-    public List<SchuleDto> suche(String text, String schultyp) {
-        return repository.suche(text, schultyp).stream().map(SchuleDto::von).toList();
+    public List<SchuleDto> suche(String text, String schultyp, Kategorie kategorie) {
+        return repository.suche(text, schultyp, kategorie).stream().map(SchuleDto::von).toList();
     }
 
     @Transactional
@@ -31,8 +33,9 @@ public class SchuleService {
         return Optional.ofNullable(schule).map(SchuleDto::von);
     }
 
+    /** @param kategorie null = Schultypen aller Einträge */
     @Transactional
-    public List<String> schultypen() {
-        return repository.alleSchultypen();
+    public List<String> schultypen(Kategorie kategorie) {
+        return repository.alleSchultypen(kategorie);
     }
 }

@@ -1,12 +1,14 @@
 package at.htl.pathmatch.dto;
 
+import at.htl.pathmatch.entity.Kategorie;
 import at.htl.pathmatch.entity.Schule;
 
 import java.util.List;
 
-/** Eine Schule samt Zweigen, wie sie die REST-API ausgibt. */
+/** Eine Schule (oder Hochschule) samt Zweigen bzw. Studien, wie sie die REST-API ausgibt. */
 public record SchuleDto(
         String skz,
+        Kategorie kategorie,
         String name,
         String schultyp,
         String strasse,
@@ -21,6 +23,7 @@ public record SchuleDto(
     public static SchuleDto von(Schule schule) {
         return new SchuleDto(
                 schule.skz,
+                schule.kategorie,
                 schule.name,
                 schule.schultyp,
                 schule.strasse,

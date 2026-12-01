@@ -1,24 +1,37 @@
 #!/usr/bin/env python3
-"""Erzeugt dummySchulen-fallback.js aus dummySchulen.xml.
+"""Erzeugt data/schulen-fallback.js aus den Schullisten in data/.
 
-Warum? Öffnet man index.html per Doppelklick (file://), erlaubt der Browser kein fetch() auf
-dummySchulen.xml. Dann nutzt der Prototyp diese eingebettete Kopie. Über einen lokalen Server
-(z. B. `python3 -m http.server`) wird immer direkt dummySchulen.xml gelesen.
+Warum? Öffnet man index.html per Doppelklick (file://), erlaubt der Browser weder fetch() aufs Backend noch
+auf die XML-Dateien. Dann nutzt der Prototyp diese eingebettete Kopie. Über einen lokalen Server
+(z. B. `python3 -m http.server` oder ./start-containers.sh) gelten das Backend bzw. die XML-Dateien.
 
-Nach jeder Änderung an dummySchulen.xml einmal ausführen:  python3 tools/sync-fallback.py
+Nach jeder Änderung an einer der Listen einmal ausführen (im Ordner frontend):
+    python3 tools/sync-fallback.py
+
+Die Liste der Dateien muss zu SCHOOL_SOURCES in script.js passen.
 """
 import json
 import pathlib
 import xml.dom.minidom
 
 root = pathlib.Path(__file__).resolve().parent.parent
-xml_text = (root / "dummySchulen.xml").read_text(encoding="utf-8")
-xml.dom.minidom.parseString(xml_text.encode("utf-8"))  # bricht mit Fehlermeldung ab, wenn das XML kaputt ist
+SOURCES = {  # kind -> Datei (wie SCHOOL_SOURCES in script.js)
+    "schule": "data/schulen_ooe.xml",
+    "hochschule": "data/hochschulen_oesterreich.xml",
+}
+
+embedded = {}
+for kind, rel in SOURCES.items():
+    xml_text = (root / rel).read_text(encoding="utf-8")
+    xml.dom.minidom.parseString(xml_text.encode("utf-8"))  # bricht mit Fehlermeldung ab, wenn das XML kaputt ist
+    embedded[kind] = xml_text
 
 out = (
-    "/* AUTOMATISCH ERZEUGT aus dummySchulen.xml (python3 tools/sync-fallback.py). Nicht von Hand ändern.\n"
-    "   Wird nur genutzt, wenn dummySchulen.xml nicht per fetch() geladen werden kann (Öffnen per Doppelklick). */\n"
-    "window.PATHMATCH_SCHULEN_XML = " + json.dumps(xml_text, ensure_ascii=False) + ";\n"
+    "/* AUTOMATISCH ERZEUGT aus " + " und ".join(SOURCES.values()) + " (python3 tools/sync-fallback.py).\n"
+    "   Nicht von Hand ändern. Wird nur genutzt, wenn weder das Backend noch die XML-Dateien per fetch()\n"
+    "   geladen werden können (Öffnen per Doppelklick). */\n"
+    "window.PATHMATCH_SCHULEN_XML = " + json.dumps(embedded, ensure_ascii=False, indent=0) + ";\n"
 )
-(root / "dummySchulen-fallback.js").write_text(out, encoding="utf-8")
-print("dummySchulen-fallback.js geschrieben (" + str(len(out)) + " Zeichen)")
+target = root / "data" / "schulen-fallback.js"
+target.write_text(out, encoding="utf-8")
+print(f"{target.relative_to(root)} geschrieben ({len(out)} Zeichen, Listen: {', '.join(SOURCES)})")

@@ -12,9 +12,10 @@ import org.jboss.logging.Logger;
  * Prüft beim Start, ob die Datenbank zum Backend passt, und schreibt das Ergebnis ins Log.
  *
  * <p>Die SQL-Skripte aus {@code database/} laufen nur beim allerersten Start des MySQL-Containers. Wer die
- * Datenbank schon vor dem Update auf Hochschulen angelegt hat, hat die Spalte {@code schule.kategorie} noch nicht;
- * dann liefert {@code /api/schulen} nur Fehler und das Frontend weicht auf die XML-Dateien aus. Diese Prüfung
- * macht das beim Start sichtbar, statt dass es erst beim ersten Aufruf auffällt. Sie hält den Start nicht an.
+ * Datenbank vor einer Änderung der Tabellen angelegt hat (zuletzt: Aufteilung in {@code einrichtung},
+ * {@code schule}, {@code hochschule}, ...), hat noch die alte Struktur; dann liefert {@code /api/schulen} nur
+ * Fehler und das Frontend weicht auf die XML-Dateien aus. Diese Prüfung macht das beim Start sichtbar, statt dass
+ * es erst beim ersten Aufruf auffällt. Sie hält den Start nicht an.
  */
 @ApplicationScoped
 public class DatenbankCheck {
@@ -32,12 +33,12 @@ public class DatenbankCheck {
         try {
             // Eigene Transaktion: schlägt die Abfrage fehl, wird nur sie zurückgerollt, der Start läuft weiter
             anzahl = QuarkusTransaction.requiringNew().call(() -> new long[] {
-                    zaehle("SELECT COUNT(*) FROM schule WHERE kategorie = 'SCHULE'"),
-                    zaehle("SELECT COUNT(*) FROM schule WHERE kategorie = 'HOCHSCHULE'")});
+                    zaehle("SELECT COUNT(*) FROM schule"),
+                    zaehle("SELECT COUNT(*) FROM hochschule")});
         } catch (RuntimeException e) {
             LOG.errorf("Datenbank passt nicht zum Backend: %s%n"
-                    + "Wahrscheinlich stammt sie noch aus der Zeit vor den Hochschulen (Spalte schule.kategorie fehlt) "
-                    + "oder MySQL läuft nicht (./start-containers.sh). %s", ursache(e), LOESUNG);
+                    + "Wahrscheinlich stammt die Datenbank noch aus einer älteren Version (Tabellen fehlen oder "
+                    + "haben andere Spalten) oder MySQL läuft nicht (./start-containers.sh). %s", ursache(e), LOESUNG);
             return;
         }
         if (anzahl[1] == 0) {

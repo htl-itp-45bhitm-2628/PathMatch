@@ -16,14 +16,14 @@ import java.util.List;
 
 /**
  * Hochschulen (Universitäten, Privatuniversitäten, Fachhochschulen, Pädagogische Hochschulen) mit ihren Studien.
- * Kurzform für {@code /api/schulen?kategorie=hochschule}; die Daten liegen in denselben Tabellen.
+ * Kurzform für {@code /api/schulen?kategorie=hochschule}.
  *
  * <pre>
  * GET /api/hochschulen                       alle Hochschulen mit Studien
  * GET /api/hochschulen?q=linz                Suche in Name und Ort
  * GET /api/hochschulen?schultyp=Universität  nur ein Hochschultyp
  * GET /api/hochschulen/typen                 alle Hochschultypen
- * GET /api/hochschulen/HS402                 eine Hochschule (404, wenn es sie nicht gibt oder es eine Schule ist)
+ * GET /api/hochschulen/HS402                 eine Hochschule (404, wenn es sie nicht gibt)
  * </pre>
  */
 @Path("/api/hochschulen")
@@ -41,14 +41,13 @@ public class HochschuleResource {
     @GET
     @Path("/typen")
     public List<String> typen() {
-        return service.schultypen(Kategorie.HOCHSCHULE);
+        return service.typen(Kategorie.HOCHSCHULE);
     }
 
     @GET
     @Path("/{id}")
     public SchuleDto eine(@PathParam("id") String id) {
-        return service.findeNachSkz(id)
-                .filter(s -> s.kategorie() == Kategorie.HOCHSCHULE)
+        return service.findeHochschule(id)
                 .orElseThrow(() -> new NotFoundException("Keine Hochschule mit der ID " + id));
     }
 }

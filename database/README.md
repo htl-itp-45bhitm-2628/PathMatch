@@ -2,50 +2,155 @@
 
 Alles rund um die Datenbank: Tabellen-Definitionen und Daten zum Befüllen.
 
-**Stand:** Die Schulen (Oberösterreich) und Hochschulen (ganz Österreich) sind in der Datenbank (Tabellen `schule`, `zweig`,
-`zweig_thema`). Alles andere folgt später.
+**Stand:** Schulen (Oberösterreich) und Hochschulen (ganz Österreich) mit Zweigen bzw. Studien und Themengebieten,
+verteilt auf 12 Tabellen. Alles andere (Benutzer, Profil, Angebote, ...) folgt später.
 
 | Ordner | Inhalt |
 |---|---|
 | `schema/` | Tabellen (SQL, nummeriert nach Ausführungsreihenfolge) |
-| `seed/` | Daten zum Befüllen (Schulen, später Angebote, Umfrage-Daten) |
+| `seed/` | Daten zum Befüllen, erzeugt aus den XML-Listen (nicht von Hand ändern) |
 | `tools/` | Skripte, die Daten erzeugen (`generate_seed.py`) |
 
-## Tabellen
+## ERD
 
-```
-schule 1 ──── n zweig 1 ──── n zweig_thema
+Als Bild: [`docs/datenbank-erd.png`](../docs/datenbank-erd.png) (auch als [SVG](../docs/datenbank-erd.svg);
+der Mermaid-Quelltext liegt daneben als [`datenbank-erd.mmd`](../docs/datenbank-erd.mmd)).
+
+```mermaid
+erDiagram
+    BUNDESLAND ||--o{ ORT : "enthaelt"
+    ORT |o--o{ EINRICHTUNG : "Adresse"
+    EINRICHTUNG ||--o| SCHULE : "ist eine"
+    EINRICHTUNG ||--o| HOCHSCHULE : "ist eine"
+    SCHULTYP ||--o{ SCHULE : "Art"
+    HOCHSCHULTYP ||--o{ HOCHSCHULE : "Art"
+    SCHULE ||--o{ ZWEIG : "bietet an"
+    HOCHSCHULE ||--o{ STUDIUM : "bietet an"
+    ZWEIG ||--o{ ZWEIG_THEMA : "hat"
+    STUDIUM ||--o{ STUDIUM_THEMA : "hat"
+    THEMA ||--o{ ZWEIG_THEMA : "beschreibt"
+    THEMA ||--o{ STUDIUM_THEMA : "beschreibt"
+
+    BUNDESLAND {
+        tinyint id PK
+        varchar name UK
+    }
+    ORT {
+        bigint id PK
+        varchar plz
+        varchar name
+        tinyint bundesland_id FK
+    }
+    EINRICHTUNG {
+        bigint id PK
+        varchar name
+        varchar strasse
+        bigint ort_id FK
+        varchar telefon
+        varchar fax
+        varchar email
+        varchar webseite
+    }
+    SCHULTYP {
+        bigint id PK
+        varchar name UK
+    }
+    HOCHSCHULTYP {
+        bigint id PK
+        varchar name UK
+    }
+    SCHULE {
+        bigint id PK, FK
+        varchar skz UK
+        bigint schultyp_id FK
+    }
+    HOCHSCHULE {
+        bigint id PK, FK
+        varchar kennung UK
+        bigint hochschultyp_id FK
+    }
+    ZWEIG {
+        bigint id PK
+        bigint schule_id FK
+        varchar bezeichnung
+        tinyint schulstufe_von
+        tinyint schulstufe_bis
+    }
+    STUDIUM {
+        bigint id PK
+        bigint hochschule_id FK
+        varchar bezeichnung
+        varchar abschluss
+    }
+    THEMA {
+        varchar schluessel PK
+        varchar bezeichnung UK
+    }
+    ZWEIG_THEMA {
+        bigint zweig_id PK, FK
+        tinyint reihenfolge PK
+        varchar thema FK
+    }
+    STUDIUM_THEMA {
+        bigint studium_id PK, FK
+        tinyint reihenfolge PK
+        varchar thema FK
+    }
 ```
 
-| Tabelle | Inhalt | Wichtige Spalten |
+## Aufbau in Worten
+
+Eine **Einrichtung** ist entweder eine **Schule** oder eine **Hochschule**. Name, Adresse und Kontakt haben beide, deshalb
+stehen sie einmal in `einrichtung`. `schule` und `hochschule` haben dieselbe `id` wie ihre Einrichtung (1 : 1) und enthalten
+nur, was für sie eigen ist (Schulkennzahl bzw. Kennung, Typ).
+
+- Eine Schule bietet **Zweige** an (z. B. „Informatik – Smart Cyber Systems“), eine Hochschule **Studien** (Bachelor oder Diplom).
+- Zweige und Studien haben **Themengebiete** (`prog`, `design`, `tech`, `biz`, `sci`, `lang`). Das ist eine n : m-Beziehung
+  über `zweig_thema` bzw. `studium_thema`. `reihenfolge` merkt sich die Reihenfolge (das erste Thema wählt das Frontend vor).
+- **Orte** (PLZ + Name) und **Bundesländer** stehen in eigenen Tabellen, damit sie nicht bei jeder Einrichtung wiederholt werden.
+  Eine PLZ kann mehrere Ortsnamen haben (z. B. 5280 Braunau und Braunau am Inn), deshalb ist PLZ + Name eindeutig.
+- **Schultypen** (AHS, Technische, ...) und **Hochschultypen** (Universität, Fachhochschule, ...) sind Nachschlagetabellen.
+
+| Tabelle | Inhalt | Zeilen |
 |---|---|---|
-| `schule` | Eine Zeile pro Schule oder Hochschule (290: 213 Schulen aus `schulen_ooe.xml`, 77 Hochschulen aus `hochschulen_oesterreich.xml`) | `id`, `skz` (Schulkennzahl bzw. Hochschul-ID wie `HS402`, eindeutig), `kategorie` (`SCHULE` / `HOCHSCHULE`), `name`, `schultyp`, `strasse`, `plz`, `ort`, `telefon`, `fax`, `email`, `webseite` |
-| `zweig` | Zweige einer Schule bzw. Bachelor-/Diplomstudien einer Hochschule (1413) | `id`, `schule_id`, `bezeichnung`, `schulstufe_von`, `schulstufe_bis` (beide können leer sein, bei Hochschulen immer leer) |
-| `zweig_thema` | Themengebiete eines Zweigs (1798 Zuordnungen) | `zweig_id`, `reihenfolge` (0 = erstes Themengebiet, wird im Frontend vorausgewählt), `thema` (`prog`, `design`, `tech`, `biz`, `sci`, `lang`) |
+| `bundesland` | 9 Bundesländer; `id` = Ziffer wie in der Schulkennzahl (4 = Oberösterreich) | 9 |
+| `ort` | PLZ + Ortsname + Bundesland | 94 |
+| `thema` | Themengebiete mit Schlüssel und Bezeichnung | 6 |
+| `schultyp`, `hochschultyp` | Arten von Schulen bzw. Hochschulen | 9, 6 |
+| `einrichtung` | Name, Straße, Ort, Telefon, Fax, E-Mail, Webseite | 290 |
+| `schule` | Schulkennzahl (`skz`, z. B. 410427) und Schultyp | 213 |
+| `zweig` | Zweige einer Schule mit `schulstufe_von` / `schulstufe_bis` (können leer sein) | 640 |
+| `zweig_thema` | Themen eines Zweigs | 818 |
+| `hochschule` | Kennung (`kennung`, z. B. `HS402`) und Hochschultyp | 77 |
+| `studium` | Studien einer Hochschule mit `abschluss` (`BACHELOR` oder `DIPLOM`) | 773 |
+| `studium_thema` | Themen eines Studiums | 980 |
 
-**Wo sind die Hochschulen?** Es gibt keine eigene Tabelle dafür. Sie stehen in `schule` (Zeilen mit `kategorie = 'HOCHSCHULE'`,
-IDs 214 bis 290, in phpMyAdmin also erst auf den hinteren Seiten), ihre Studien in `zweig`. Zum Nachschauen gibt es zwei
-Sichten (Views, `schema/04_sichten.sql`), die das Backend nicht nutzt:
+Zum Nachschauen in phpMyAdmin gibt es die Sicht `einrichtung_uebersicht` (`schema/05_sichten.sql`): alle Schulen und
+Hochschulen in einer Liste mit Typ, Ort und Bundesland. Das Backend nutzt sie nicht.
 
-| Sicht | Inhalt |
-|---|---|
-| `hochschulen` | Nur die Hochschulen (77) |
-| `hochschul_studien` | Ein Studium pro Zeile mit Hochschule, Abschluss (Bachelor/Diplom) und Themengebieten |
+Was die Datenbank selbst sicherstellt: Fremdschlüssel (z. B. gibt es keinen Zweig ohne Schule; wird eine Einrichtung gelöscht,
+verschwinden ihre Zweige bzw. Studien mit), eindeutige Schulkennzahl und Hochschul-Kennung, nur erlaubte Themen
+(Fremdschlüssel auf `thema`), nur `BACHELOR`/`DIPLOM`, Schulstufen zwischen 1 und 13 mit `von` ≤ `bis`.
+Nicht per Datenbank prüfbar ist, dass eine Einrichtung nicht gleichzeitig Schule **und** Hochschule ist. Das stellt der
+Seed-Generator sicher.
 
 Nicht übernommen wurden die Daten der Schulleitung (Name, Titel) aus der XML, weil das Projekt sie nicht braucht.
 
-## Schulliste aktualisieren
+## Schul- und Hochschulliste aktualisieren
 
 Die Listen liegen als XML im Frontend: `frontend/data/schulen_ooe.xml` (Schulen) und `frontend/data/hochschulen_oesterreich.xml`
-(Hochschulen). Daraus wird `seed/01_schulen.sql` erzeugt. Das Skript bricht ab, wenn eine SKZ doppelt vorkommt oder
-eine Einrichtung in beiden Listen steht:
+(Hochschulen). Daraus werden die drei Dateien in `seed/` erzeugt:
 
 ```bash
 python3 database/tools/generate_seed.py
 ```
 
+Das Skript bricht mit einer Meldung ab, wenn eine Kennung doppelt vorkommt, eine Einrichtung in beiden Listen steht, ein
+Themengebiet unbekannt ist oder sich ein Ort mehreren Bundesländern zuordnen lässt. Das Bundesland steht in der ersten Ziffer
+der Schulkennzahl bzw. der Hochschul-Kennung (`HS402`: 4).
+
 Danach die Datenbank neu aufbauen (siehe unten) und im Frontend die eingebettete Kopie erneuern
-(`cd frontend && python3 tools/sync-fallback.py`). `01_schulen.sql` nicht von Hand ändern, die Datei wird überschrieben.
+(`cd frontend && python3 tools/sync-fallback.py`).
 
 ## Wie die Skripte in die Datenbank kommen
 
@@ -62,7 +167,13 @@ Datenbank, steht beim Start eine Meldung im Log („Datenbank passt nicht zum Ba
 Schulliste aus den XML-Dateien.
 
 Prüfen: http://localhost:8081 (phpMyAdmin, Login `root` / Passwort aus `.env`) → Datenbank `pathmatch`.
-Oder im Terminal: `docker exec pathmatch-db mysql -upathmatch -ppathmatch pathmatch -e "SELECT COUNT(*) FROM schule"` (soll 290 ergeben; `… WHERE kategorie='HOCHSCHULE'` soll 77 ergeben).
+Oder im Terminal:
+
+```bash
+docker exec pathmatch-db mysql -upathmatch -ppathmatch pathmatch -e "SELECT art, COUNT(*) FROM einrichtung_uebersicht GROUP BY art"
+```
+
+Soll 213 Schulen und 77 Hochschulen ergeben.
 
 ## Mögliche weitere Tabellen (Vorschlag, abgeleitet aus der Feature-Liste)
 

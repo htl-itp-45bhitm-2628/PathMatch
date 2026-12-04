@@ -45,14 +45,14 @@ public class SchuleResource {
     @GET
     @Path("/schultypen")
     public List<String> schultypen(@QueryParam("kategorie") String kategorie) {
-        return service.schultypen(kategorieOderNull(kategorie));
+        return service.typen(kategorieOderNull(kategorie));
     }
 
     @GET
     @Path("/{skz}")
     public SchuleDto eine(@PathParam("skz") String skz) {
-        return service.findeNachSkz(skz)
-                .orElseThrow(() -> new NotFoundException("Keine Schule mit der Schulkennzahl " + skz));
+        return service.findeNachKennung(skz)
+                .orElseThrow(() -> new NotFoundException("Keine Schule oder Hochschule mit der Kennung " + skz));
     }
 
     /** Leer = keine Einschränkung, unbekannter Wert = 400 (statt still alles zu liefern). */

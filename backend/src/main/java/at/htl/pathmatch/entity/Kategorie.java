@@ -4,12 +4,14 @@ import java.util.Locale;
 import java.util.Optional;
 
 /**
- * Art der Bildungseinrichtung (Spalte {@code schule.kategorie}).
+ * Art der Bildungseinrichtung. Bestimmt, in welcher Tabelle die Einrichtung steht:
  * <ul>
- *   <li>{@link #SCHULE}: Schulen aus {@code schulen_ooe.xml} (mit Schulkennzahl, Zweigen und Schulstufen)</li>
- *   <li>{@link #HOCHSCHULE}: Universitäten, Fachhochschulen und Pädagogische Hochschulen aus
- *       {@code hochschulen_oesterreich.xml} (ID "HS…", Studien statt Zweigen, keine Schulstufen)</li>
+ *   <li>{@link #SCHULE}: Tabelle {@code schule} (mit Schulkennzahl, Zweigen und Schulstufen)</li>
+ *   <li>{@link #HOCHSCHULE}: Tabelle {@code hochschule} (Universitäten, Fachhochschulen und Pädagogische
+ *       Hochschulen, mit Kennung "HS…" und Studien statt Zweigen)</li>
  * </ul>
+ * In der Datenbank gibt es dafür keine Spalte. Sie ergibt sich aus der Tabelle; die API gibt sie als Feld
+ * {@code kategorie} aus, und {@code ?kategorie=…} wählt eine der beiden Tabellen.
  */
 public enum Kategorie {
     SCHULE,

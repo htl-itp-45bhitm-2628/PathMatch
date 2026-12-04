@@ -21,8 +21,6 @@ import java.util.List;
 /**
  * Ein Zweig (Fachrichtung) einer Schule (Tabelle {@code zweig}),
  * z. B. "Informatik – Smart Cyber Systems" an der HTL Leonding.
- * Bei einer Hochschule ist es ein Studium, z. B. "Informatik" an der JKU Linz
- * (Diplomstudien enden auf "(Diplom)", alle anderen sind Bachelorstudien; Schulstufen sind leer).
  */
 @Entity
 @Table(name = "zweig")
@@ -48,8 +46,9 @@ public class Zweig extends PanacheEntityBase {
     public Integer schulstufeBis;
 
     /**
-     * Themengebiete (Schlüssel wie im Frontend: prog, design, tech, biz, sci, lang) – Tabelle {@code zweig_thema}.
-     * Die Reihenfolge zählt (Spalte {@code reihenfolge}): Das erste Themengebiet ist im Frontend vorausgewählt.
+     * Themengebiete (Schlüssel aus der Tabelle {@code thema}: prog, design, tech, biz, sci, lang) – Tabelle
+     * {@code zweig_thema}. Die Reihenfolge zählt (Spalte {@code reihenfolge}): Das erste Themengebiet ist im
+     * Frontend vorausgewählt.
      */
     @ElementCollection(fetch = FetchType.LAZY)
     @CollectionTable(name = "zweig_thema", joinColumns = @JoinColumn(name = "zweig_id"))

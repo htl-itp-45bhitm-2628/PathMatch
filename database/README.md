@@ -2,13 +2,14 @@
 
 Alles rund um die Datenbank: Tabellen-Definitionen und Daten zum Befüllen.
 
-**Stand:** Schulen (Oberösterreich) und Hochschulen (ganz Österreich) mit Zweigen bzw. Studien und Themengebieten,
-verteilt auf 12 Tabellen. Alles andere (Benutzer, Profil, Angebote, ...) folgt später.
+**Stand:** Schulen (Oberösterreich) und Hochschulen (ganz Österreich) mit Zweigen bzw. Studien und Themengebieten sowie
+eine **Beispielliste mit Angeboten** (Studium, Lehre, Praktikum, Job), verteilt auf 20 Tabellen. Alles andere (Benutzer,
+Profil, Favoriten, ...) folgt später.
 
 | Ordner | Inhalt |
 |---|---|
 | `schema/` | Tabellen (SQL, nummeriert nach Ausführungsreihenfolge) |
-| `seed/` | Daten zum Befüllen, erzeugt aus den XML-Listen (nicht von Hand ändern) |
+| `seed/` | Daten zum Befüllen, erzeugt aus den XML-Listen im Frontend (nicht von Hand ändern) |
 | `tools/` | Skripte, die Daten erzeugen (`generate_seed.py`) |
 
 ## ERD
@@ -30,6 +31,14 @@ erDiagram
     STUDIUM ||--o{ STUDIUM_THEMA : "hat"
     THEMA ||--o{ ZWEIG_THEMA : "beschreibt"
     THEMA ||--o{ STUDIUM_THEMA : "beschreibt"
+    ORT ||--o{ ANGEBOT : "findet statt in"
+    ANGEBOTSART ||--o{ ANGEBOT : "Art"
+    FACHBEREICH ||--o{ ANGEBOT : "gehoert zu"
+    ANBIETER ||--o{ ANGEBOT : "macht"
+    ANGEBOT ||--o{ ANGEBOT_KENNTNIS : "passt zu"
+    KENNTNIS ||--o{ ANGEBOT_KENNTNIS : "gefragt bei"
+    ANGEBOT ||--o{ ANGEBOT_HINWEIS : "hat"
+    ANGEBOT ||--o{ ANGEBOT_FAKT : "hat"
 
     BUNDESLAND {
         tinyint id PK
@@ -40,6 +49,8 @@ erDiagram
         varchar plz
         varchar name
         tinyint bundesland_id FK
+        decimal breitengrad
+        decimal laengengrad
     }
     EINRICHTUNG {
         bigint id PK
@@ -96,6 +107,52 @@ erDiagram
         tinyint reihenfolge PK
         varchar thema FK
     }
+    ANGEBOTSART {
+        bigint id PK
+        varchar name UK
+    }
+    FACHBEREICH {
+        bigint id PK
+        varchar name UK
+    }
+    ANBIETER {
+        bigint id PK
+        varchar name UK
+    }
+    KENNTNIS {
+        bigint id PK
+        varchar name UK
+    }
+    ANGEBOT {
+        bigint id PK
+        varchar kennung UK
+        varchar titel
+        varchar untertitel
+        bigint angebotsart_id FK
+        bigint fachbereich_id FK
+        bigint anbieter_id FK
+        bigint ort_id FK
+        date aktualisiert_am
+        tinyint match_basis
+        varchar bewerbung
+    }
+    ANGEBOT_KENNTNIS {
+        bigint angebot_id PK, FK
+        tinyint reihenfolge PK
+        bigint kenntnis_id FK
+    }
+    ANGEBOT_HINWEIS {
+        bigint angebot_id PK, FK
+        tinyint reihenfolge PK
+        varchar art
+        varchar text
+    }
+    ANGEBOT_FAKT {
+        bigint angebot_id PK, FK
+        tinyint reihenfolge PK
+        varchar bezeichnung
+        varchar wert
+    }
 ```
 
 ## Aufbau in Worten
@@ -114,7 +171,7 @@ nur, was für sie eigen ist (Schulkennzahl bzw. Kennung, Typ).
 | Tabelle | Inhalt | Zeilen |
 |---|---|---|
 | `bundesland` | 9 Bundesländer; `id` = Ziffer wie in der Schulkennzahl (4 = Oberösterreich) | 9 |
-| `ort` | PLZ + Ortsname + Bundesland | 94 |
+| `ort` | PLZ + Ortsname + Bundesland; `breitengrad` / `laengengrad` nur bei den Orten der Angebote (sonst leer) | 95 |
 | `thema` | Themengebiete mit Schlüssel und Bezeichnung | 6 |
 | `schultyp`, `hochschultyp` | Arten von Schulen bzw. Hochschulen | 9, 6 |
 | `einrichtung` | Name, Straße, Ort, Telefon, Fax, E-Mail, Webseite | 290 |
@@ -124,9 +181,31 @@ nur, was für sie eigen ist (Schulkennzahl bzw. Kennung, Typ).
 | `hochschule` | Kennung (`kennung`, z. B. `HS402`) und Hochschultyp | 77 |
 | `studium` | Studien einer Hochschule mit `abschluss` (`BACHELOR` oder `DIPLOM`) | 773 |
 | `studium_thema` | Themen eines Studiums | 980 |
+| `angebotsart`, `fachbereich` | Arten (Studium, Lehre, Praktikum, Job) und Fachbereiche (Informatik, Medien & Design, Technik, Wirtschaft) | 4, 4 |
+| `anbieter` | Hochschulen und Firmen, die Angebote machen | 19 |
+| `kenntnis` | Kenntnisse, die bei Angeboten genannt werden (Java, Excel, ...) | 25 |
+| `angebot` | Ein Angebot: Titel, Untertitel, Art, Fachbereich, Anbieter, Ort, Datum, `match_basis`, Bewerbungslink | 23 |
+| `angebot_kenntnis` | Passende Kenntnisse eines Angebots (n : m, mit `reihenfolge`) | 56 |
+| `angebot_hinweis` | Kurztexte eines Angebots: `GRUND` (warum es passt), `ERFUELLT`, `FEHLT` | 118 |
+| `angebot_fakt` | Zeilen „Bezeichnung: Wert“ eines Angebots (Dauer, Gehalt, ...) | 69 |
 
-Zum Nachschauen in phpMyAdmin gibt es die Sicht `einrichtung_uebersicht` (`schema/05_sichten.sql`): alle Schulen und
-Hochschulen in einer Liste mit Typ, Ort und Bundesland. Das Backend nutzt sie nicht.
+### Angebote
+
+Ein **Angebot** (`angebot`) gehört zu genau einer Art, einem Fachbereich, einem Anbieter und einem Ort. Die Entfernung
+steht nicht beim Angebot: Der Ort hat Koordinaten, und das Frontend rechnet die Luftlinie zum Standort der Nutzerin aus
+(derzeit fest: Leonding). Kenntnisse sind eine n : m-Beziehung (`angebot_kenntnis`). Die Texte „warum passt es“, „erfüllt“
+und „fehlt noch“ liegen als Zeilen in `angebot_hinweis` (Spalte `art`), die Detail-Zeilen in `angebot_fakt`; die Reihenfolge
+merkt sich `reihenfolge`.
+
+Die Beispielangebote sind **erfunden** (nur die Hochschulen gibt es wirklich) und stehen in
+`frontend/data/angebote_dummy.xml`. `match_basis` und die Hinweise sind Platzhalter für die Beispiel-Schülerin Lena; sie
+fallen weg, sobald das Matching im Backend berechnet wird.
+
+### Sichten
+
+Zum Nachschauen in phpMyAdmin gibt es zwei Sichten (`schema/06_sichten.sql`): `einrichtung_uebersicht` (alle Schulen und
+Hochschulen in einer Liste mit Typ, Ort und Bundesland) und `angebot_uebersicht` (alle Angebote mit Art, Fachbereich,
+Anbieter und Ort). Das Backend nutzt sie nicht.
 
 Was die Datenbank selbst sicherstellt: Fremdschlüssel (z. B. gibt es keinen Zweig ohne Schule; wird eine Einrichtung gelöscht,
 verschwinden ihre Zweige bzw. Studien mit), eindeutige Schulkennzahl und Hochschul-Kennung, nur erlaubte Themen
@@ -139,7 +218,7 @@ Nicht übernommen wurden die Daten der Schulleitung (Name, Titel) aus der XML, w
 ## Schul- und Hochschulliste aktualisieren
 
 Die Listen liegen als XML im Frontend: `frontend/data/schulen_ooe.xml` (Schulen) und `frontend/data/hochschulen_oesterreich.xml`
-(Hochschulen). Daraus werden die drei Dateien in `seed/` erzeugt:
+(Hochschulen). Daraus und aus `frontend/data/angebote_dummy.xml` (Angebote) werden die vier Dateien in `seed/` erzeugt:
 
 ```bash
 python3 database/tools/generate_seed.py
@@ -148,6 +227,9 @@ python3 database/tools/generate_seed.py
 Das Skript bricht mit einer Meldung ab, wenn eine Kennung doppelt vorkommt, eine Einrichtung in beiden Listen steht, ein
 Themengebiet unbekannt ist oder sich ein Ort mehreren Bundesländern zuordnen lässt. Das Bundesland steht in der ersten Ziffer
 der Schulkennzahl bzw. der Hochschul-Kennung (`HS402`: 4).
+
+Bei Angeboten prüft das Skript zusätzlich Art, Fachbereich, Datum, Koordinaten und `MatchBasis` (0–100) und bricht bei
+doppelten Kennungen ab.
 
 Danach die Datenbank neu aufbauen (siehe unten) und im Frontend die eingebettete Kopie erneuern
 (`cd frontend && python3 tools/sync-fallback.py`).
@@ -173,8 +255,8 @@ Oder im Terminal:
 docker exec pathmatch-db mysql -upathmatch -ppathmatch pathmatch -e "SELECT art, COUNT(*) FROM einrichtung_uebersicht GROUP BY art"
 ```
 
-Soll 213 Schulen und 77 Hochschulen ergeben.
+Soll 213 Schulen und 77 Hochschulen ergeben. Angebote: `SELECT art, COUNT(*) FROM angebot_uebersicht GROUP BY art` (zusammen 23).
 
 ## Mögliche weitere Tabellen (Vorschlag, abgeleitet aus der Feature-Liste)
 
-`benutzer`, `profil`, `kenntnis`, `note`, `zeugnis`, `angebot`, `favorit`, `meldung`
+`benutzer`, `profil`, `profil_kenntnis`, `note`, `zeugnis`, `favorit`, `meldung`

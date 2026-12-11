@@ -12,6 +12,8 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import org.hibernate.annotations.BatchSize;
 
+import java.math.BigDecimal;
+
 /** Ein Ort mit Postleitzahl (Tabelle {@code ort}). Eine PLZ kann mehrere Ortsnamen haben. */
 @Entity
 @Table(name = "ort")
@@ -31,4 +33,11 @@ public class Ort extends PanacheEntityBase {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "bundesland_id", nullable = false)
     public Bundesland bundesland;
+
+    /** Koordinaten in Grad für Entfernungen. Leer, wenn sie nicht gebraucht werden (aktuell nur bei Orten von Angeboten). */
+    @Column(name = "breitengrad")
+    public BigDecimal breitengrad;
+
+    @Column(name = "laengengrad")
+    public BigDecimal laengengrad;
 }

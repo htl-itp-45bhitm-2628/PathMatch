@@ -1,0 +1,1119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  BEISPIEL-LISTE (erfundene Angebote, außer den Hochschulen). Sie ersetzt später die echte Angebotsliste.
+
+  Aufbau pro <Angebot> (Pflicht: Kennung, Titel, Art, Fachbereich, Anbieter, Ort, AktualisiertAm, MatchBasis):
+    Kennung         eindeutiger Kurzname ohne Leerzeichen (wird bei den Favoriten gemerkt, nie ändern)
+    Titel           z. B. "Software Engineering"
+    Untertitel      optional, steht neben dem Titel (z. B. "Bachelor (BSc)" oder "Teilzeit, 20 h")
+    Art             Studium, Lehre, Praktikum oder Job
+    Fachbereich     Informatik, Medien & Design, Technik oder Wirtschaft
+    Anbieter        Name der Hochschule oder Firma
+    Ort             PLZ, Name, Bundesland (Name) sowie Breitengrad und Längengrad (für die Entfernung)
+    AktualisiertAm  Datum der letzten Änderung (JJJJ-MM-TT)
+    MatchBasis      Demo-Übereinstimmung in Prozent (0 bis 100) für die Beispiel-Schülerin. Entfällt,
+                    sobald der Matching-Algorithmus im Backend fertig ist.
+    Kenntnisse      Kenntnisse, die zum Angebot passen (Namen wie bei "Kenntnisse" im Frontend, z. B. Java)
+    Gruende         Warum es passt (Kurztexte)
+    Erfuellt        Anforderungen, die die Beispiel-Schülerin erfüllt
+    Fehlt           Anforderungen, die ihr noch fehlen
+    Fakten          Zeilen wie "Dauer: 6 Semester"
+    Bewerbung       Wie man sich bewirbt
+  Nach einer Änderung: python3 tools/sync-fallback.py (hier) und python3 ../database/tools/generate_seed.py.
+-->
+<Angebote>
+  <Angebot>
+    <Kennung>fhooe-se</Kennung>
+    <Titel>Software Engineering</Titel>
+    <Untertitel>Bachelor (BSc)</Untertitel>
+    <Art>Studium</Art>
+    <Fachbereich>Informatik</Fachbereich>
+    <Anbieter>FH Oberösterreich, Campus Hagenberg</Anbieter>
+    <Ort>
+      <PLZ>4232</PLZ>
+      <Name>Hagenberg im Mühlkreis</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.3697</Breitengrad>
+      <Laengengrad>14.5155</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-10-02</AktualisiertAm>
+    <MatchBasis>94</MatchBasis>
+    <Kenntnisse>
+      <Kenntnis>Java</Kenntnis>
+      <Kenntnis>C#</Kenntnis>
+    </Kenntnisse>
+    <Gruende>
+      <Grund>Zweig Informatik</Grund>
+      <Grund>Interesse an Spieleentwicklung</Grund>
+    </Gruende>
+    <Erfuellt>
+      <Punkt>Matura an einer HTL, voraussichtlich Juni 2027</Punkt>
+      <Punkt>Gute Kenntnisse in Java und C#</Punkt>
+      <Punkt>Interesse an praxisnaher Softwareentwicklung</Punkt>
+    </Erfuellt>
+    <Fehlt>
+      <Punkt>Aufnahmeverfahren mit Bewerbungsgespräch</Punkt>
+      <Punkt>Erste Erfahrung mit Teamprojekten nach Scrum ist von Vorteil</Punkt>
+    </Fehlt>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Dauer</Bezeichnung>
+        <Wert>6 Semester</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Beginn</Bezeichnung>
+        <Wert>Wintersemester 2027</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Form</Bezeichnung>
+        <Wert>Vollzeit</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>Bewerbung online über das Portal der Fachhochschule</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>jku-ai</Kennung>
+    <Titel>Artificial Intelligence</Titel>
+    <Untertitel>Bachelor (BSc)</Untertitel>
+    <Art>Studium</Art>
+    <Fachbereich>Informatik</Fachbereich>
+    <Anbieter>Johannes Kepler Universität Linz</Anbieter>
+    <Ort>
+      <PLZ>4040</PLZ>
+      <Name>Linz</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.3369</Breitengrad>
+      <Laengengrad>14.3198</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-09-28</AktualisiertAm>
+    <MatchBasis>89</MatchBasis>
+    <Kenntnisse>
+      <Kenntnis>Python</Kenntnis>
+      <Kenntnis>Mathematik</Kenntnis>
+      <Kenntnis>Englisch</Kenntnis>
+    </Kenntnisse>
+    <Gruende>
+      <Grund>Interesse an künstlicher Intelligenz</Grund>
+    </Gruende>
+    <Erfuellt>
+      <Punkt>Matura, voraussichtlich Juni 2027</Punkt>
+      <Punkt>Grundlagen in Python</Punkt>
+      <Punkt>Interesse an künstlicher Intelligenz</Punkt>
+    </Erfuellt>
+    <Fehlt>
+      <Punkt>Sichere Mathematik, vor allem Analysis und Statistik</Punkt>
+      <Punkt>Lehrveranstaltungen teilweise auf Englisch</Punkt>
+    </Fehlt>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Dauer</Bezeichnung>
+        <Wert>6 Semester</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Beginn</Bezeichnung>
+        <Wert>Wintersemester 2027</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Form</Bezeichnung>
+        <Wert>Vollzeit</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>Zulassung online über die Universität</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>jku-inf</Kennung>
+    <Titel>Informatik</Titel>
+    <Untertitel>Bachelor (BSc)</Untertitel>
+    <Art>Studium</Art>
+    <Fachbereich>Informatik</Fachbereich>
+    <Anbieter>Johannes Kepler Universität Linz</Anbieter>
+    <Ort>
+      <PLZ>4040</PLZ>
+      <Name>Linz</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.3369</Breitengrad>
+      <Laengengrad>14.3198</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-09-21</AktualisiertAm>
+    <MatchBasis>86</MatchBasis>
+    <Kenntnisse>
+      <Kenntnis>Java</Kenntnis>
+      <Kenntnis>Python</Kenntnis>
+      <Kenntnis>Mathematik</Kenntnis>
+    </Kenntnisse>
+    <Gruende>
+      <Grund>Zweig Informatik</Grund>
+    </Gruende>
+    <Erfuellt>
+      <Punkt>Matura, voraussichtlich Juni 2027</Punkt>
+      <Punkt>Programmiererfahrung in mehreren Sprachen</Punkt>
+      <Punkt>Technischer Schulzweig</Punkt>
+    </Erfuellt>
+    <Fehlt>
+      <Punkt>Theoretische Informatik und Mathematik nehmen viel Platz ein</Punkt>
+    </Fehlt>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Dauer</Bezeichnung>
+        <Wert>6 Semester</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Beginn</Bezeichnung>
+        <Wert>Winter- oder Sommersemester</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Form</Bezeichnung>
+        <Wert>Vollzeit, flexibel</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>Zulassung online über die Universität</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>nordlicht</Kennung>
+    <Titel>Praktikum Backend-Entwicklung</Titel>
+    <Untertitel>Java</Untertitel>
+    <Art>Praktikum</Art>
+    <Fachbereich>Informatik</Fachbereich>
+    <Anbieter>Nordlicht Software GmbH</Anbieter>
+    <Ort>
+      <PLZ>4020</PLZ>
+      <Name>Linz</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.3069</Breitengrad>
+      <Laengengrad>14.2858</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-10-09</AktualisiertAm>
+    <MatchBasis>84</MatchBasis>
+    <Kenntnisse>
+      <Kenntnis>Java</Kenntnis>
+    </Kenntnisse>
+    <Gruende>
+      <Grund>Pflichtpraktikum der HTL möglich</Grund>
+      <Grund>In deiner Nähe</Grund>
+    </Gruende>
+    <Erfuellt>
+      <Punkt>Java-Kenntnisse</Punkt>
+      <Punkt>Verfügbar im Sommer</Punkt>
+      <Punkt>Technische Ausbildung</Punkt>
+    </Erfuellt>
+    <Fehlt>
+      <Punkt>Erfahrung mit Datenbanken (SQL)</Punkt>
+      <Punkt>Arbeiten mit Git im Team</Punkt>
+    </Fehlt>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Dauer</Bezeichnung>
+        <Wert>2 Monate, Juli bis August</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Zeit</Bezeichnung>
+        <Wert>Vollzeit, 38,5 h</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Bezahlung</Bezeichnung>
+        <Wert>Laut Kollektivvertrag</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>Bewerbung mit Lebenslauf und Zeugnis direkt beim Unternehmen</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>tuw-mi</Kennung>
+    <Titel>Medieninformatik und Visual Computing</Titel>
+    <Untertitel>Bachelor (BSc)</Untertitel>
+    <Art>Studium</Art>
+    <Fachbereich>Medien &amp; Design</Fachbereich>
+    <Anbieter>Technische Universität Wien</Anbieter>
+    <Ort>
+      <PLZ>1040</PLZ>
+      <Name>Wien</Name>
+      <Bundesland>Wien</Bundesland>
+      <Breitengrad>48.1986</Breitengrad>
+      <Laengengrad>16.3699</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-09-15</AktualisiertAm>
+    <MatchBasis>78</MatchBasis>
+    <Kenntnisse>
+      <Kenntnis>C#</Kenntnis>
+      <Kenntnis>Mathematik</Kenntnis>
+      <Kenntnis>UI/UX-Design</Kenntnis>
+    </Kenntnisse>
+    <Gruende>
+      <Grund>Interesse an Spieleentwicklung</Grund>
+    </Gruende>
+    <Erfuellt>
+      <Punkt>Matura, voraussichtlich Juni 2027</Punkt>
+      <Punkt>Programmiererfahrung</Punkt>
+      <Punkt>Interesse an Grafik und Spielen</Punkt>
+    </Erfuellt>
+    <Fehlt>
+      <Punkt>Umzug nach Wien nötig</Punkt>
+      <Punkt>Erfahrung mit Gestaltung oder 3D von Vorteil</Punkt>
+    </Fehlt>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Dauer</Bezeichnung>
+        <Wert>6 Semester</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Beginn</Bezeichnung>
+        <Wert>Wintersemester 2027</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Form</Bezeichnung>
+        <Wert>Vollzeit</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>Zulassung online über die Universität</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>donaupixel</Kennung>
+    <Titel>Lehre Applikationsentwicklung – Coding</Titel>
+    <Untertitel>verkürzt nach Matura</Untertitel>
+    <Art>Lehre</Art>
+    <Fachbereich>Informatik</Fachbereich>
+    <Anbieter>Donaupixel IT GmbH</Anbieter>
+    <Ort>
+      <PLZ>4600</PLZ>
+      <Name>Wels</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.1575</Breitengrad>
+      <Laengengrad>14.0289</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-10-06</AktualisiertAm>
+    <MatchBasis>73</MatchBasis>
+    <Kenntnisse>
+      <Kenntnis>Java</Kenntnis>
+      <Kenntnis>C#</Kenntnis>
+    </Kenntnisse>
+    <Gruende>
+      <Grund>Zweig Informatik</Grund>
+    </Gruende>
+    <Erfuellt>
+      <Punkt>Programmiererfahrung</Punkt>
+      <Punkt>HTL-Abschluss verkürzt die Lehrzeit</Punkt>
+    </Erfuellt>
+    <Fehlt>
+      <Punkt>Bewerbungsgespräch und kleine Programmieraufgabe</Punkt>
+      <Punkt>Pendeln nach Wels</Punkt>
+    </Fehlt>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Dauer</Bezeichnung>
+        <Wert>ca. 2 Jahre</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Beginn</Bezeichnung>
+        <Wert>September 2027</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Lehrlingseinkommen</Bezeichnung>
+        <Wert>Laut Kollektivvertrag</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>Bewerbung per E-Mail mit Lebenslauf und letztem Zeugnis</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>alpenwert</Kennung>
+    <Titel>Junior Data Analyst</Titel>
+    <Untertitel>Teilzeit, 20 h</Untertitel>
+    <Art>Job</Art>
+    <Fachbereich>Wirtschaft</Fachbereich>
+    <Anbieter>Alpenwert Analytics GmbH</Anbieter>
+    <Ort>
+      <PLZ>4020</PLZ>
+      <Name>Linz</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.3069</Breitengrad>
+      <Laengengrad>14.2858</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-10-11</AktualisiertAm>
+    <MatchBasis>67</MatchBasis>
+    <Kenntnisse>
+      <Kenntnis>Python</Kenntnis>
+      <Kenntnis>Mathematik</Kenntnis>
+      <Kenntnis>Excel</Kenntnis>
+      <Kenntnis>Statistik</Kenntnis>
+    </Kenntnisse>
+    <Gruende>
+      <Grund>Neben dem Studium möglich</Grund>
+    </Gruende>
+    <Erfuellt>
+      <Punkt>Grundlagen in Python</Punkt>
+      <Punkt>Gutes Zahlenverständnis</Punkt>
+    </Erfuellt>
+    <Fehlt>
+      <Punkt>Sicherer Umgang mit Excel</Punkt>
+      <Punkt>Statistik-Grundlagen</Punkt>
+      <Punkt>Erste Erfahrung mit SQL</Punkt>
+    </Fehlt>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Stunden</Bezeichnung>
+        <Wert>20 pro Woche</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Beginn</Bezeichnung>
+        <Wert>nach Vereinbarung</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Ort</Bezeichnung>
+        <Wert>Linz, teilweise Homeoffice</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>Bewerbung über das Karriereportal des Unternehmens</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>fhooe-hsd</Kennung>
+    <Titel>Hardware-Software-Design</Titel>
+    <Untertitel>Bachelor (BSc)</Untertitel>
+    <Art>Studium</Art>
+    <Fachbereich>Technik</Fachbereich>
+    <Anbieter>FH Oberösterreich, Campus Hagenberg</Anbieter>
+    <Ort>
+      <PLZ>4232</PLZ>
+      <Name>Hagenberg im Mühlkreis</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.3697</Breitengrad>
+      <Laengengrad>14.5155</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-09-30</AktualisiertAm>
+    <MatchBasis>61</MatchBasis>
+    <Kenntnisse>
+      <Kenntnis>Java</Kenntnis>
+      <Kenntnis>C++</Kenntnis>
+      <Kenntnis>Mikrocontroller</Kenntnis>
+      <Kenntnis>Schaltungstechnik</Kenntnis>
+    </Kenntnisse>
+    <Gruende>
+      <Grund>Technischer Schulzweig</Grund>
+    </Gruende>
+    <Erfuellt>
+      <Punkt>Matura an einer HTL</Punkt>
+      <Punkt>Programmiererfahrung</Punkt>
+    </Erfuellt>
+    <Fehlt>
+      <Punkt>Grundlagen der Elektronik</Punkt>
+      <Punkt>Hardwarenahe Programmierung in C oder C++</Punkt>
+    </Fehlt>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Dauer</Bezeichnung>
+        <Wert>6 Semester</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Beginn</Bezeichnung>
+        <Wert>Wintersemester 2027</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Form</Bezeichnung>
+        <Wert>Vollzeit</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>Bewerbung online über das Portal der Fachhochschule</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>pixelwerk-web</Kennung>
+    <Titel>Junior Webentwickler (m/w/d)</Titel>
+    <Untertitel>Teilzeit, 20 h</Untertitel>
+    <Art>Job</Art>
+    <Fachbereich>Informatik</Fachbereich>
+    <Anbieter>Pixelwerk Digital GmbH</Anbieter>
+    <Ort>
+      <PLZ>4020</PLZ>
+      <Name>Linz</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.3069</Breitengrad>
+      <Laengengrad>14.2858</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-11-20</AktualisiertAm>
+    <MatchBasis>80</MatchBasis>
+    <Kenntnisse>
+      <Kenntnis>Webdesign</Kenntnis>
+      <Kenntnis>Java</Kenntnis>
+    </Kenntnisse>
+    <Gruende>
+      <Grund>Neben der Schule oder dem Studium möglich</Grund>
+    </Gruende>
+    <Erfuellt>
+      <Punkt>Erste Projekte mit Java</Punkt>
+      <Punkt>Interesse an Webentwicklung</Punkt>
+    </Erfuellt>
+    <Fehlt>
+      <Punkt>Erfahrung mit HTML, CSS und JavaScript im Team</Punkt>
+      <Punkt>Kenntnisse in einem Web-Framework</Punkt>
+    </Fehlt>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Stunden</Bezeichnung>
+        <Wert>20 pro Woche</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Beginn</Bezeichnung>
+        <Wert>ab sofort</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Ort</Bezeichnung>
+        <Wert>Linz, teilweise Homeoffice</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>Bewerbung per E-Mail mit Lebenslauf und Arbeitsproben</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>steyrtal-qa</Kennung>
+    <Titel>Software-Tester (m/w/d)</Titel>
+    <Untertitel>Teilzeit, 15 h</Untertitel>
+    <Art>Job</Art>
+    <Fachbereich>Informatik</Fachbereich>
+    <Anbieter>Steyrtal Automation GmbH</Anbieter>
+    <Ort>
+      <PLZ>4400</PLZ>
+      <Name>Steyr</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.0386</Breitengrad>
+      <Laengengrad>14.4208</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-11-14</AktualisiertAm>
+    <MatchBasis>70</MatchBasis>
+    <Kenntnisse>
+      <Kenntnis>Java</Kenntnis>
+      <Kenntnis>Python</Kenntnis>
+    </Kenntnisse>
+    <Gruende>
+      <Grund>Einstieg ohne Berufserfahrung möglich</Grund>
+    </Gruende>
+    <Erfuellt>
+      <Punkt>Grundlagen in Java und Python</Punkt>
+      <Punkt>Sorgfältige, genaue Arbeitsweise</Punkt>
+    </Erfuellt>
+    <Fehlt>
+      <Punkt>Erfahrung mit automatisierten Tests</Punkt>
+      <Punkt>Pendeln nach Steyr</Punkt>
+    </Fehlt>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Stunden</Bezeichnung>
+        <Wert>15 pro Woche</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Beginn</Bezeichnung>
+        <Wert>nach Vereinbarung</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Ort</Bezeichnung>
+        <Wert>Steyr</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>Bewerbung über das Karriereportal des Unternehmens</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>bildwerk-schnitt</Kennung>
+    <Titel>Videoschnitt für Social Media</Titel>
+    <Untertitel>Werkstudent, 12 h</Untertitel>
+    <Art>Job</Art>
+    <Fachbereich>Medien &amp; Design</Fachbereich>
+    <Anbieter>Linzer Bildwerk Studio</Anbieter>
+    <Ort>
+      <PLZ>4020</PLZ>
+      <Name>Linz</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.3069</Breitengrad>
+      <Laengengrad>14.2858</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-11-02</AktualisiertAm>
+    <MatchBasis>62</MatchBasis>
+    <Kenntnisse>
+      <Kenntnis>Videoschnitt</Kenntnis>
+      <Kenntnis>Animation</Kenntnis>
+    </Kenntnisse>
+    <Gruende>
+      <Grund>Kreative Aufgaben mit eigenen Ideen</Grund>
+    </Gruende>
+    <Erfuellt>
+      <Punkt>Erste Erfahrung im Videoschnitt</Punkt>
+      <Punkt>Interesse an Gestaltung</Punkt>
+    </Erfuellt>
+    <Fehlt>
+      <Punkt>Sicherer Umgang mit Schnittprogrammen</Punkt>
+      <Punkt>Portfolio mit eigenen Arbeiten</Punkt>
+    </Fehlt>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Stunden</Bezeichnung>
+        <Wert>12 pro Woche</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Beginn</Bezeichnung>
+        <Wert>Jänner 2027</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Ort</Bezeichnung>
+        <Wert>Linz</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>Bewerbung mit Portfolio direkt beim Studio</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>kern-buchhaltung</Kennung>
+    <Titel>Buchhaltungsassistenz</Titel>
+    <Untertitel>Teilzeit, 16 h</Untertitel>
+    <Art>Job</Art>
+    <Fachbereich>Wirtschaft</Fachbereich>
+    <Anbieter>Treuhand Kern &amp; Partner</Anbieter>
+    <Ort>
+      <PLZ>4600</PLZ>
+      <Name>Wels</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.1575</Breitengrad>
+      <Laengengrad>14.0289</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-10-27</AktualisiertAm>
+    <MatchBasis>58</MatchBasis>
+    <Kenntnisse>
+      <Kenntnis>Excel</Kenntnis>
+      <Kenntnis>Buchhaltung</Kenntnis>
+    </Kenntnisse>
+    <Gruende>
+      <Grund>Neben dem Studium möglich</Grund>
+    </Gruende>
+    <Erfuellt>
+      <Punkt>Gutes Zahlenverständnis</Punkt>
+    </Erfuellt>
+    <Fehlt>
+      <Punkt>Sicherer Umgang mit Excel</Punkt>
+      <Punkt>Grundkenntnisse in Buchhaltung</Punkt>
+      <Punkt>Pendeln nach Wels</Punkt>
+    </Fehlt>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Stunden</Bezeichnung>
+        <Wert>16 pro Woche</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Beginn</Bezeichnung>
+        <Wert>nach Vereinbarung</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Ort</Bezeichnung>
+        <Wert>Wels</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>Bewerbung per E-Mail mit Lebenslauf und Zeugnis</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>netzlinz-support</Kennung>
+    <Titel>IT-Support Junior</Titel>
+    <Untertitel>Vollzeit, 38,5 h</Untertitel>
+    <Art>Job</Art>
+    <Fachbereich>Technik</Fachbereich>
+    <Anbieter>Netzlinz IT-Services GmbH</Anbieter>
+    <Ort>
+      <PLZ>4020</PLZ>
+      <Name>Linz</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.3069</Breitengrad>
+      <Laengengrad>14.2858</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-11-09</AktualisiertAm>
+    <MatchBasis>69</MatchBasis>
+    <Kenntnisse>
+      <Kenntnis>Netzwerktechnik</Kenntnis>
+      <Kenntnis>Linux</Kenntnis>
+    </Kenntnisse>
+    <Gruende>
+      <Grund>Passend zum technischen Schulzweig</Grund>
+    </Gruende>
+    <Erfuellt>
+      <Punkt>Technische Ausbildung</Punkt>
+      <Punkt>Interesse an Netzwerken</Punkt>
+    </Erfuellt>
+    <Fehlt>
+      <Punkt>Erfahrung mit Linux-Servern</Punkt>
+      <Punkt>Kundenkontakt per Telefon und E-Mail</Punkt>
+    </Fehlt>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Stunden</Bezeichnung>
+        <Wert>38,5 pro Woche</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Beginn</Bezeichnung>
+        <Wert>Februar 2027</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Bezahlung</Bezeichnung>
+        <Wert>Laut Kollektivvertrag</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>Bewerbung über das Karriereportal des Unternehmens</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>roboton-werkstudent</Kennung>
+    <Titel>Werkstudent Robotik</Titel>
+    <Untertitel>Teilzeit, 20 h</Untertitel>
+    <Art>Job</Art>
+    <Fachbereich>Technik</Fachbereich>
+    <Anbieter>Roboton Systems GmbH</Anbieter>
+    <Ort>
+      <PLZ>4061</PLZ>
+      <Name>Pasching</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.2658</Breitengrad>
+      <Laengengrad>14.2347</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-10-18</AktualisiertAm>
+    <MatchBasis>66</MatchBasis>
+    <Kenntnisse>
+      <Kenntnis>Robotik</Kenntnis>
+      <Kenntnis>C++</Kenntnis>
+      <Kenntnis>Mikrocontroller</Kenntnis>
+    </Kenntnisse>
+    <Gruende>
+      <Grund>Praxis neben dem Studium</Grund>
+    </Gruende>
+    <Erfuellt>
+      <Punkt>Programmiererfahrung</Punkt>
+      <Punkt>Interesse an Robotik</Punkt>
+    </Erfuellt>
+    <Fehlt>
+      <Punkt>Erfahrung mit C++</Punkt>
+      <Punkt>Mikrocontroller programmieren</Punkt>
+    </Fehlt>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Stunden</Bezeichnung>
+        <Wert>20 pro Woche</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Beginn</Bezeichnung>
+        <Wert>nach Vereinbarung</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Ort</Bezeichnung>
+        <Wert>Pasching</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>Bewerbung mit Lebenslauf direkt beim Unternehmen</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>voltaris-lehre</Kennung>
+    <Titel>Lehre Elektrotechnik – Automatisierungstechnik</Titel>
+    <Untertitel>3,5 Jahre</Untertitel>
+    <Art>Lehre</Art>
+    <Fachbereich>Technik</Fachbereich>
+    <Anbieter>Voltaris Anlagenbau GmbH</Anbieter>
+    <Ort>
+      <PLZ>4050</PLZ>
+      <Name>Traun</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.2236</Breitengrad>
+      <Laengengrad>14.2397</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-10-30</AktualisiertAm>
+    <MatchBasis>52</MatchBasis>
+    <Kenntnisse>
+      <Kenntnis>Schaltungstechnik</Kenntnis>
+      <Kenntnis>Löten</Kenntnis>
+    </Kenntnisse>
+    <Gruende>
+      <Grund>Technischer Schulzweig</Grund>
+    </Gruende>
+    <Erfuellt>
+      <Punkt>Technisches Interesse</Punkt>
+    </Erfuellt>
+    <Fehlt>
+      <Punkt>Eignungstest und Bewerbungsgespräch</Punkt>
+      <Punkt>Handwerkliches Geschick</Punkt>
+    </Fehlt>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Dauer</Bezeichnung>
+        <Wert>3,5 Jahre</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Beginn</Bezeichnung>
+        <Wert>September 2027</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Lehrlingseinkommen</Bezeichnung>
+        <Wert>Laut Kollektivvertrag</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>Bewerbung per E-Mail mit Lebenslauf und letztem Zeugnis</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>blauton-lehre</Kennung>
+    <Titel>Lehre Mediendesign</Titel>
+    <Untertitel>3 Jahre</Untertitel>
+    <Art>Lehre</Art>
+    <Fachbereich>Medien &amp; Design</Fachbereich>
+    <Anbieter>Werbeagentur Blauton</Anbieter>
+    <Ort>
+      <PLZ>4020</PLZ>
+      <Name>Linz</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.3069</Breitengrad>
+      <Laengengrad>14.2858</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-11-05</AktualisiertAm>
+    <MatchBasis>55</MatchBasis>
+    <Kenntnisse>
+      <Kenntnis>Photoshop</Kenntnis>
+      <Kenntnis>Illustrator</Kenntnis>
+    </Kenntnisse>
+    <Gruende>
+      <Grund>Kreativer Lehrberuf</Grund>
+    </Gruende>
+    <Erfuellt>
+      <Punkt>Interesse an Gestaltung</Punkt>
+    </Erfuellt>
+    <Fehlt>
+      <Punkt>Mappe mit eigenen Arbeiten</Punkt>
+      <Punkt>Erfahrung mit Photoshop und Illustrator</Punkt>
+    </Fehlt>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Dauer</Bezeichnung>
+        <Wert>3 Jahre</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Beginn</Bezeichnung>
+        <Wert>September 2027</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Lehrlingseinkommen</Bezeichnung>
+        <Wert>Laut Kollektivvertrag</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>Bewerbung mit Mappe per E-Mail</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>hofbauer-lehre</Kennung>
+    <Titel>Lehre Bürokaufmann/-frau</Titel>
+    <Untertitel>3 Jahre</Untertitel>
+    <Art>Lehre</Art>
+    <Fachbereich>Wirtschaft</Fachbereich>
+    <Anbieter>Hofbauer Handels GmbH</Anbieter>
+    <Ort>
+      <PLZ>4060</PLZ>
+      <Name>Leonding</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.2797</Breitengrad>
+      <Laengengrad>14.2511</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-10-22</AktualisiertAm>
+    <MatchBasis>49</MatchBasis>
+    <Kenntnisse>
+      <Kenntnis>Excel</Kenntnis>
+      <Kenntnis>Präsentieren</Kenntnis>
+    </Kenntnisse>
+    <Gruende>
+      <Grund>Kurzer Weg von zu Hause</Grund>
+    </Gruende>
+    <Erfuellt>
+      <Punkt>Gutes Zahlenverständnis</Punkt>
+    </Erfuellt>
+    <Fehlt>
+      <Punkt>Sicherer Umgang mit Excel</Punkt>
+      <Punkt>Freundlicher Kundenkontakt</Punkt>
+    </Fehlt>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Dauer</Bezeichnung>
+        <Wert>3 Jahre</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Beginn</Bezeichnung>
+        <Wert>September 2027</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Lehrlingseinkommen</Bezeichnung>
+        <Wert>Laut Kollektivvertrag</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>Bewerbung per E-Mail mit Lebenslauf und Zeugnis</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>sigmatec-embedded</Kennung>
+    <Titel>Praktikum Embedded Systems</Titel>
+    <Untertitel>Mikrocontroller, C++</Untertitel>
+    <Art>Praktikum</Art>
+    <Fachbereich>Technik</Fachbereich>
+    <Anbieter>Sigmatec Elektronik GmbH</Anbieter>
+    <Ort>
+      <PLZ>4232</PLZ>
+      <Name>Hagenberg im Mühlkreis</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.3697</Breitengrad>
+      <Laengengrad>14.5155</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-11-12</AktualisiertAm>
+    <MatchBasis>64</MatchBasis>
+    <Kenntnisse>
+      <Kenntnis>Mikrocontroller</Kenntnis>
+      <Kenntnis>C++</Kenntnis>
+    </Kenntnisse>
+    <Gruende>
+      <Grund>Pflichtpraktikum der HTL möglich</Grund>
+    </Gruende>
+    <Erfuellt>
+      <Punkt>Programmiererfahrung</Punkt>
+      <Punkt>Technische Ausbildung</Punkt>
+    </Erfuellt>
+    <Fehlt>
+      <Punkt>Erfahrung mit C oder C++</Punkt>
+      <Punkt>Grundlagen der Elektronik</Punkt>
+    </Fehlt>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Dauer</Bezeichnung>
+        <Wert>2 Monate, Juli bis August</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Zeit</Bezeichnung>
+        <Wert>Vollzeit, 38,5 h</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Bezahlung</Bezeichnung>
+        <Wert>Laut Kollektivvertrag</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>Bewerbung mit Lebenslauf und Zeugnis direkt beim Unternehmen</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>kreativhof-uiux</Kennung>
+    <Titel>Praktikum UI/UX-Design</Titel>
+    <Untertitel>Figma, Prototypen</Untertitel>
+    <Art>Praktikum</Art>
+    <Fachbereich>Medien &amp; Design</Fachbereich>
+    <Anbieter>Kreativhof Studio</Anbieter>
+    <Ort>
+      <PLZ>4020</PLZ>
+      <Name>Linz</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.3069</Breitengrad>
+      <Laengengrad>14.2858</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-11-17</AktualisiertAm>
+    <MatchBasis>68</MatchBasis>
+    <Kenntnisse>
+      <Kenntnis>Figma</Kenntnis>
+      <Kenntnis>UI/UX-Design</Kenntnis>
+    </Kenntnisse>
+    <Gruende>
+      <Grund>Pflichtpraktikum möglich</Grund>
+      <Grund>In deiner Nähe</Grund>
+    </Gruende>
+    <Erfuellt>
+      <Punkt>Interesse an Benutzeroberflächen</Punkt>
+    </Erfuellt>
+    <Fehlt>
+      <Punkt>Erste Entwürfe in Figma</Punkt>
+      <Punkt>Portfolio mit Beispielen</Punkt>
+    </Fehlt>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Dauer</Bezeichnung>
+        <Wert>1 bis 3 Monate</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Zeit</Bezeichnung>
+        <Wert>Vollzeit oder Teilzeit</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Bezahlung</Bezeichnung>
+        <Wert>Praktikumsentgelt nach Vereinbarung</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>Bewerbung mit Portfolio direkt beim Studio</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>marktfokus-marketing</Kennung>
+    <Titel>Praktikum Online-Marketing</Titel>
+    <Untertitel>Social Media, Analyse</Untertitel>
+    <Art>Praktikum</Art>
+    <Fachbereich>Wirtschaft</Fachbereich>
+    <Anbieter>Marktfokus Agentur</Anbieter>
+    <Ort>
+      <PLZ>4020</PLZ>
+      <Name>Linz</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.3069</Breitengrad>
+      <Laengengrad>14.2858</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-10-24</AktualisiertAm>
+    <MatchBasis>50</MatchBasis>
+    <Kenntnisse>
+      <Kenntnis>Marketing</Kenntnis>
+      <Kenntnis>Präsentieren</Kenntnis>
+    </Kenntnisse>
+    <Gruende>
+      <Grund>Ferialpraktikum möglich</Grund>
+    </Gruende>
+    <Erfuellt>
+      <Punkt>Gute Englischkenntnisse</Punkt>
+    </Erfuellt>
+    <Fehlt>
+      <Punkt>Erste Erfahrung mit Social-Media-Kanälen</Punkt>
+      <Punkt>Sicheres Präsentieren</Punkt>
+    </Fehlt>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Dauer</Bezeichnung>
+        <Wert>4 Wochen im Sommer</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Zeit</Bezeichnung>
+        <Wert>Vollzeit</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Bezahlung</Bezeichnung>
+        <Wert>Laut Kollektivvertrag</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>Bewerbung per E-Mail mit Lebenslauf und Zeugnis</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>jku-wi</Kennung>
+    <Titel>Wirtschaftsinformatik</Titel>
+    <Untertitel>Bachelor (BSc)</Untertitel>
+    <Art>Studium</Art>
+    <Fachbereich>Wirtschaft</Fachbereich>
+    <Anbieter>Johannes Kepler Universität Linz</Anbieter>
+    <Ort>
+      <PLZ>4040</PLZ>
+      <Name>Linz</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.3369</Breitengrad>
+      <Laengengrad>14.3198</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-09-19</AktualisiertAm>
+    <MatchBasis>72</MatchBasis>
+    <Kenntnisse>
+      <Kenntnis>Excel</Kenntnis>
+      <Kenntnis>Statistik</Kenntnis>
+      <Kenntnis>Java</Kenntnis>
+    </Kenntnisse>
+    <Gruende>
+      <Grund>Mischung aus Informatik und Wirtschaft</Grund>
+    </Gruende>
+    <Erfuellt>
+      <Punkt>Matura, voraussichtlich Juni 2027</Punkt>
+      <Punkt>Programmiergrundlagen in Java</Punkt>
+    </Erfuellt>
+    <Fehlt>
+      <Punkt>Grundlagen in Statistik und Rechnungswesen</Punkt>
+      <Punkt>Mathematik spielt eine große Rolle</Punkt>
+    </Fehlt>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Dauer</Bezeichnung>
+        <Wert>6 Semester</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Beginn</Bezeichnung>
+        <Wert>Winter- oder Sommersemester</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Form</Bezeichnung>
+        <Wert>Vollzeit, flexibel</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>Zulassung online über die Universität</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>fhooe-medien</Kennung>
+    <Titel>Medientechnik und -design</Titel>
+    <Untertitel>Bachelor (BSc)</Untertitel>
+    <Art>Studium</Art>
+    <Fachbereich>Medien &amp; Design</Fachbereich>
+    <Anbieter>FH Oberösterreich, Campus Hagenberg</Anbieter>
+    <Ort>
+      <PLZ>4232</PLZ>
+      <Name>Hagenberg im Mühlkreis</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.3697</Breitengrad>
+      <Laengengrad>14.5155</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-09-26</AktualisiertAm>
+    <MatchBasis>71</MatchBasis>
+    <Kenntnisse>
+      <Kenntnis>Photoshop</Kenntnis>
+      <Kenntnis>Videoschnitt</Kenntnis>
+      <Kenntnis>Webdesign</Kenntnis>
+    </Kenntnisse>
+    <Gruende>
+      <Grund>Interesse an Spieleentwicklung</Grund>
+    </Gruende>
+    <Erfuellt>
+      <Punkt>Matura an einer HTL, voraussichtlich Juni 2027</Punkt>
+      <Punkt>Interesse an Gestaltung und Technik</Punkt>
+    </Erfuellt>
+    <Fehlt>
+      <Punkt>Aufnahmeverfahren mit Bewerbungsgespräch</Punkt>
+      <Punkt>Erfahrung mit Grafik oder Video von Vorteil</Punkt>
+    </Fehlt>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Dauer</Bezeichnung>
+        <Wert>6 Semester</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Beginn</Bezeichnung>
+        <Wert>Wintersemester 2027</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Form</Bezeichnung>
+        <Wert>Vollzeit</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>Bewerbung online über das Portal der Fachhochschule</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>tug-et</Kennung>
+    <Titel>Elektrotechnik</Titel>
+    <Untertitel>Bachelor (BSc)</Untertitel>
+    <Art>Studium</Art>
+    <Fachbereich>Technik</Fachbereich>
+    <Anbieter>Technische Universität Graz</Anbieter>
+    <Ort>
+      <PLZ>8010</PLZ>
+      <Name>Graz</Name>
+      <Bundesland>Steiermark</Bundesland>
+      <Breitengrad>47.0707</Breitengrad>
+      <Laengengrad>15.4395</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-09-12</AktualisiertAm>
+    <MatchBasis>63</MatchBasis>
+    <Kenntnisse>
+      <Kenntnis>Schaltungstechnik</Kenntnis>
+      <Kenntnis>Mathematik</Kenntnis>
+      <Kenntnis>Physik</Kenntnis>
+    </Kenntnisse>
+    <Gruende>
+      <Grund>Technischer Schulzweig</Grund>
+    </Gruende>
+    <Erfuellt>
+      <Punkt>Matura an einer HTL, voraussichtlich Juni 2027</Punkt>
+      <Punkt>Gute Mathematikkenntnisse</Punkt>
+    </Erfuellt>
+    <Fehlt>
+      <Punkt>Umzug nach Graz nötig</Punkt>
+      <Punkt>Physik und Elektronik werden vorausgesetzt</Punkt>
+    </Fehlt>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Dauer</Bezeichnung>
+        <Wert>6 Semester</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Beginn</Bezeichnung>
+        <Wert>Wintersemester 2027</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Form</Bezeichnung>
+        <Wert>Vollzeit</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>Zulassung online über die Universität</Bewerbung>
+  </Angebot>
+</Angebote>

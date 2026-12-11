@@ -1,0 +1,135 @@
+erDiagram
+    BUNDESLAND ||--o{ ORT : "enthaelt"
+    ORT |o--o{ EINRICHTUNG : "Adresse"
+    EINRICHTUNG ||--o| SCHULE : "ist eine"
+    EINRICHTUNG ||--o| HOCHSCHULE : "ist eine"
+    SCHULTYP ||--o{ SCHULE : "Art"
+    HOCHSCHULTYP ||--o{ HOCHSCHULE : "Art"
+    SCHULE ||--o{ ZWEIG : "bietet an"
+    HOCHSCHULE ||--o{ STUDIUM : "bietet an"
+    ZWEIG ||--o{ ZWEIG_THEMA : "hat"
+    STUDIUM ||--o{ STUDIUM_THEMA : "hat"
+    THEMA ||--o{ ZWEIG_THEMA : "beschreibt"
+    THEMA ||--o{ STUDIUM_THEMA : "beschreibt"
+    ORT ||--o{ ANGEBOT : "findet statt in"
+    ANGEBOTSART ||--o{ ANGEBOT : "Art"
+    FACHBEREICH ||--o{ ANGEBOT : "gehoert zu"
+    ANBIETER ||--o{ ANGEBOT : "macht"
+    ANGEBOT ||--o{ ANGEBOT_KENNTNIS : "passt zu"
+    KENNTNIS ||--o{ ANGEBOT_KENNTNIS : "gefragt bei"
+    ANGEBOT ||--o{ ANGEBOT_HINWEIS : "hat"
+    ANGEBOT ||--o{ ANGEBOT_FAKT : "hat"
+
+    BUNDESLAND {
+        tinyint id PK
+        varchar name UK
+    }
+    ORT {
+        bigint id PK
+        varchar plz
+        varchar name
+        tinyint bundesland_id FK
+        decimal breitengrad
+        decimal laengengrad
+    }
+    EINRICHTUNG {
+        bigint id PK
+        varchar name
+        varchar strasse
+        bigint ort_id FK
+        varchar telefon
+        varchar fax
+        varchar email
+        varchar webseite
+    }
+    SCHULTYP {
+        bigint id PK
+        varchar name UK
+    }
+    HOCHSCHULTYP {
+        bigint id PK
+        varchar name UK
+    }
+    SCHULE {
+        bigint id PK, FK
+        varchar skz UK
+        bigint schultyp_id FK
+    }
+    HOCHSCHULE {
+        bigint id PK, FK
+        varchar kennung UK
+        bigint hochschultyp_id FK
+    }
+    ZWEIG {
+        bigint id PK
+        bigint schule_id FK
+        varchar bezeichnung
+        tinyint schulstufe_von
+        tinyint schulstufe_bis
+    }
+    STUDIUM {
+        bigint id PK
+        bigint hochschule_id FK
+        varchar bezeichnung
+        varchar abschluss
+    }
+    THEMA {
+        varchar schluessel PK
+        varchar bezeichnung UK
+    }
+    ZWEIG_THEMA {
+        bigint zweig_id PK, FK
+        tinyint reihenfolge PK
+        varchar thema FK
+    }
+    STUDIUM_THEMA {
+        bigint studium_id PK, FK
+        tinyint reihenfolge PK
+        varchar thema FK
+    }
+    ANGEBOTSART {
+        bigint id PK
+        varchar name UK
+    }
+    FACHBEREICH {
+        bigint id PK
+        varchar name UK
+    }
+    ANBIETER {
+        bigint id PK
+        varchar name UK
+    }
+    KENNTNIS {
+        bigint id PK
+        varchar name UK
+    }
+    ANGEBOT {
+        bigint id PK
+        varchar kennung UK
+        varchar titel
+        varchar untertitel
+        bigint angebotsart_id FK
+        bigint fachbereich_id FK
+        bigint anbieter_id FK
+        bigint ort_id FK
+        date aktualisiert_am
+        tinyint match_basis
+        varchar bewerbung
+    }
+    ANGEBOT_KENNTNIS {
+        bigint angebot_id PK, FK
+        tinyint reihenfolge PK
+        bigint kenntnis_id FK
+    }
+    ANGEBOT_HINWEIS {
+        bigint angebot_id PK, FK
+        tinyint reihenfolge PK
+        varchar art
+        varchar text
+    }
+    ANGEBOT_FAKT {
+        bigint angebot_id PK, FK
+        tinyint reihenfolge PK
+        varchar bezeichnung
+        varchar wert
+    }

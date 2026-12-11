@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Erzeugt data/schulen-fallback.js aus den Schullisten in data/.
+"""Erzeugt data/schulen-fallback.js (Schullisten) und data/angebote-fallback.js (Angebote) aus den XML-Dateien in data/.
 
 Warum? Öffnet man index.html per Doppelklick (file://), erlaubt der Browser weder fetch() aufs Backend noch
 auf die XML-Dateien. Dann nutzt der Prototyp diese eingebettete Kopie. Über einen lokalen Server
@@ -8,7 +8,8 @@ auf die XML-Dateien. Dann nutzt der Prototyp diese eingebettete Kopie. Über ein
 Nach jeder Änderung an einer der Listen einmal ausführen (im Ordner frontend):
     python3 tools/sync-fallback.py
 
-Die Liste der Dateien muss zu SCHOOL_SOURCES in script.js passen.
+Die Liste der Dateien muss zu SCHOOL_SOURCES in script.js passen. Erzeugt außerdem data/angebote-fallback.js
+aus data/angebote_dummy.xml.
 """
 import json
 import pathlib
@@ -35,3 +36,17 @@ out = (
 target = root / "data" / "schulen-fallback.js"
 target.write_text(out, encoding="utf-8")
 print(f"{target.relative_to(root)} geschrieben ({len(out)} Zeichen, Listen: {', '.join(SOURCES)})")
+
+# Angebote (Studium, Lehre, Praktikum, Job): eigene Datei, gleiche Idee. Muss zu OFFERS_URL in script.js passen.
+OFFERS_SOURCE = "data/angebote_dummy.xml"
+offers_xml = (root / OFFERS_SOURCE).read_text(encoding="utf-8")
+xml.dom.minidom.parseString(offers_xml.encode("utf-8"))
+offers_out = (
+    "/* AUTOMATISCH ERZEUGT aus " + OFFERS_SOURCE + " (python3 tools/sync-fallback.py).\n"
+    "   Nicht von Hand ändern. Wird nur genutzt, wenn weder das Backend noch die XML-Datei per fetch()\n"
+    "   geladen werden kann (Öffnen per Doppelklick). */\n"
+    "window.PATHMATCH_ANGEBOTE_XML = " + json.dumps(offers_xml, ensure_ascii=False) + ";\n"
+)
+offers_target = root / "data" / "angebote-fallback.js"
+offers_target.write_text(offers_out, encoding="utf-8")
+print(f"{offers_target.relative_to(root)} geschrieben ({len(offers_out)} Zeichen)")

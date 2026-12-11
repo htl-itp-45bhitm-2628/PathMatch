@@ -1,7 +1,7 @@
 # Frontend (HTML, CSS, JS)
 
 Die Web-App von PathMatch. Aktuell ist das der Click-Dummy-Prototyp (reines HTML, CSS und JS).
-Die Schul- und Hochschulliste holt es per `fetch()` vom Quarkus-Backend (`../backend`), alles andere sind noch Beispieldaten.
+Die Schul- und Hochschulliste und die Angebote (Studium, Lehre, Praktikum, Job) holt es per `fetch()` vom Quarkus-Backend (`../backend`), alles andere sind noch Beispieldaten.
 
 ## Woher die Schulliste kommt
 
@@ -28,6 +28,17 @@ die Pflichtschule gilt als abgeschlossen und bei „Höchster Abschluss“ stehe
 (`degreeChoices()`). Texte, die sich umstellen, stehen im HTML mit `data-kind-f` / `data-kind-a` und den Varianten
 `data-schule` und `data-hochschule`. Die Suche kennt gängige Abkürzungen wie JKU, TU, WU, FH, PH (`SEARCH_ABBREVIATIONS`).
 
+## Woher die Angebote kommen
+
+`loadOffers()` in `script.js` geht genauso vor: 1. Backend `GET /api/angebote` (MySQL), 2. die Datei `data/angebote_dummy.xml`,
+3. beim Öffnen per Doppelklick die eingebettete Kopie `data/angebote-fallback.js`. Die Liste ist eine **erfundene
+Beispielliste** (23 Angebote). Nach einer Änderung an `data/angebote_dummy.xml`: `python3 tools/sync-fallback.py` und
+`python3 ../database/tools/generate_seed.py`, dann die Datenbank neu aufbauen.
+
+Die Entfernung steht nicht in der Datei, sondern wird als Luftlinie vom Standort der Beispiel-Schülerin (fest: Leonding,
+Konstante `HOME` in `script.js`) zu den Koordinaten des Angebotsorts berechnet. Hat ein Ort keine Koordinaten, wird keine
+Entfernung angezeigt und der Entfernungsfilter lässt das Angebot durch.
+
 ## Schulliste (Ordner `data`)
 
 | Datei | Inhalt |
@@ -36,6 +47,8 @@ die Pflichtschule gilt als abgeschlossen und bei „Höchster Abschluss“ stehe
 | `data/hochschulen_oesterreich.xml` | Universitäten, Privatuniversitäten, FH und PH in ganz Österreich mit Bachelor- und Diplomstudien. **Wird verwendet** (Kategorie `hochschule`). |
 | `data/dummySchulen.xml` | 10 erfundene Beispiel-Schulen. Hier ist der Aufbau der XML-Datei ausführlich erklärt. |
 | `data/schulen-fallback.js` | Automatisch erzeugte Kopie beider Listen, nur fürs Öffnen per Doppelklick (siehe unten). |
+| `data/angebote_dummy.xml` | Beispielliste der Angebote (erfunden, Aufbau im Kopfkommentar der Datei). |
+| `data/angebote-fallback.js` | Automatisch erzeugte Kopie der Angebote, nur fürs Öffnen per Doppelklick. |
 
 Welche Listen gelten, steht in `script.js` bei `SCHOOL_SOURCES` (und gleich in `tools/sync-fallback.py`). Nach einer
 Änderung an einer Liste:

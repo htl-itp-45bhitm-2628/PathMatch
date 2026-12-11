@@ -2,7 +2,7 @@
 
 REST-API, Matching-Algorithmus und Anbindung an MySQL.
 
-**Stand:** Quarkus-Projekt mit Schul- und Hochschulliste (Datenbank → REST), das Frontend lädt sie über `GET /api/schulen`.
+**Stand:** Quarkus-Projekt mit Schul- und Hochschulliste (Datenbank → REST, `GET /api/schulen`) und Angeboten (Studium, Lehre, Praktikum, Job; `GET /api/angebote`). Das Frontend lädt beides von hier.
 Nicht enthalten sind noch Registrierung/Login, Profil und Matching.
 
 ## Starten
@@ -33,7 +33,22 @@ Alternative ohne lokales Java: `./start-containers.sh full` baut und startet das
 | `GET /api/hochschulen/typen` | Alle Hochschultypen (Universität, Fachhochschule, …) |
 | `GET /api/hochschulen/HS402` | Eine Hochschule (404, wenn es sie nicht gibt) |
 
-Jeder Eintrag hat das Feld `kategorie` (`SCHULE` oder `HOCHSCHULE`) und das `bundesland`. Bei Hochschulen sind die `zweige`
+### Angebote
+
+| Aufruf | Ergebnis |
+|---|---|
+| `GET /api/angebote` | Alle Angebote (JSON), nach Titel sortiert. Das Frontend nutzt diesen Endpunkt. |
+| `GET /api/angebote?art=Job` | Nur eine Art: `Studium`, `Lehre`, `Praktikum` oder `Job` |
+| `GET /api/angebote?fachbereich=Technik` | Nur ein Fachbereich |
+| `GET /api/angebote?q=linz` | Suche in Titel, Anbieter und Ort |
+| `GET /api/angebote/arten`, `/api/angebote/fachbereiche` | Die möglichen Werte für die Filter |
+| `GET /api/angebote/fhooe-se` | Ein Angebot über seine Kennung (404, wenn es sie nicht gibt) |
+
+Ein Angebot enthält `id` (die Kennung), `titel`, `untertitel`, `art`, `fachbereich`, `anbieter`, `plz`, `ort`, `bundesland`,
+`breitengrad`/`laengengrad` (Koordinaten des Orts, daraus rechnet das Frontend die Entfernung), `aktualisiertAm`, `matchBasis`,
+`kenntnisse[]`, `gruende[]`, `erfuellt[]`, `fehlt[]`, `fakten[{bezeichnung, wert}]` und `bewerbung`. Die Beispielangebote sind erfunden.
+
+Jeder Schul-Eintrag hat das Feld `kategorie` (`SCHULE` oder `HOCHSCHULE`) und das `bundesland`. Bei Hochschulen sind die `zweige`
 Studien: `schulstufeVon`/`schulstufeBis` sind dort immer `null`, `abschluss` ist `BACHELOR` oder `DIPLOM` (bei Schul-Zweigen `null`),
 und die `bezeichnung` von Diplomstudien endet auf „(Diplom)“ (daran trennt das Frontend sie von Bachelorstudien).
 `themen` kommen in der Reihenfolge aus der XML (das erste Themengebiet wählt das Frontend bei den Kenntnissen vor).
@@ -42,11 +57,11 @@ und die `bezeichnung` von Diplomstudien endet auf „(Diplom)“ (daran trennt d
 
 | Paket | Inhalt | Schon vorhanden |
 |---|---|---|
-| `entity` | JPA-Entities (Tabellen) | `Einrichtung` (Oberklasse), `Schule`, `Hochschule`, `Zweig`, `Studium`, `Ort`, `Bundesland`, `Schultyp`, `Hochschultyp`; Enums `Kategorie`, `Abschluss` |
-| `repository` | Datenzugriff (Panache-Repositories) | `SchuleRepository`, `HochschuleRepository` |
+| `entity` | JPA-Entities (Tabellen) | `Einrichtung` (Oberklasse), `Schule`, `Hochschule`, `Zweig`, `Studium`, `Ort`, `Bundesland`, `Schultyp`, `Hochschultyp`, `Angebot`, `Angebotsart`, `Fachbereich`, `Anbieter`, `Kenntnis`, `Hinweis`, `Fakt`; Enums `Kategorie`, `Abschluss`, `HinweisArt` |
+| `repository` | Datenzugriff (Panache-Repositories) | `SchuleRepository`, `HochschuleRepository`, `AngebotRepository` |
 | `dto` | Objekte, die die REST-API ausgibt | `SchuleDto`, `ZweigDto` |
 | `service` | Geschäftslogik | `SchuleService`, `DatenbankCheck` (prüft beim Start, ob die Datenbank zum Code passt) |
-| `resource` | REST-Endpunkte | `SchuleResource`, `HochschuleResource` |
+| `resource` | REST-Endpunkte | `SchuleResource`, `HochschuleResource`, `AngebotResource` |
 | `matching` | Matching-Algorithmus | – |
 | `importer` | Einlesen von Daten | – (Schulen und Hochschulen kommen aktuell über `database/seed/`) |
 | `security` | Registrierung, Login, E-Mail-Bestätigung | – |
@@ -69,8 +84,8 @@ mit einem SQL-Fehler fehl:
 ./reset-database.sh         # im Projektordner; löscht die Datenbank-Daten und baut sie neu auf
 ```
 
-Beim Start schreibt das Backend ins Log, ob die Datenbank passt: `Datenbank: 213 Schulen und 77 Hochschulen.`
+Beim Start schreibt das Backend ins Log, ob die Datenbank passt: `Datenbank: 213 Schulen, 77 Hochschulen und 23 Angebote.`
 Steht dort stattdessen `Datenbank passt nicht zum Backend …`, ist sie noch vom alten Stand.
 
 Die Entities wurden nur gegen Platzhalter der Quarkus-APIs auf Syntaxfehler geprüft (kein Zugriff auf Maven Central).
-`mvn package` und ein Aufruf gegen die echte MySQL-Datenbank stehen noch aus. Test: `http://localhost:8080/api/hochschulen/HS402`.
+`mvn package` und ein Aufruf gegen die echte MySQL-Datenbank stehen noch aus. Test: `http://localhost:8080/api/hochschulen/HS402` und `http://localhost:8080/api/angebote`.

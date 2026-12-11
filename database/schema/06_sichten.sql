@@ -18,3 +18,14 @@ JOIN hochschule h ON h.id = e.id
 JOIN hochschultyp t ON t.id = h.hochschultyp_id
 LEFT JOIN ort o ON o.id = e.ort_id
 LEFT JOIN bundesland b ON b.id = o.bundesland_id;
+
+-- Alle Angebote in einer Liste, mit Art, Fachbereich, Anbieter und Ort.
+CREATE OR REPLACE VIEW angebot_uebersicht AS
+SELECT a.id, a.kennung, a.titel, a.untertitel, t.name AS art, f.name AS fachbereich, p.name AS anbieter,
+       o.plz, o.name AS ort, b.name AS bundesland, a.aktualisiert_am, a.match_basis
+FROM angebot a
+JOIN angebotsart t ON t.id = a.angebotsart_id
+JOIN fachbereich f ON f.id = a.fachbereich_id
+JOIN anbieter p ON p.id = a.anbieter_id
+JOIN ort o ON o.id = a.ort_id
+JOIN bundesland b ON b.id = o.bundesland_id;

@@ -53,90 +53,135 @@
   var TYPE_ICON = { Studium: 'i-cap', Lehre: 'i-tool', Praktikum: 'i-clock', Job: 'i-briefcase' };
   var DISTANCES = [['all', 'Ganz Österreich'], ['10', '10 km'], ['35', '35 km'], ['100', '100 km']];
 
-  var OFFERS = [
-    {
-      id: 'fhooe-se', title: 'Software Engineering', degree: 'Bachelor (BSc)',
-      provider: 'FH Oberösterreich, Campus Hagenberg', city: 'Hagenberg im Mühlkreis', km: 31,
-      type: 'Studium', field: 'Informatik', base: 94, updated: '2026-10-02',
-      skills: ['Java', 'C#'], why: ['Zweig Informatik', 'Interesse an Spieleentwicklung'],
-      ok: ['Matura an einer HTL, voraussichtlich Juni 2027', 'Gute Kenntnisse in Java und C#', 'Interesse an praxisnaher Softwareentwicklung'],
-      gap: ['Aufnahmeverfahren mit Bewerbungsgespräch', 'Erste Erfahrung mit Teamprojekten nach Scrum ist von Vorteil'],
-      facts: [['Dauer', '6 Semester'], ['Beginn', 'Wintersemester 2027'], ['Form', 'Vollzeit']],
-      apply: 'Bewerbung online über das Portal der Fachhochschule'
-    },
-    {
-      id: 'jku-ai', title: 'Artificial Intelligence', degree: 'Bachelor (BSc)',
-      provider: 'Johannes Kepler Universität Linz', city: 'Linz', km: 12,
-      type: 'Studium', field: 'Informatik', base: 89, updated: '2026-09-28',
-      skills: ['Python', 'Mathematik', 'Englisch'], why: ['Interesse an künstlicher Intelligenz'],
-      ok: ['Matura, voraussichtlich Juni 2027', 'Grundlagen in Python', 'Interesse an künstlicher Intelligenz'],
-      gap: ['Sichere Mathematik, vor allem Analysis und Statistik', 'Lehrveranstaltungen teilweise auf Englisch'],
-      facts: [['Dauer', '6 Semester'], ['Beginn', 'Wintersemester 2027'], ['Form', 'Vollzeit']],
-      apply: 'Zulassung online über die Universität'
-    },
-    {
-      id: 'jku-inf', title: 'Informatik', degree: 'Bachelor (BSc)',
-      provider: 'Johannes Kepler Universität Linz', city: 'Linz', km: 12,
-      type: 'Studium', field: 'Informatik', base: 86, updated: '2026-09-21',
-      skills: ['Java', 'Python', 'Mathematik'], why: ['Zweig Informatik'],
-      ok: ['Matura, voraussichtlich Juni 2027', 'Programmiererfahrung in mehreren Sprachen', 'Technischer Schulzweig'],
-      gap: ['Theoretische Informatik und Mathematik nehmen viel Platz ein'],
-      facts: [['Dauer', '6 Semester'], ['Beginn', 'Winter- oder Sommersemester'], ['Form', 'Vollzeit, flexibel']],
-      apply: 'Zulassung online über die Universität'
-    },
-    {
-      id: 'nordlicht', title: 'Praktikum Backend-Entwicklung', degree: 'Java',
-      provider: 'Nordlicht Software GmbH', city: 'Linz', km: 7,
-      type: 'Praktikum', field: 'Informatik', base: 84, updated: '2026-10-09',
-      skills: ['Java'], why: ['Pflichtpraktikum der HTL möglich', 'In deiner Nähe'],
-      ok: ['Java-Kenntnisse', 'Verfügbar im Sommer', 'Technische Ausbildung'],
-      gap: ['Erfahrung mit Datenbanken (SQL)', 'Arbeiten mit Git im Team'],
-      facts: [['Dauer', '2 Monate, Juli bis August'], ['Zeit', 'Vollzeit, 38,5 h'], ['Bezahlung', 'Laut Kollektivvertrag']],
-      apply: 'Bewerbung mit Lebenslauf und Zeugnis direkt beim Unternehmen'
-    },
-    {
-      id: 'tuw-mi', title: 'Medieninformatik und Visual Computing', degree: 'Bachelor (BSc)',
-      provider: 'Technische Universität Wien', city: 'Wien', km: 188,
-      type: 'Studium', field: 'Medien & Design', base: 78, updated: '2026-09-15',
-      skills: ['C#', 'Mathematik', 'UI/UX-Design'], why: ['Interesse an Spieleentwicklung'],
-      ok: ['Matura, voraussichtlich Juni 2027', 'Programmiererfahrung', 'Interesse an Grafik und Spielen'],
-      gap: ['Umzug nach Wien nötig', 'Erfahrung mit Gestaltung oder 3D von Vorteil'],
-      facts: [['Dauer', '6 Semester'], ['Beginn', 'Wintersemester 2027'], ['Form', 'Vollzeit']],
-      apply: 'Zulassung online über die Universität'
-    },
-    {
-      id: 'donaupixel', title: 'Lehre Applikationsentwicklung – Coding', degree: 'verkürzt nach Matura',
-      provider: 'Donaupixel IT GmbH', city: 'Wels', km: 22,
-      type: 'Lehre', field: 'Informatik', base: 73, updated: '2026-10-06',
-      skills: ['Java', 'C#'], why: ['Zweig Informatik'],
-      ok: ['Programmiererfahrung', 'HTL-Abschluss verkürzt die Lehrzeit'],
-      gap: ['Bewerbungsgespräch und kleine Programmieraufgabe', 'Pendeln nach Wels'],
-      facts: [['Dauer', 'ca. 2 Jahre'], ['Beginn', 'September 2027'], ['Lehrlingseinkommen', 'Laut Kollektivvertrag']],
-      apply: 'Bewerbung per E-Mail mit Lebenslauf und letztem Zeugnis'
-    },
-    {
-      id: 'alpenwert', title: 'Junior Data Analyst', degree: 'Teilzeit, 20 h',
-      provider: 'Alpenwert Analytics GmbH', city: 'Linz', km: 8,
-      type: 'Job', field: 'Wirtschaft', base: 67, updated: '2026-10-11',
-      skills: ['Python', 'Mathematik', 'Excel', 'Statistik'], why: ['Neben dem Studium möglich'],
-      ok: ['Grundlagen in Python', 'Gutes Zahlenverständnis'],
-      gap: ['Sicherer Umgang mit Excel', 'Statistik-Grundlagen', 'Erste Erfahrung mit SQL'],
-      facts: [['Stunden', '20 pro Woche'], ['Beginn', 'nach Vereinbarung'], ['Ort', 'Linz, teilweise Homeoffice']],
-      apply: 'Bewerbung über das Karriereportal des Unternehmens'
-    },
-    {
-      id: 'fhooe-hsd', title: 'Hardware-Software-Design', degree: 'Bachelor (BSc)',
-      provider: 'FH Oberösterreich, Campus Hagenberg', city: 'Hagenberg im Mühlkreis', km: 31,
-      type: 'Studium', field: 'Technik', base: 61, updated: '2026-09-30',
-      skills: ['Java', 'C++', 'Mikrocontroller', 'Schaltungstechnik'], why: ['Technischer Schulzweig'],
-      ok: ['Matura an einer HTL', 'Programmiererfahrung'],
-      gap: ['Grundlagen der Elektronik', 'Hardwarenahe Programmierung in C oder C++'],
-      facts: [['Dauer', '6 Semester'], ['Beginn', 'Wintersemester 2027'], ['Form', 'Vollzeit']],
-      apply: 'Bewerbung online über das Portal der Fachhochschule'
-    }
-  ];
+  /* ---------- Angebote (Studium, Lehre, Praktikum, Job) ----------
+     Woher die Liste kommt (wie bei den Schulen, der Reihe nach):
+       1. Backend: GET API_BASE + /api/angebote (Quarkus, Daten aus MySQL)
+       2. Läuft das Backend nicht: die XML-Datei OFFERS_URL
+       3. Per Doppelklick geöffnet (file://): die eingebettete Kopie aus data/angebote-fallback.js
+          (erzeugt mit `python3 tools/sync-fallback.py`)
+     Aktuell ist es eine Beispielliste (data/angebote_dummy.xml). */
+  var OFFERS_URL = 'data/angebote_dummy.xml';
+  var OFFERS_EMBEDDED_URL = 'data/angebote-fallback.js';
+  // Standort der Beispiel-Schülerin (Leonding). Die Entfernung zu einem Angebot ist die Luftlinie von hier zum Ort des
+  // Angebots (Koordinaten stehen beim Ort). Später ersetzt der Standort aus dem Profil diesen Wert.
+  var HOME = { name: 'Leonding', lat: 48.2797, lon: 14.2511 };
+  var OFFERS = [];
   var OFFER_BY_ID = {};
-  OFFERS.forEach(function (o) { OFFER_BY_ID[o.id] = o; });
+  var offers = { ready: false, error: '', source: '' };
+
+  // Luftlinie in km (Haversine), auf ganze km gerundet. null, wenn der Ort keine Koordinaten hat.
+  function distanceKm(lat, lon) {
+    lat = parseFloat(lat); lon = parseFloat(lon);
+    if (!isFinite(lat) || !isFinite(lon)) return null;
+    var rad = Math.PI / 180, dLat = (lat - HOME.lat) * rad, dLon = (lon - HOME.lon) * rad;
+    var h = Math.pow(Math.sin(dLat / 2), 2) + Math.cos(HOME.lat * rad) * Math.cos(lat * rad) * Math.pow(Math.sin(dLon / 2), 2);
+    return Math.round(2 * 6371 * Math.asin(Math.min(1, Math.sqrt(h))));
+  }
+  var kmText = function (o) { return o.km == null ? '' : o.km + ' km'; };
+
+  // Vereinheitlicht ein Angebot aus API oder XML. facts: Liste aus [Bezeichnung, Wert]
+  function makeOffer(r) {
+    return {
+      id: r.id, title: r.title, degree: r.degree || '', type: r.type, field: r.field, provider: r.provider,
+      city: r.city, km: distanceKm(r.lat, r.lon), base: Math.max(0, Math.min(100, parseInt(r.base, 10) || 0)),
+      updated: r.updated, skills: r.skills || [], why: r.why || [], ok: r.ok || [], gap: r.gap || [],
+      facts: r.facts || [], apply: r.apply || ''
+    };
+  }
+
+  // Ein Eintrag aus GET /api/angebote (AngebotDto im Backend)
+  function offerFromApi(d) {
+    return makeOffer({
+      id: d.id, title: d.titel, degree: d.untertitel, type: d.art, field: d.fachbereich, provider: d.anbieter,
+      city: d.ort, lat: d.breitengrad, lon: d.laengengrad, updated: d.aktualisiertAm, base: d.matchBasis,
+      skills: d.kenntnisse, why: d.gruende, ok: d.erfuellt, gap: d.fehlt, apply: d.bewerbung,
+      facts: (d.fakten || []).map(function (f) { return [f.bezeichnung, f.wert]; })
+    });
+  }
+
+  function parseOffers(xmlText) {
+    var doc = new DOMParser().parseFromString(xmlText, 'application/xml');
+    var bad = doc.getElementsByTagName('parsererror')[0];
+    if (bad) throw new Error('Die Angebotsliste ist kein gültiges XML: ' + bad.textContent.trim().split('\n')[0]);
+    var texts = function (el, wrap, item) {
+      var w = kids(el, wrap)[0];
+      return w ? kids(w, item).map(function (x) { return x.textContent.replace(/\s+/g, ' ').trim(); }).filter(Boolean) : [];
+    };
+    var list = [];
+    Array.prototype.forEach.call(doc.getElementsByTagName('Angebot'), function (el) {
+      var id = kidText(el, 'Kennung'), title = kidText(el, 'Titel');
+      if (!id || !title) return;
+      var ort = kids(el, 'Ort')[0];
+      var fw = kids(el, 'Fakten')[0];
+      list.push(makeOffer({
+        id: id, title: title, degree: kidText(el, 'Untertitel'), type: kidText(el, 'Art'), field: kidText(el, 'Fachbereich'),
+        provider: kidText(el, 'Anbieter'), city: ort ? kidText(ort, 'Name') : '',
+        lat: ort ? kidText(ort, 'Breitengrad') : '', lon: ort ? kidText(ort, 'Laengengrad') : '',
+        updated: kidText(el, 'AktualisiertAm'), base: kidText(el, 'MatchBasis'),
+        skills: texts(el, 'Kenntnisse', 'Kenntnis'), why: texts(el, 'Gruende', 'Grund'),
+        ok: texts(el, 'Erfuellt', 'Punkt'), gap: texts(el, 'Fehlt', 'Punkt'), apply: kidText(el, 'Bewerbung'),
+        facts: fw ? kids(fw, 'Fakt').map(function (f) { return [kidText(f, 'Bezeichnung'), kidText(f, 'Wert')]; }) : []
+      }));
+    });
+    if (!list.length) throw new Error('In der Angebotsliste wurde kein Angebot gefunden (erwartet: <Angebote><Angebot>…).');
+    return list;
+  }
+
+  function loadOffersFromApi() {
+    return fetchWithTimeout(API_BASE + '/api/angebote', API_TIMEOUT_MS)
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (data) {
+        if (!Array.isArray(data) || !data.length) throw new Error('das Backend liefert keine Angebote – Datenbank neu aufbauen: ./reset-database.sh im Projektordner');
+        return { list: data.map(offerFromApi), source: 'api' };
+      });
+  }
+
+  // Die eingebettete Kopie wird nur geladen, wenn sie gebraucht wird. <script> geht auch bei file://.
+  function loadOffersEmbedded() {
+    return new Promise(function (resolve) {
+      if (window.PATHMATCH_ANGEBOTE_XML) { resolve(); return; }
+      var sc = document.createElement('script');
+      sc.src = OFFERS_EMBEDDED_URL;
+      sc.onload = function () { resolve(); };
+      sc.onerror = function () { resolve(); };   // fehlt die Datei, gibt es eben keine Kopie
+      document.head.appendChild(sc);
+    }).then(function () { return window.PATHMATCH_ANGEBOTE_XML || ''; });
+  }
+
+  function loadOffersFromXml() {
+    var usedFallback = false;
+    return fetch(OFFERS_URL, { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+      .catch(function (err) {
+        return loadOffersEmbedded().then(function (text) {
+          if (!text) throw new Error(OFFERS_URL + ' konnte nicht geladen werden (' + err.message + ').');
+          usedFallback = true;
+          return text;
+        });
+      })
+      .then(function (text) { return { list: parseOffers(text), source: usedFallback ? 'fallback' : 'xml' }; });
+  }
+
+  function loadOffers() {
+    return loadOffersFromApi()
+      .catch(function (err) {
+        if (window.console) console.info('PathMatch: Backend (' + API_BASE + '/api/angebote) nicht genutzt: ' + err.message + '. Die Angebote kommen aus ' + OFFERS_URL + '.');
+        return loadOffersFromXml();
+      })
+      .then(function (res) {
+        var seen = {};
+        OFFERS = res.list.filter(function (o) { if (seen[o.id]) return false; seen[o.id] = true; return true; });
+        OFFER_BY_ID = {};
+        OFFERS.forEach(function (o) { OFFER_BY_ID[o.id] = o; });
+        offers.source = res.source;
+        offers.ready = true;
+        if (window.console) console.info('PathMatch: ' + OFFERS.length + ' Angebote geladen (Quelle: ' + { api: 'Backend', xml: 'XML-Datei', fallback: 'eingebettete Kopie' }[res.source] + ').');
+      })
+      .catch(function (err) {
+        offers.error = err.message;
+        if (window.console) console.error('PathMatch: ' + err.message);
+      });
+  }
 
   /* ---------- Schulen und Hochschulen ----------
      Woher die Liste kommt (der Reihe nach):
@@ -1211,7 +1256,7 @@
     return list.filter(function (o) {
       if (ignore !== 'type' && f.type !== 'Alle' && o.type !== f.type) return false;
       if (ignore !== 'field' && f.fields.length && f.fields.indexOf(o.field) === -1) return false;
-      if (ignore !== 'dist' && f.dist !== 'all' && o.km > +f.dist) return false;
+      if (ignore !== 'dist' && f.dist !== 'all' && o.km != null && o.km > +f.dist) return false;
       if (q) {
         var hay = [o.title, o.degree, o.provider, o.city, o.field, o.type].concat(o.why).join(' ').toLowerCase();
         if (hay.indexOf(q) === -1) return false;
@@ -1222,7 +1267,7 @@
   function sortList(list) {
     var s = state.filters.sort;
     return list.sort(function (a, b) {
-      if (s === 'dist') return a.km - b.km || b.match - a.match;
+      if (s === 'dist') return (a.km == null ? 1e9 : a.km) - (b.km == null ? 1e9 : b.km) || b.match - a.match;
       if (s === 'updated') return b.updated.localeCompare(a.updated);
       return b.match - a.match;
     });
@@ -1269,7 +1314,7 @@
           '<span class="tag">' + icon(TYPE_ICON[o.type]) + o.type + '</span>' +
           '<span class="stop-title">' + esc(o.title) + '</span>' +
           '<span class="stop-sub">' + esc(o.provider) + '</span>' +
-          '<span class="stop-place">' + icon('i-pin') + esc(o.city) + ' · ' + o.km + '\u00a0km</span>' +
+          '<span class="stop-place">' + icon('i-pin') + esc(o.city) + (o.km == null ? '' : ' · ' + kmText(o)) + '</span>' +
           '<span class="stop-more">Details ansehen' + icon('i-chevron-right') + '</span>' +
         '</button>' +
         '<button type="button" class="icon-btn fav stop-fav" data-fav="' + o.id + '" aria-pressed="' + isFav(o.id) + '" aria-label="' + esc(o.title) + ' als Favorit merken">' +
@@ -1506,7 +1551,7 @@
     return '<div class="d-head">' +
         '<div class="offer-meta"><span class="tag">' + icon(TYPE_ICON[o.type]) + o.type + '</span><span>' + esc(o.field) + '</span></div>' +
         '<h2 class="offer-title d-title" id="' + scope + '-title">' + esc(o.title) + '<span class="degree">' + esc(o.degree) + '</span></h2>' +
-        '<p class="offer-provider">' + icon('i-pin') + '<span>' + esc(o.provider) + ', ' + esc(o.city) + ' <span class="dist">· ' + o.km + ' km</span></span></p>' +
+        '<p class="offer-provider">' + icon('i-pin') + '<span>' + esc(o.provider) + ', ' + esc(o.city) + (o.km == null ? '' : ' <span class="dist">· ' + o.km + '\u00a0km</span>') + '</span></p>' +
       '</div>' +
       '<div class="d-match">' + ring(o.match) + '<div><strong>' + o.match + ' %</strong><span>' + matchLabel(o.match) + '</span></div></div>' +
       '<div class="d-fav">' +
@@ -2075,7 +2120,7 @@
     var initial = (location.hash || '').replace('#', '');
     go(ALIASES[initial] || initial || 'start', { noFocus: true });
   }
-  loadSchools().then(init);
+  Promise.all([loadSchools(), loadOffers()]).then(init);
   window.addEventListener('hashchange', function () {
     var h = (location.hash || '').replace('#', '');
     h = ALIASES[h] || h;

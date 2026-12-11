@@ -13,7 +13,7 @@ import org.jboss.logging.Logger;
  *
  * <p>Die SQL-Skripte aus {@code database/} laufen nur beim allerersten Start des MySQL-Containers. Wer die
  * Datenbank vor einer Änderung der Tabellen angelegt hat (zuletzt: Aufteilung in {@code einrichtung},
- * {@code schule}, {@code hochschule}, ...), hat noch die alte Struktur; dann liefert {@code /api/schulen} nur
+ * {@code schule}, {@code hochschule}, {@code angebot}, ...), hat noch die alte Struktur; dann liefert {@code /api/schulen} nur
  * Fehler und das Frontend weicht auf die XML-Dateien aus. Diese Prüfung macht das beim Start sichtbar, statt dass
  * es erst beim ersten Aufruf auffällt. Sie hält den Start nicht an.
  */
@@ -34,7 +34,8 @@ public class DatenbankCheck {
             // Eigene Transaktion: schlägt die Abfrage fehl, wird nur sie zurückgerollt, der Start läuft weiter
             anzahl = QuarkusTransaction.requiringNew().call(() -> new long[] {
                     zaehle("SELECT COUNT(*) FROM schule"),
-                    zaehle("SELECT COUNT(*) FROM hochschule")});
+                    zaehle("SELECT COUNT(*) FROM hochschule"),
+                    zaehle("SELECT COUNT(*) FROM angebot")});
         } catch (RuntimeException e) {
             LOG.errorf("Datenbank passt nicht zum Backend: %s%n"
                     + "Wahrscheinlich stammt die Datenbank noch aus einer älteren Version (Tabellen fehlen oder "
@@ -43,8 +44,10 @@ public class DatenbankCheck {
         }
         if (anzahl[1] == 0) {
             LOG.warnf("Datenbank enthält %d Schulen, aber keine Hochschulen. %s", anzahl[0], LOESUNG);
+        } else if (anzahl[2] == 0) {
+            LOG.warnf("Datenbank enthält %d Schulen und %d Hochschulen, aber keine Angebote. %s", anzahl[0], anzahl[1], LOESUNG);
         } else {
-            LOG.infof("Datenbank: %d Schulen und %d Hochschulen.", anzahl[0], anzahl[1]);
+            LOG.infof("Datenbank: %d Schulen, %d Hochschulen und %d Angebote.", anzahl[0], anzahl[1], anzahl[2]);
         }
     }
 

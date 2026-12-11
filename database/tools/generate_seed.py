@@ -3,11 +3,13 @@
 
     frontend/data/schulen_ooe.xml             -> Schulen (Oberösterreich)
     frontend/data/hochschulen_oesterreich.xml -> Hochschulen (ganz Österreich)
+    frontend/data/angebote_dummy.xml          -> Angebote (Studium, Lehre, Praktikum, Job)
 
 Ergebnis:
     database/seed/01_stammdaten.sql   Bundesländer, Themen, Schultypen, Hochschultypen, Orte
     database/seed/02_schulen.sql      einrichtung, schule, zweig, zweig_thema
     database/seed/03_hochschulen.sql  einrichtung, hochschule, studium, studium_thema
+    database/seed/04_angebote.sql     angebotsart, fachbereich, kenntnis, anbieter, angebot und Zubehör
 
 Aufruf (im Projektordner):
     python3 database/tools/generate_seed.py
@@ -16,6 +18,7 @@ Die Listen im Prototyp (XML) und die Datenbank bleiben so aus einer Quelle befü
 Nach einer Änderung einer XML: Skript ausführen, die SQL-Dateien committen und die Datenbank neu aufbauen
 (./reset-database.sh).
 """
+import datetime
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -25,6 +28,7 @@ DATA = ROOT / "frontend" / "data"
 SEED = ROOT / "database" / "seed"
 SCHULEN_XML = DATA / "schulen_ooe.xml"
 HOCHSCHULEN_XML = DATA / "hochschulen_oesterreich.xml"
+ANGEBOTE_XML = DATA / "angebote_dummy.xml"
 
 # Ziffer in der Schulkennzahl bzw. Hochschul-ID = Bundesland
 BUNDESLAENDER = {1: "Burgenland", 2: "Kärnten", 3: "Niederösterreich", 4: "Oberösterreich", 5: "Salzburg",
@@ -33,6 +37,8 @@ BUNDESLAENDER = {1: "Burgenland", 2: "Kärnten", 3: "Niederösterreich", 4: "Obe
 THEMEN = {"prog": "Programmieren", "design": "Design & Medien", "tech": "Elektronik & Technik",
           "biz": "Wirtschaft", "sci": "Naturwissenschaften", "lang": "Sprachen"}
 DIPLOM_SUFFIX = " (Diplom)"
+ANGEBOTSARTEN = ["Studium", "Lehre", "Praktikum", "Job"]
+FACHBEREICHE = ["Informatik", "Medien & Design", "Technik", "Wirtschaft"]
 
 
 def text(el, tag):
@@ -50,6 +56,8 @@ def sql(value):
         return "NULL"
     if isinstance(value, int):
         return str(value)
+    if isinstance(value, float):
+        return f"{value:.5f}"
     return "'" + value.replace("\\", "\\\\").replace("'", "''") + "'"
 
 
@@ -103,6 +111,76 @@ def lies(datei, art):
     return eintraege
 
 
+def zahl(el, tag, datei, name, von, bis, ganz=False):
+    wert = text(el, tag)
+    try:
+        zahl_ = int(wert) if ganz else float(wert)
+    except (TypeError, ValueError):
+        sys.exit(f"{datei.name}: {name}: '{tag}' fehlt oder ist keine Zahl")
+    if not von <= zahl_ <= bis:
+        sys.exit(f"{datei.name}: {name}: '{tag}' muss zwischen {von} und {bis} liegen")
+    return zahl_
+
+
+def lies_angebote(datei):
+    """Liest die Angebotsliste und prüft sie."""
+    bundesland_ids = {name: i for i, name in BUNDESLAENDER.items()}
+    angebote = []
+    for nr, a in enumerate(ET.parse(datei).getroot().findall("Angebot"), start=1):
+        kennung, titel = text(a, "Kennung"), text(a, "Titel")
+        if not kennung or not titel:
+            sys.exit(f"{datei.name}: Angebot Nr. {nr} ohne Kennung oder Titel")
+        pflicht = {tag: text(a, tag) for tag in ("Art", "Fachbereich", "Anbieter", "AktualisiertAm")}
+        for tag, wert in pflicht.items():
+            if not wert:
+                sys.exit(f"{datei.name}: {kennung}: '{tag}' fehlt")
+        if pflicht["Art"] not in ANGEBOTSARTEN:
+            sys.exit(f"{datei.name}: {kennung}: Art '{pflicht['Art']}' unbekannt (erlaubt: {', '.join(ANGEBOTSARTEN)})")
+        if pflicht["Fachbereich"] not in FACHBEREICHE:
+            sys.exit(f"{datei.name}: {kennung}: Fachbereich '{pflicht['Fachbereich']}' unbekannt (erlaubt: {', '.join(FACHBEREICHE)})")
+        try:
+            datetime.date.fromisoformat(pflicht["AktualisiertAm"])
+        except ValueError:
+            sys.exit(f"{datei.name}: {kennung}: AktualisiertAm muss JJJJ-MM-TT sein")
+        o = a.find("Ort")
+        if o is None or not text(o, "PLZ") or not text(o, "Name"):
+            sys.exit(f"{datei.name}: {kennung}: Ort mit PLZ und Name fehlt")
+        bundesland = text(o, "Bundesland")
+        if bundesland not in bundesland_ids:
+            sys.exit(f"{datei.name}: {kennung}: Bundesland '{bundesland}' unbekannt")
+
+        def liste(wrap, item):
+            return [" ".join((x.text or "").split()) for x in a.findall(f"{wrap}/{item}") if (x.text or "").strip()]
+
+        kenntnisse = liste("Kenntnisse", "Kenntnis")
+        if len(set(kenntnisse)) != len(kenntnisse):
+            sys.exit(f"{datei.name}: {kennung}: eine Kenntnis kommt doppelt vor")
+        fakten = []
+        for f in a.findall("Fakten/Fakt"):
+            bez, wert = text(f, "Bezeichnung"), text(f, "Wert")
+            if not bez or not wert:
+                sys.exit(f"{datei.name}: {kennung}: Fakt ohne Bezeichnung oder Wert")
+            fakten.append((bez, wert))
+        angebote.append({
+            "kennung": kennung, "titel": titel, "untertitel": text(a, "Untertitel"), "art": pflicht["Art"],
+            "fachbereich": pflicht["Fachbereich"], "anbieter": pflicht["Anbieter"],
+            "plz": text(o, "PLZ"), "ort": text(o, "Name"), "bundesland": bundesland_ids[bundesland],
+            "breitengrad": zahl(o, "Breitengrad", datei, kennung, -90, 90),
+            "laengengrad": zahl(o, "Laengengrad", datei, kennung, -180, 180),
+            "aktualisiert": pflicht["AktualisiertAm"],
+            "match_basis": zahl(a, "MatchBasis", datei, kennung, 0, 100, ganz=True),
+            "kenntnisse": kenntnisse,
+            "hinweise": [("GRUND", t) for t in liste("Gruende", "Grund")]
+                        + [("ERFUELLT", t) for t in liste("Erfuellt", "Punkt")]
+                        + [("FEHLT", t) for t in liste("Fehlt", "Punkt")],
+            "fakten": fakten, "bewerbung": text(a, "Bewerbung")})
+    kennungen = [a["kennung"] for a in angebote]
+    for k in set(kennungen):
+        if kennungen.count(k) > 1:
+            sys.exit(f"{datei.name}: Kennung '{k}' kommt doppelt vor")
+    return angebote
+
+
 def pruefe(schulen, hochschulen):
     gesehen = {}
     for e in schulen + hochschulen:
@@ -132,6 +210,7 @@ def kopfzeile(datei, inhalt):
 def main():
     schulen = lies(SCHULEN_XML, "SCHULE")
     hochschulen = lies(HOCHSCHULEN_XML, "HOCHSCHULE")
+    angebote = lies_angebote(ANGEBOTE_XML)
     pruefe(schulen, hochschulen)
     alle = schulen + hochschulen
 
@@ -144,6 +223,15 @@ def main():
             schluessel = (e["plz"], e["ort"])
             if orte.setdefault(schluessel, e["bundesland"]) != e["bundesland"]:
                 sys.exit(f"Ort {schluessel} gehört laut Kennungen zu zwei Bundesländern – bitte XML prüfen")
+    # Orte der Angebote: Koordinaten merken; neue Orte kommen dazu. Derselbe Ort darf nicht zwei Koordinaten haben.
+    koordinaten = {}
+    for a in angebote:
+        schluessel = (a["plz"], a["ort"])
+        if orte.setdefault(schluessel, a["bundesland"]) != a["bundesland"]:
+            sys.exit(f"Ort {schluessel} ({a['kennung']}) gehört schon zu einem anderen Bundesland")
+        punkt = (a["breitengrad"], a["laengengrad"])
+        if koordinaten.setdefault(schluessel, punkt) != punkt:
+            sys.exit(f"Ort {schluessel} hat bei {a['kennung']} andere Koordinaten als bei einem anderen Angebot")
     ort_ids = {k: i for i, k in enumerate(sorted(orte), start=1)}
 
     stamm = kopfzeile("den beiden XML-Listen",
@@ -153,8 +241,8 @@ def main():
     stamm += insert("thema", ["schluessel", "bezeichnung"], list(THEMEN.items()))
     stamm += insert("schultyp", ["id", "name"], [(i, n) for n, i in schultypen.items()])
     stamm += insert("hochschultyp", ["id", "name"], [(i, n) for n, i in hochschultypen.items()])
-    stamm += insert("ort", ["id", "plz", "name", "bundesland_id"],
-                    [(ort_ids[k], k[0], k[1], orte[k]) for k in sorted(ort_ids)])
+    stamm += insert("ort", ["id", "plz", "name", "bundesland_id", "breitengrad", "laengengrad"],
+                    [(ort_ids[k], k[0], k[1], orte[k], *koordinaten.get(k, (None, None))) for k in sorted(ort_ids)])
 
     # ---- Einrichtungen: IDs fortlaufend, zuerst Schulen, dann Hochschulen ----
     def einrichtungen(liste, start):
@@ -204,12 +292,39 @@ def main():
     datei_h += insert("studium", ["id", "hochschule_id", "bezeichnung", "abschluss"], zeilen_st)
     datei_h += insert("studium_thema", ["studium_id", "reihenfolge", "thema"], zeilen_stt)
 
+    # Angebote
+    arten = {n: i for i, n in enumerate(ANGEBOTSARTEN, start=1)}
+    bereiche = {n: i for i, n in enumerate(FACHBEREICHE, start=1)}
+    kenntnisse = {n: i for i, n in enumerate(sorted({k for a in angebote for k in a["kenntnisse"]}), start=1)}
+    anbieter = {n: i for i, n in enumerate(sorted({a["anbieter"] for a in angebote}), start=1)}
+    z_a, z_k, z_h, z_f = [], [], [], []
+    for i, a in enumerate(angebote, start=1):
+        z_a.append((i, a["kennung"], a["titel"], a["untertitel"], arten[a["art"]], bereiche[a["fachbereich"]],
+                    anbieter[a["anbieter"]], ort_ids[(a["plz"], a["ort"])], a["aktualisiert"], a["match_basis"], a["bewerbung"]))
+        z_k += [(i, pos, kenntnisse[k]) for pos, k in enumerate(a["kenntnisse"])]
+        z_h += [(i, pos, art, t) for pos, (art, t) in enumerate(a["hinweise"])]
+        z_f += [(i, pos, bez, wert) for pos, (bez, wert) in enumerate(a["fakten"])]
+    datei_a = kopfzeile("frontend/data/angebote_dummy.xml",
+                        f"{len(angebote)} Angebote, {len(kenntnisse)} Kenntnisse, {len(anbieter)} Anbieter, "
+                        f"{len(z_k)} Kenntnis-Zuordnungen, {len(z_h)} Hinweise, {len(z_f)} Fakten.")
+    datei_a += insert("angebotsart", ["id", "name"], [(i, n) for n, i in arten.items()])
+    datei_a += insert("fachbereich", ["id", "name"], [(i, n) for n, i in bereiche.items()])
+    datei_a += insert("kenntnis", ["id", "name"], [(i, n) for n, i in kenntnisse.items()])
+    datei_a += insert("anbieter", ["id", "name"], [(i, n) for n, i in anbieter.items()])
+    datei_a += insert("angebot", ["id", "kennung", "titel", "untertitel", "angebotsart_id", "fachbereich_id", "anbieter_id",
+                                  "ort_id", "aktualisiert_am", "match_basis", "bewerbung"], z_a)
+    datei_a += insert("angebot_kenntnis", ["angebot_id", "reihenfolge", "kenntnis_id"], z_k)
+    datei_a += insert("angebot_hinweis", ["angebot_id", "reihenfolge", "art", "text"], z_h)
+    datei_a += insert("angebot_fakt", ["angebot_id", "reihenfolge", "bezeichnung", "wert"], z_f)
+
     SEED.mkdir(parents=True, exist_ok=True)
-    for name, zeilen in (("01_stammdaten.sql", stamm), ("02_schulen.sql", datei_s), ("03_hochschulen.sql", datei_h)):
+    for name, zeilen in (("01_stammdaten.sql", stamm), ("02_schulen.sql", datei_s), ("03_hochschulen.sql", datei_h),
+                         ("04_angebote.sql", datei_a)):
         (SEED / name).write_text("\n".join(zeilen).rstrip("\n") + "\n", encoding="utf-8")
     print(f"database/seed: {len(schulen)} Schulen ({anzahl['zweig']} Zweige, {anzahl['zweig_thema']} Themen), "
           f"{len(hochschulen)} Hochschulen ({anzahl['studium']} Studien, {anzahl['studium_thema']} Themen), "
-          f"{len(ort_ids)} Orte, {len(schultypen)} Schultypen, {len(hochschultypen)} Hochschultypen")
+          f"{len(ort_ids)} Orte, {len(schultypen)} Schultypen, {len(hochschultypen)} Hochschultypen, "
+          f"{len(angebote)} Angebote ({len(z_k)} Kenntnisse, {len(z_h)} Hinweise, {len(z_f)} Fakten)")
 
 
 main()

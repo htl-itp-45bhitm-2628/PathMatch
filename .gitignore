@@ -9,6 +9,9 @@ target/
 quarkus.log
 dependency-reduced-pom.xml
 
+# Python
+__pycache__/
+
 # IDEs
 .idea/
 *.iml
@@ -19,5 +22,7 @@ dependency-reduced-pom.xml
 
 # Zugangsdaten und lokale Daten (nicht ins Git)
 .env
+# Cache der Adzuna-Antworten und Zähler der Abrufe (tools/adzuna_angebote.py)
+.adzuna-cache.json
 *.env.local
 docker/mysql/data/

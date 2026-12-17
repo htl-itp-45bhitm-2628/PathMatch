@@ -140,15 +140,23 @@ Danach:
    und die PLZ von Hand eintragen (`<PLZ>4600</PLZ>`).
 2. Die Liste kurz durchsehen: unpassende Inserate löschen, `Art` oder `Fachbereich` korrigieren, wo das Skript
    falsch geraten hat.
-3. Committen:
+3. Ins Projekt übernehmen (eingebettete Kopie fürs Frontend und Seed für die Datenbank):
    ```bash
-   git add frontend/data/angebote_adzuna.xml
-   git commit -m "feat(data): Liste echter Jobangebote von Adzuna (#43)"
+   python3 tools/sync-fallback.py                 # im Ordner frontend
+   python3 ../database/tools/generate_seed.py
+   ../reset-database.sh                           # Datenbank neu aufbauen (löscht die Daten in MySQL)
+   ```
+4. Committen:
+   ```bash
+   git add frontend/data/angebote_adzuna.xml frontend/data/angebote-fallback.js database/seed
+   git commit -m "feat(data): Adzuna-Liste aktualisiert"
    ```
 
 ## Bedingungen von Adzuna (für die Anzeige im Frontend)
 
 - Neben angezeigten Inseraten muss ein **„Adzuna“-Logo** stehen (mind. 116 × 23 px), das auf adzuna.at verlinkt.
+  Im Frontend erledigt das `ADZUNA_CREDIT` in `script.js`; die Logo-Datei von Adzuna als
+  `frontend/assets/adzuna-logo.png` speichern (bis dahin steht dort der Name als Text).
 - Bewerbungen laufen über den Link `redirect_url` (bei uns: `Bewerbung`).
 - Daten nicht verkaufen oder weitergeben. Ob man sie dauerhaft speichern darf, sagen die Bedingungen nicht klar:
   die Liste deshalb ab und zu neu erzeugen statt alte Inserate ewig zu behalten.

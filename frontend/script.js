@@ -1319,6 +1319,14 @@
     $('#profile-chips').innerHTML = chips.join('');
   }
 
+  /* Adzuna-Bedingung: neben echten Inseraten von Adzuna muss ein Adzuna-Logo (mind. 116 × 23 px) stehen, das auf
+     adzuna.at verlinkt. Das Logo liegt in assets/adzuna-logo.png (Download siehe docs/adzuna-api-anleitung.md).
+     Fehlt die Datei, steht dort stattdessen der Name als Text. */
+  var isAdzuna = function (o) { return o.id.indexOf('adzuna-') === 0; };
+  var ADZUNA_CREDIT = '<a class="adzuna-credit" href="https://www.adzuna.at" target="_blank" rel="noopener noreferrer">' +
+    '<span>Jobs von</span><img src="assets/adzuna-logo.png" alt="Adzuna" width="116" height="23" ' +
+    'onerror="this.replaceWith(Object.assign(document.createElement(\'strong\'), { textContent: \'Adzuna\' }))"></a>';
+
   function stopHTML(o, i, animate) {
     var side = i % 2 === 0 ? 'stop--left' : 'stop--right';
     return '<li class="stop ' + side + (state.paneOpen.results && o.id === state.selectedId ? ' is-selected' : '') + '" data-id="' + o.id + '">' +
@@ -1360,7 +1368,8 @@
         '<span class="plabel"><strong>Dein Start</strong>' + esc([p.school, p.branch, p.year].filter(Boolean).join(' · ')) + '</span></li>' +
       list.map(function (o, i) { return stopHTML(o, i, animate); }).join('') +
       '<li class="path-end"><span class="pnode pnode--end" aria-hidden="true"></span>' +
-        '<span class="plabel"><strong>Ende deiner Vorschläge</strong>Ändere Filter oder Angaben, um weitere zu finden.</span></li>';
+        '<span class="plabel"><strong>Ende deiner Vorschläge</strong>Ändere Filter oder Angaben, um weitere zu finden.' +
+        (list.some(isAdzuna) ? ADZUNA_CREDIT : '') + '</span></li>';
     drawPath(animate ? mode : false);
     renderPane('results', mode === 'full' || prevSel !== state.selectedId);
   }
@@ -1584,7 +1593,8 @@
       (reqs ? '<section class="d-section"><h3>Erfüllt und offen</h3><ul class="detail-list">' + reqs + '</ul></section>' : '') +
       (facts ? '<div class="d-facts">' + facts + '</div>' : '') +
       '<div class="d-actions">' + applyHTML(o) +
-        '<p class="d-updated">Aktualisiert am ' + formatDate(o.updated) + '</p></div>';
+        '<p class="d-updated">Aktualisiert am ' + formatDate(o.updated) + '</p></div>' +
+      (isAdzuna(o) ? '<p class="d-source">' + ADZUNA_CREDIT + '</p>' : '');
   }
 
   var PANES = {

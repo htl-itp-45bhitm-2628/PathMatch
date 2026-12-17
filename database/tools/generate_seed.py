@@ -3,7 +3,8 @@
 
     frontend/data/schulen_ooe.xml             -> Schulen (Oberösterreich)
     frontend/data/hochschulen_oesterreich.xml -> Hochschulen (ganz Österreich)
-    frontend/data/angebote_dummy.xml          -> Angebote (Studium, Lehre, Praktikum, Job)
+    frontend/data/angebote_dummy.xml          -> Angebote (Studium, Lehre, Praktikum, Job), erfunden
+    frontend/data/angebote_adzuna.xml         -> echte Inserate von Adzuna (frontend/tools/adzuna_angebote.py)
 
 Ergebnis:
     database/seed/01_stammdaten.sql   Bundesländer, Themen, Schultypen, Hochschultypen, Orte
@@ -28,7 +29,8 @@ DATA = ROOT / "frontend" / "data"
 SEED = ROOT / "database" / "seed"
 SCHULEN_XML = DATA / "schulen_ooe.xml"
 HOCHSCHULEN_XML = DATA / "hochschulen_oesterreich.xml"
-ANGEBOTE_XML = DATA / "angebote_dummy.xml"
+# Alle Angebotslisten (wie OFFER_SOURCES in frontend/script.js). Kennungen müssen über alle Listen eindeutig sein.
+ANGEBOTE_XMLS = [DATA / "angebote_dummy.xml", DATA / "angebote_adzuna.xml"]
 
 # Ziffer in der Schulkennzahl bzw. Hochschul-ID = Bundesland
 BUNDESLAENDER = {1: "Burgenland", 2: "Kärnten", 3: "Niederösterreich", 4: "Oberösterreich", 5: "Salzburg",
@@ -174,6 +176,9 @@ def lies_angebote(datei):
                         + [("ERFUELLT", t) for t in liste("Erfuellt", "Punkt")]
                         + [("FEHLT", t) for t in liste("Fehlt", "Punkt")],
             "fakten": fakten, "bewerbung": text(a, "Bewerbung")})
+        for feld, maximal in (("titel", 200), ("untertitel", 100), ("anbieter", 200), ("bewerbung", 255)):
+            if len(angebote[-1][feld] or "") > maximal:
+                sys.exit(f"{datei.name}: {kennung}: '{feld}' ist länger als {maximal} Zeichen (Spalte in der Datenbank)")
     kennungen = [a["kennung"] for a in angebote]
     for k in set(kennungen):
         if kennungen.count(k) > 1:
@@ -210,7 +215,11 @@ def kopfzeile(datei, inhalt):
 def main():
     schulen = lies(SCHULEN_XML, "SCHULE")
     hochschulen = lies(HOCHSCHULEN_XML, "HOCHSCHULE")
-    angebote = lies_angebote(ANGEBOTE_XML)
+    angebote = [a for datei in ANGEBOTE_XMLS for a in lies_angebote(datei)]
+    kennungen = [a["kennung"] for a in angebote]
+    for k in sorted(set(kennungen)):
+        if kennungen.count(k) > 1:
+            sys.exit(f"Angebot '{k}' steht in mehreren Angebotslisten – Kennungen müssen eindeutig sein")
     pruefe(schulen, hochschulen)
     alle = schulen + hochschulen
 
@@ -223,15 +232,19 @@ def main():
             schluessel = (e["plz"], e["ort"])
             if orte.setdefault(schluessel, e["bundesland"]) != e["bundesland"]:
                 sys.exit(f"Ort {schluessel} gehört laut Kennungen zu zwei Bundesländern – bitte XML prüfen")
-    # Orte der Angebote: Koordinaten merken; neue Orte kommen dazu. Derselbe Ort darf nicht zwei Koordinaten haben.
-    koordinaten = {}
+    # Orte der Angebote: Koordinaten merken; neue Orte kommen dazu. Die Datenbank speichert pro Ort nur einen Punkt.
+    # Die Adzuna-Inserate haben oft leicht andere Koordinaten für denselben Ort (z. B. Linz): dann gilt der erste
+    # Punkt (Listen in der Reihenfolge von ANGEBOTE_XMLS). Für die Entfernung macht das nur wenige hundert Meter aus.
+    koordinaten, abweichend = {}, 0
     for a in angebote:
         schluessel = (a["plz"], a["ort"])
         if orte.setdefault(schluessel, a["bundesland"]) != a["bundesland"]:
             sys.exit(f"Ort {schluessel} ({a['kennung']}) gehört schon zu einem anderen Bundesland")
         punkt = (a["breitengrad"], a["laengengrad"])
         if koordinaten.setdefault(schluessel, punkt) != punkt:
-            sys.exit(f"Ort {schluessel} hat bei {a['kennung']} andere Koordinaten als bei einem anderen Angebot")
+            abweichend += 1
+    if abweichend:
+        print(f"Hinweis: {abweichend} Angebote haben für ihren Ort andere Koordinaten; es gilt jeweils der erste Punkt.")
     ort_ids = {k: i for i, k in enumerate(sorted(orte), start=1)}
 
     stamm = kopfzeile("den beiden XML-Listen",
@@ -304,7 +317,7 @@ def main():
         z_k += [(i, pos, kenntnisse[k]) for pos, k in enumerate(a["kenntnisse"])]
         z_h += [(i, pos, art, t) for pos, (art, t) in enumerate(a["hinweise"])]
         z_f += [(i, pos, bez, wert) for pos, (bez, wert) in enumerate(a["fakten"])]
-    datei_a = kopfzeile("frontend/data/angebote_dummy.xml",
+    datei_a = kopfzeile(" und ".join("frontend/data/" + d.name for d in ANGEBOTE_XMLS),
                         f"{len(angebote)} Angebote, {len(kenntnisse)} Kenntnisse, {len(anbieter)} Anbieter, "
                         f"{len(z_k)} Kenntnis-Zuordnungen, {len(z_h)} Hinweise, {len(z_f)} Fakten.")
     datei_a += insert("angebotsart", ["id", "name"], [(i, n) for n, i in arten.items()])

@@ -56,11 +56,12 @@
   /* ---------- Angebote (Studium, Lehre, Praktikum, Job) ----------
      Woher die Liste kommt (wie bei den Schulen, der Reihe nach):
        1. Backend: GET API_BASE + /api/angebote (Quarkus, Daten aus MySQL)
-       2. Läuft das Backend nicht: die XML-Datei OFFERS_URL
+       2. Läuft das Backend nicht: die XML-Dateien aus OFFER_SOURCES (alle zusammen)
        3. Per Doppelklick geöffnet (file://): die eingebettete Kopie aus data/angebote-fallback.js
           (erzeugt mit `python3 tools/sync-fallback.py`)
-     Aktuell ist es eine Beispielliste (data/angebote_dummy.xml). */
-  var OFFERS_URL = 'data/angebote_dummy.xml';
+     Die Listen: erfundene Beispiele (angebote_dummy.xml) und echte Inserate von Adzuna (angebote_adzuna.xml,
+     erzeugt mit tools/adzuna_angebote.py). Die Reihenfolge muss zu OFFER_SOURCES in tools/sync-fallback.py passen. */
+  var OFFER_SOURCES = ['data/angebote_dummy.xml', 'data/angebote_adzuna.xml'];
   var OFFERS_EMBEDDED_URL = 'data/angebote-fallback.js';
   // Standort der Beispiel-Schülerin (Leonding). Die Entfernung zu einem Angebot ist die Luftlinie von hier zum Ort des
   // Angebots (Koordinaten stehen beim Ort). Später ersetzt der Standort aus dem Profil diesen Wert.
@@ -137,35 +138,47 @@
   }
 
   // Die eingebettete Kopie wird nur geladen, wenn sie gebraucht wird. <script> geht auch bei file://.
+  // Sie enthält ein Objekt: Dateiname (wie in OFFER_SOURCES) -> XML-Text.
+  var offersEmbeddedPromise = null;
   function loadOffersEmbedded() {
-    return new Promise(function (resolve) {
+    if (!offersEmbeddedPromise) offersEmbeddedPromise = new Promise(function (resolve) {
       if (window.PATHMATCH_ANGEBOTE_XML) { resolve(); return; }
       var sc = document.createElement('script');
       sc.src = OFFERS_EMBEDDED_URL;
       sc.onload = function () { resolve(); };
       sc.onerror = function () { resolve(); };   // fehlt die Datei, gibt es eben keine Kopie
       document.head.appendChild(sc);
-    }).then(function () { return window.PATHMATCH_ANGEBOTE_XML || ''; });
+    }).then(function () { return window.PATHMATCH_ANGEBOTE_XML || {}; });
+    return offersEmbeddedPromise;
   }
 
+  // Liest alle Angebotslisten. Fehlt eine Datei, gilt ihre eingebettete Kopie. Klappt eine Liste gar nicht,
+  // werden die anderen trotzdem angezeigt (Meldung in der Konsole).
   function loadOffersFromXml() {
-    var usedFallback = false;
-    return fetch(OFFERS_URL, { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
-      .catch(function (err) {
-        return loadOffersEmbedded().then(function (text) {
-          if (!text) throw new Error(OFFERS_URL + ' konnte nicht geladen werden (' + err.message + ').');
-          usedFallback = true;
-          return text;
-        });
-      })
-      .then(function (text) { return { list: parseOffers(text), source: usedFallback ? 'fallback' : 'xml' }; });
+    var usedFallback = false, problems = [];
+    return Promise.all(OFFER_SOURCES.map(function (url) {
+      return fetch(url, { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+        .catch(function (err) {
+          return loadOffersEmbedded().then(function (embedded) {
+            if (embedded[url]) { usedFallback = true; return embedded[url]; }
+            throw new Error(url + ' konnte nicht geladen werden (' + err.message + ').');
+          });
+        })
+        .then(parseOffers)
+        .catch(function (err) { problems.push(url + ': ' + err.message); return []; });
+    })).then(function (lists) {
+      var list = [].concat.apply([], lists);
+      if (!list.length) throw new Error(problems.join(' ') || 'Keine Angebotsliste gefunden.');
+      if (problems.length && window.console) console.warn('PathMatch: ' + problems.join(' '));
+      return { list: list, source: usedFallback ? 'fallback' : 'xml' };
+    });
   }
 
   function loadOffers() {
     return loadOffersFromApi()
       .catch(function (err) {
-        if (window.console) console.info('PathMatch: Backend (' + API_BASE + '/api/angebote) nicht genutzt: ' + err.message + '. Die Angebote kommen aus ' + OFFERS_URL + '.');
+        if (window.console) console.info('PathMatch: Backend (' + API_BASE + '/api/angebote) nicht genutzt: ' + err.message + '. Die Angebote kommen aus ' + OFFER_SOURCES.join(' und ') + '.');
         return loadOffersFromXml();
       })
       .then(function (res) {
@@ -175,7 +188,7 @@
         OFFERS.forEach(function (o) { OFFER_BY_ID[o.id] = o; });
         offers.source = res.source;
         offers.ready = true;
-        if (window.console) console.info('PathMatch: ' + OFFERS.length + ' Angebote geladen (Quelle: ' + { api: 'Backend', xml: 'XML-Datei', fallback: 'eingebettete Kopie' }[res.source] + ').');
+        if (window.console) console.info('PathMatch: ' + OFFERS.length + ' Angebote geladen (Quelle: ' + { api: 'Backend', xml: 'XML-Dateien', fallback: 'eingebettete Kopie' }[res.source] + ').');
       })
       .catch(function (err) {
         offers.error = err.message;
@@ -1306,6 +1319,14 @@
     $('#profile-chips').innerHTML = chips.join('');
   }
 
+  /* Adzuna-Bedingung: neben echten Inseraten von Adzuna muss ein Adzuna-Logo (mind. 116 × 23 px) stehen, das auf
+     adzuna.at verlinkt. Das Logo liegt in assets/adzuna-logo.png (Download siehe docs/adzuna-api-anleitung.md).
+     Fehlt die Datei, steht dort stattdessen der Name als Text. */
+  var isAdzuna = function (o) { return o.id.indexOf('adzuna-') === 0; };
+  var ADZUNA_CREDIT = '<a class="adzuna-credit" href="https://www.adzuna.at" target="_blank" rel="noopener noreferrer">' +
+    '<span>Jobs von</span><img src="assets/adzuna-logo.png" alt="Adzuna" width="116" height="23" ' +
+    'onerror="this.replaceWith(Object.assign(document.createElement(\'strong\'), { textContent: \'Adzuna\' }))"></a>';
+
   function stopHTML(o, i, animate) {
     var side = i % 2 === 0 ? 'stop--left' : 'stop--right';
     return '<li class="stop ' + side + (state.paneOpen.results && o.id === state.selectedId ? ' is-selected' : '') + '" data-id="' + o.id + '">' +
@@ -1347,7 +1368,8 @@
         '<span class="plabel"><strong>Dein Start</strong>' + esc([p.school, p.branch, p.year].filter(Boolean).join(' · ')) + '</span></li>' +
       list.map(function (o, i) { return stopHTML(o, i, animate); }).join('') +
       '<li class="path-end"><span class="pnode pnode--end" aria-hidden="true"></span>' +
-        '<span class="plabel"><strong>Ende deiner Vorschläge</strong>Ändere Filter oder Angaben, um weitere zu finden.</span></li>';
+        '<span class="plabel"><strong>Ende deiner Vorschläge</strong>Ändere Filter oder Angaben, um weitere zu finden.' +
+        (list.some(isAdzuna) ? ADZUNA_CREDIT : '') + '</span></li>';
     drawPath(animate ? mode : false);
     renderPane('results', mode === 'full' || prevSel !== state.selectedId);
   }
@@ -1542,6 +1564,13 @@
       return '<option' + (selected === c ? ' selected' : '') + '>' + esc(c) + '</option>';
     }).join('');
   }
+  // Ist Bewerbung ein Link (z. B. das Inserat bei Adzuna), öffnet der Button ihn in einem neuen Tab.
+  // Sonst (Beispielangebote) bleibt es beim Hinweis, dass der Prototyp nicht verlinkt ist.
+  var isLink = function (s) { return /^https?:\/\//i.test(s || ''); };
+  function applyHTML(o) {
+    if (isLink(o.apply)) return '<a class="btn btn-primary btn-sm" href="' + esc(o.apply) + '" target="_blank" rel="noopener noreferrer">Zur Bewerbung ' + icon('i-external') + '</a>';
+    return '<button type="button" class="btn btn-primary btn-sm" data-apply>Zur Bewerbung ' + icon('i-external') + '</button>';
+  }
   function detailHTML(o, scope) {
     var fav = isFav(o.id);
     var why = reasons(o).slice(0, 3).map(function (r) { return '<span class="pill">' + esc(r) + '</span>'; }).join('');
@@ -1559,11 +1588,13 @@
           icon('i-heart', fav ? 'i-fill' : '') + (fav ? 'Gemerkt' : 'Merken') + '</button>' +
         (fav ? '<div class="d-cat"><label class="label" for="' + scope + '-cat">Kategorie</label><select class="input select select--sm" id="' + scope + '-cat" data-dcat>' + catOptions(state.favs[o.id]) + '</select></div>' : '') +
       '</div>' +
-      '<section class="d-section"><h3>Passt, weil</h3><div class="mini-chips">' + why + '</div></section>' +
-      '<section class="d-section"><h3>Erfüllt und offen</h3><ul class="detail-list">' + reqs + '</ul></section>' +
-      '<div class="d-facts">' + facts + '</div>' +
-      '<div class="d-actions"><button type="button" class="btn btn-primary btn-sm" data-apply>Zur Bewerbung ' + icon('i-external') + '</button>' +
-        '<p class="d-updated">Aktualisiert am ' + formatDate(o.updated) + '</p></div>';
+      // Echte Inserate (Adzuna) haben keine Gründe und Anforderungen: leere Abschnitte gar nicht zeigen
+      (why ? '<section class="d-section"><h3>Passt, weil</h3><div class="mini-chips">' + why + '</div></section>' : '') +
+      (reqs ? '<section class="d-section"><h3>Erfüllt und offen</h3><ul class="detail-list">' + reqs + '</ul></section>' : '') +
+      (facts ? '<div class="d-facts">' + facts + '</div>' : '') +
+      '<div class="d-actions">' + applyHTML(o) +
+        '<p class="d-updated">Aktualisiert am ' + formatDate(o.updated) + '</p></div>' +
+      (isAdzuna(o) ? '<p class="d-source">' + ADZUNA_CREDIT + '</p>' : '');
   }
 
   var PANES = {

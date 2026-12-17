@@ -30,10 +30,20 @@ die Pflichtschule gilt als abgeschlossen und bei „Höchster Abschluss“ stehe
 
 ## Woher die Angebote kommen
 
-`loadOffers()` in `script.js` geht genauso vor: 1. Backend `GET /api/angebote` (MySQL), 2. die Datei `data/angebote_dummy.xml`,
-3. beim Öffnen per Doppelklick die eingebettete Kopie `data/angebote-fallback.js`. Die Liste ist eine **erfundene
-Beispielliste** (23 Angebote). Nach einer Änderung an `data/angebote_dummy.xml`: `python3 tools/sync-fallback.py` und
-`python3 ../database/tools/generate_seed.py`, dann die Datenbank neu aufbauen.
+`loadOffers()` in `script.js` geht genauso vor: 1. Backend `GET /api/angebote` (MySQL), 2. die XML-Dateien aus
+`OFFER_SOURCES`, 3. beim Öffnen per Doppelklick die eingebettete Kopie `data/angebote-fallback.js`. Es gibt zwei Listen:
+
+- `data/angebote_dummy.xml`: **erfundene Beispiele** (23 Angebote)
+- `data/angebote_adzuna.xml`: **echte Inserate** von Adzuna (32 Lehrstellen, Praktika und Jobs in OÖ), erzeugt mit
+  `tools/adzuna_angebote.py` (Anleitung: `../docs/adzuna-api-anleitung.md`)
+
+Nach einer Änderung an einer der beiden Listen: `python3 tools/sync-fallback.py` und
+`python3 ../database/tools/generate_seed.py`, dann die Datenbank neu aufbauen (`../reset-database.sh`).
+
+Bei Adzuna-Inseraten (Kennung `adzuna-…`) öffnet „Zur Bewerbung“ das Inserat in einem neuen Tab, und daneben steht
+„Jobs von Adzuna“ mit Logo (`ADZUNA_CREDIT` in `script.js`). Das verlangen die Bedingungen von Adzuna. Das Logo muss als
+`assets/adzuna-logo.png` abgelegt werden; fehlt es, steht dort der Name als Text. Die Übereinstimmung ist bei echten
+Inseraten noch der Mindestwert (30 %), bis das Matching im Backend fertig ist.
 
 Die Entfernung steht nicht in der Datei, sondern wird als Luftlinie vom Standort der Beispiel-Schülerin (fest: Leonding,
 Konstante `HOME` in `script.js`) zu den Koordinaten des Angebotsorts berechnet. Hat ein Ort keine Koordinaten, wird keine
@@ -48,7 +58,8 @@ Entfernung angezeigt und der Entfernungsfilter lässt das Angebot durch.
 | `data/dummySchulen.xml` | 10 erfundene Beispiel-Schulen. Hier ist der Aufbau der XML-Datei ausführlich erklärt. |
 | `data/schulen-fallback.js` | Automatisch erzeugte Kopie beider Listen, nur fürs Öffnen per Doppelklick (siehe unten). |
 | `data/angebote_dummy.xml` | Beispielliste der Angebote (erfunden, Aufbau im Kopfkommentar der Datei). |
-| `data/angebote-fallback.js` | Automatisch erzeugte Kopie der Angebote, nur fürs Öffnen per Doppelklick. |
+| `data/angebote_adzuna.xml` | Echte Inserate von Adzuna, gleicher Aufbau. |
+| `data/angebote-fallback.js` | Automatisch erzeugte Kopie beider Angebotslisten, nur fürs Öffnen per Doppelklick. |
 
 Welche Listen gelten, steht in `script.js` bei `SCHOOL_SOURCES` (und gleich in `tools/sync-fallback.py`). Nach einer
 Änderung an einer Liste:

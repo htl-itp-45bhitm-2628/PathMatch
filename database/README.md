@@ -3,7 +3,7 @@
 Alles rund um die Datenbank: Tabellen-Definitionen und Daten zum Befüllen.
 
 **Stand:** Schulen (Oberösterreich) und Hochschulen (ganz Österreich) mit Zweigen bzw. Studien und Themengebieten sowie
-eine **Beispielliste mit Angeboten** (Studium, Lehre, Praktikum, Job), verteilt auf 20 Tabellen. Alles andere (Benutzer,
+**Angebote** (Studium, Lehre, Praktikum, Job): erfundene Beispiele und echte Inserate von Adzuna, verteilt auf 20 Tabellen. Alles andere (Benutzer,
 Profil, Favoriten, ...) folgt später.
 
 | Ordner | Inhalt |
@@ -171,7 +171,7 @@ nur, was für sie eigen ist (Schulkennzahl bzw. Kennung, Typ).
 | Tabelle | Inhalt | Zeilen |
 |---|---|---|
 | `bundesland` | 9 Bundesländer; `id` = Ziffer wie in der Schulkennzahl (4 = Oberösterreich) | 9 |
-| `ort` | PLZ + Ortsname + Bundesland; `breitengrad` / `laengengrad` nur bei den Orten der Angebote (sonst leer) | 95 |
+| `ort` | PLZ + Ortsname + Bundesland; `breitengrad` / `laengengrad` nur bei den Orten der Angebote (sonst leer) | 98 |
 | `thema` | Themengebiete mit Schlüssel und Bezeichnung | 6 |
 | `schultyp`, `hochschultyp` | Arten von Schulen bzw. Hochschulen | 9, 6 |
 | `einrichtung` | Name, Straße, Ort, Telefon, Fax, E-Mail, Webseite | 290 |
@@ -182,12 +182,12 @@ nur, was für sie eigen ist (Schulkennzahl bzw. Kennung, Typ).
 | `studium` | Studien einer Hochschule mit `abschluss` (`BACHELOR` oder `DIPLOM`) | 773 |
 | `studium_thema` | Themen eines Studiums | 980 |
 | `angebotsart`, `fachbereich` | Arten (Studium, Lehre, Praktikum, Job) und Fachbereiche (Informatik, Medien & Design, Technik, Wirtschaft) | 4, 4 |
-| `anbieter` | Hochschulen und Firmen, die Angebote machen | 19 |
+| `anbieter` | Hochschulen und Firmen, die Angebote machen | 41 |
 | `kenntnis` | Kenntnisse, die bei Angeboten genannt werden (Java, Excel, ...) | 25 |
-| `angebot` | Ein Angebot: Titel, Untertitel, Art, Fachbereich, Anbieter, Ort, Datum, `match_basis`, Bewerbungslink | 23 |
+| `angebot` | Ein Angebot: Titel, Untertitel, Art, Fachbereich, Anbieter, Ort, Datum, `match_basis`, Bewerbungslink | 55 |
 | `angebot_kenntnis` | Passende Kenntnisse eines Angebots (n : m, mit `reihenfolge`) | 56 |
 | `angebot_hinweis` | Kurztexte eines Angebots: `GRUND` (warum es passt), `ERFUELLT`, `FEHLT` | 118 |
-| `angebot_fakt` | Zeilen „Bezeichnung: Wert“ eines Angebots (Dauer, Gehalt, ...) | 69 |
+| `angebot_fakt` | Zeilen „Bezeichnung: Wert“ eines Angebots (Dauer, Gehalt, ...) | 104 |
 
 ### Angebote
 
@@ -197,9 +197,17 @@ steht nicht beim Angebot: Der Ort hat Koordinaten, und das Frontend rechnet die 
 und „fehlt noch“ liegen als Zeilen in `angebot_hinweis` (Spalte `art`), die Detail-Zeilen in `angebot_fakt`; die Reihenfolge
 merkt sich `reihenfolge`.
 
-Die Beispielangebote sind **erfunden** (nur die Hochschulen gibt es wirklich) und stehen in
-`frontend/data/angebote_dummy.xml`. `match_basis` und die Hinweise sind Platzhalter für die Beispiel-Schülerin Lena; sie
-fallen weg, sobald das Matching im Backend berechnet wird.
+Die Angebote kommen aus zwei Listen (`ANGEBOTE_XMLS` in `tools/generate_seed.py`):
+
+- `frontend/data/angebote_dummy.xml`: 23 **erfundene** Beispiele (nur die Hochschulen gibt es wirklich).
+  `match_basis` und die Hinweise sind Platzhalter für die Beispiel-Schülerin Lena; sie fallen weg, sobald das Matching
+  im Backend berechnet wird.
+- `frontend/data/angebote_adzuna.xml`: 32 **echte** Inserate von Adzuna (Kennung `adzuna-…`), erzeugt mit
+  `frontend/tools/adzuna_angebote.py` (Anleitung: `docs/adzuna-api-anleitung.md`). Sie haben `match_basis` 0, keine
+  Hinweise und keine Kenntnisse; `bewerbung` ist der Link zum Inserat.
+
+Die Kennungen müssen über beide Listen eindeutig sein. Hat derselbe Ort (PLZ + Name) in mehreren Angeboten leicht andere
+Koordinaten, speichert die Tabelle `ort` den ersten Punkt.
 
 ### Sichten
 

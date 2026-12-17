@@ -1555,6 +1555,13 @@
       return '<option' + (selected === c ? ' selected' : '') + '>' + esc(c) + '</option>';
     }).join('');
   }
+  // Ist Bewerbung ein Link (z. B. das Inserat bei Adzuna), öffnet der Button ihn in einem neuen Tab.
+  // Sonst (Beispielangebote) bleibt es beim Hinweis, dass der Prototyp nicht verlinkt ist.
+  var isLink = function (s) { return /^https?:\/\//i.test(s || ''); };
+  function applyHTML(o) {
+    if (isLink(o.apply)) return '<a class="btn btn-primary btn-sm" href="' + esc(o.apply) + '" target="_blank" rel="noopener noreferrer">Zur Bewerbung ' + icon('i-external') + '</a>';
+    return '<button type="button" class="btn btn-primary btn-sm" data-apply>Zur Bewerbung ' + icon('i-external') + '</button>';
+  }
   function detailHTML(o, scope) {
     var fav = isFav(o.id);
     var why = reasons(o).slice(0, 3).map(function (r) { return '<span class="pill">' + esc(r) + '</span>'; }).join('');
@@ -1572,10 +1579,11 @@
           icon('i-heart', fav ? 'i-fill' : '') + (fav ? 'Gemerkt' : 'Merken') + '</button>' +
         (fav ? '<div class="d-cat"><label class="label" for="' + scope + '-cat">Kategorie</label><select class="input select select--sm" id="' + scope + '-cat" data-dcat>' + catOptions(state.favs[o.id]) + '</select></div>' : '') +
       '</div>' +
-      '<section class="d-section"><h3>Passt, weil</h3><div class="mini-chips">' + why + '</div></section>' +
-      '<section class="d-section"><h3>Erfüllt und offen</h3><ul class="detail-list">' + reqs + '</ul></section>' +
-      '<div class="d-facts">' + facts + '</div>' +
-      '<div class="d-actions"><button type="button" class="btn btn-primary btn-sm" data-apply>Zur Bewerbung ' + icon('i-external') + '</button>' +
+      // Echte Inserate (Adzuna) haben keine Gründe und Anforderungen: leere Abschnitte gar nicht zeigen
+      (why ? '<section class="d-section"><h3>Passt, weil</h3><div class="mini-chips">' + why + '</div></section>' : '') +
+      (reqs ? '<section class="d-section"><h3>Erfüllt und offen</h3><ul class="detail-list">' + reqs + '</ul></section>' : '') +
+      (facts ? '<div class="d-facts">' + facts + '</div>' : '') +
+      '<div class="d-actions">' + applyHTML(o) +
         '<p class="d-updated">Aktualisiert am ' + formatDate(o.updated) + '</p></div>';
   }
 

@@ -27,7 +27,8 @@ Bundesagentur für Arbeit enthält praktisch nur Stellen in Deutschland.
    ADZUNA_APP_KEY=0123456789abcdef0123456789abcdef
    ```
 
-Wie viele Abrufe der kostenlose Key erlaubt, steht im Adzuna-Dashboard. Für unsere Liste reichen ein paar Dutzend.
+Wie viele Abrufe der kostenlose Key erlaubt, steht im Adzuna-Dashboard (bei uns: 25 pro Monat). Jeder Aufruf im
+Browser oder mit curl zählt mit, also sparsam testen. Das Skript in Schritt 4 achtet selbst auf das Limit.
 
 ## 2. Erster Test im Browser oder mit curl
 
@@ -109,15 +110,30 @@ im selben Aufbau wie `angebote_dummy.xml`:
 
 ```bash
 cd frontend
-python3 tools/adzuna_angebote.py                                   # Standard: Lehre, Praktikum, Job in OÖ, je 5 Treffer
-python3 tools/adzuna_angebote.py --suche "lehrling|linz" --suche "praktikum it|wels" --anzahl 10
-python3 tools/adzuna_angebote.py --aus-datei ../antwort.json         # eine mit curl gespeicherte Antwort umwandeln
+python3 tools/adzuna_angebote.py                          # Standard: Lehre, Praktikum, Junior-Jobs in OÖ (2 Abrufe)
+python3 tools/adzuna_angebote.py --status                 # nur anzeigen, wie viele Abrufe verbraucht sind
+python3 tools/adzuna_angebote.py --neu                    # sofort neu abrufen, auch wenn der Cache jung ist
+python3 tools/adzuna_angebote.py --suche "lehrling|linz" --seiten 1   # eigene Suche, 1 Abruf
+python3 tools/adzuna_angebote.py --aus-datei ../antwort.json         # mit curl gespeicherte Antwort, 0 Abrufe
 ```
 
 Das Skript überspringt außerdem Stellen für Erfahrene (Senior, Lead, Architect, Leitung), weil PathMatch für
 Schüler:innen ist, und dieselbe Stelle, wenn eine Firma sie mehrfach eingestellt hat.
 
-Wenn Adzuna kurz mit `503` antwortet (kommt vor), versucht das Skript es automatisch noch zweimal.
+Wenn Adzuna kurz mit `503` antwortet (kommt vor), versucht das Skript es einmal automatisch nochmal.
+
+### Abrufe sparen (Limit 25 pro Monat)
+
+- Eine Suche mit mehreren Wörtern findet Inserate, die **eines** der Wörter enthalten (`what_or`). Die
+  Standard-Suche `lehrling lehre praktikum praktikant ferialjob junior|Oberösterreich` holt so mit 2 Abrufen
+  (2 Seiten à 50) Lehrstellen, Praktika und Einstiegsjobs auf einmal.
+- Alle Antworten landen in `.adzuna-cache.json` im Projektordner (steht in der `.gitignore`). Ist der letzte echte
+  Abruf jünger als **3 Tage**, nimmt das Skript den Cache und fragt Adzuna gar nicht. So wird höchstens etwa
+  **2-mal pro Woche** wirklich abgerufen (ca. 9 × 2 = 18 Abrufe im Monat), egal wie oft man das Skript startet.
+- Vor jedem Abruf zählt das Skript die Abrufe der letzten 30 Tage. Würde ein Lauf mehr als 25 brauchen, bricht
+  es ab und nimmt den Cache, auch mit `--neu`. Anderes Limit: `--limit 50` oder `ADZUNA_LIMIT_MONAT=50` in der `.env`.
+- Abrufe, die direkt im Browser oder mit curl gemacht werden, kennt das Skript nicht.
+- Von Hand nachgetragene PLZ in `angebote_adzuna.xml` übernimmt das Skript beim nächsten Lauf automatisch.
 
 Danach:
 1. Die Ausgabe nennt übersprungene Inserate und wie viele Orte keine PLZ haben. In der XML nach `PLZ fehlt` suchen

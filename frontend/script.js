@@ -56,11 +56,12 @@
   /* ---------- Angebote (Studium, Lehre, Praktikum, Job) ----------
      Woher die Liste kommt (wie bei den Schulen, der Reihe nach):
        1. Backend: GET API_BASE + /api/angebote (Quarkus, Daten aus MySQL)
-       2. Läuft das Backend nicht: die XML-Datei OFFERS_URL
+       2. Läuft das Backend nicht: die XML-Dateien aus OFFER_SOURCES (alle zusammen)
        3. Per Doppelklick geöffnet (file://): die eingebettete Kopie aus data/angebote-fallback.js
           (erzeugt mit `python3 tools/sync-fallback.py`)
-     Aktuell ist es eine Beispielliste (data/angebote_dummy.xml). */
-  var OFFERS_URL = 'data/angebote_dummy.xml';
+     Die Listen: erfundene Beispiele (angebote_dummy.xml) und echte Inserate von Adzuna (angebote_adzuna.xml,
+     erzeugt mit tools/adzuna_angebote.py). Die Reihenfolge muss zu OFFER_SOURCES in tools/sync-fallback.py passen. */
+  var OFFER_SOURCES = ['data/angebote_dummy.xml', 'data/angebote_adzuna.xml'];
   var OFFERS_EMBEDDED_URL = 'data/angebote-fallback.js';
   // Standort der Beispiel-Schülerin (Leonding). Die Entfernung zu einem Angebot ist die Luftlinie von hier zum Ort des
   // Angebots (Koordinaten stehen beim Ort). Später ersetzt der Standort aus dem Profil diesen Wert.
@@ -137,35 +138,47 @@
   }
 
   // Die eingebettete Kopie wird nur geladen, wenn sie gebraucht wird. <script> geht auch bei file://.
+  // Sie enthält ein Objekt: Dateiname (wie in OFFER_SOURCES) -> XML-Text.
+  var offersEmbeddedPromise = null;
   function loadOffersEmbedded() {
-    return new Promise(function (resolve) {
+    if (!offersEmbeddedPromise) offersEmbeddedPromise = new Promise(function (resolve) {
       if (window.PATHMATCH_ANGEBOTE_XML) { resolve(); return; }
       var sc = document.createElement('script');
       sc.src = OFFERS_EMBEDDED_URL;
       sc.onload = function () { resolve(); };
       sc.onerror = function () { resolve(); };   // fehlt die Datei, gibt es eben keine Kopie
       document.head.appendChild(sc);
-    }).then(function () { return window.PATHMATCH_ANGEBOTE_XML || ''; });
+    }).then(function () { return window.PATHMATCH_ANGEBOTE_XML || {}; });
+    return offersEmbeddedPromise;
   }
 
+  // Liest alle Angebotslisten. Fehlt eine Datei, gilt ihre eingebettete Kopie. Klappt eine Liste gar nicht,
+  // werden die anderen trotzdem angezeigt (Meldung in der Konsole).
   function loadOffersFromXml() {
-    var usedFallback = false;
-    return fetch(OFFERS_URL, { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
-      .catch(function (err) {
-        return loadOffersEmbedded().then(function (text) {
-          if (!text) throw new Error(OFFERS_URL + ' konnte nicht geladen werden (' + err.message + ').');
-          usedFallback = true;
-          return text;
-        });
-      })
-      .then(function (text) { return { list: parseOffers(text), source: usedFallback ? 'fallback' : 'xml' }; });
+    var usedFallback = false, problems = [];
+    return Promise.all(OFFER_SOURCES.map(function (url) {
+      return fetch(url, { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+        .catch(function (err) {
+          return loadOffersEmbedded().then(function (embedded) {
+            if (embedded[url]) { usedFallback = true; return embedded[url]; }
+            throw new Error(url + ' konnte nicht geladen werden (' + err.message + ').');
+          });
+        })
+        .then(parseOffers)
+        .catch(function (err) { problems.push(url + ': ' + err.message); return []; });
+    })).then(function (lists) {
+      var list = [].concat.apply([], lists);
+      if (!list.length) throw new Error(problems.join(' ') || 'Keine Angebotsliste gefunden.');
+      if (problems.length && window.console) console.warn('PathMatch: ' + problems.join(' '));
+      return { list: list, source: usedFallback ? 'fallback' : 'xml' };
+    });
   }
 
   function loadOffers() {
     return loadOffersFromApi()
       .catch(function (err) {
-        if (window.console) console.info('PathMatch: Backend (' + API_BASE + '/api/angebote) nicht genutzt: ' + err.message + '. Die Angebote kommen aus ' + OFFERS_URL + '.');
+        if (window.console) console.info('PathMatch: Backend (' + API_BASE + '/api/angebote) nicht genutzt: ' + err.message + '. Die Angebote kommen aus ' + OFFER_SOURCES.join(' und ') + '.');
         return loadOffersFromXml();
       })
       .then(function (res) {
@@ -175,7 +188,7 @@
         OFFERS.forEach(function (o) { OFFER_BY_ID[o.id] = o; });
         offers.source = res.source;
         offers.ready = true;
-        if (window.console) console.info('PathMatch: ' + OFFERS.length + ' Angebote geladen (Quelle: ' + { api: 'Backend', xml: 'XML-Datei', fallback: 'eingebettete Kopie' }[res.source] + ').');
+        if (window.console) console.info('PathMatch: ' + OFFERS.length + ' Angebote geladen (Quelle: ' + { api: 'Backend', xml: 'XML-Dateien', fallback: 'eingebettete Kopie' }[res.source] + ').');
       })
       .catch(function (err) {
         offers.error = err.message;

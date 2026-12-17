@@ -9,7 +9,7 @@ Nach jeder Änderung an einer der Listen einmal ausführen (im Ordner frontend):
     python3 tools/sync-fallback.py
 
 Die Liste der Dateien muss zu SCHOOL_SOURCES in script.js passen. Erzeugt außerdem data/angebote-fallback.js
-aus data/angebote_dummy.xml.
+aus den Angebotslisten (OFFER_SOURCES, wie in script.js).
 """
 import json
 import pathlib
@@ -37,16 +37,19 @@ target = root / "data" / "schulen-fallback.js"
 target.write_text(out, encoding="utf-8")
 print(f"{target.relative_to(root)} geschrieben ({len(out)} Zeichen, Listen: {', '.join(SOURCES)})")
 
-# Angebote (Studium, Lehre, Praktikum, Job): eigene Datei, gleiche Idee. Muss zu OFFERS_URL in script.js passen.
-OFFERS_SOURCE = "data/angebote_dummy.xml"
-offers_xml = (root / OFFERS_SOURCE).read_text(encoding="utf-8")
-xml.dom.minidom.parseString(offers_xml.encode("utf-8"))
+# Angebote (Studium, Lehre, Praktikum, Job): eigene Datei, gleiche Idee. Muss zu OFFER_SOURCES in script.js passen.
+OFFER_SOURCES = ["data/angebote_dummy.xml", "data/angebote_adzuna.xml"]
+offers = {}
+for rel in OFFER_SOURCES:
+    xml_text = (root / rel).read_text(encoding="utf-8")
+    xml.dom.minidom.parseString(xml_text.encode("utf-8"))
+    offers[rel] = xml_text
 offers_out = (
-    "/* AUTOMATISCH ERZEUGT aus " + OFFERS_SOURCE + " (python3 tools/sync-fallback.py).\n"
-    "   Nicht von Hand ändern. Wird nur genutzt, wenn weder das Backend noch die XML-Datei per fetch()\n"
-    "   geladen werden kann (Öffnen per Doppelklick). */\n"
-    "window.PATHMATCH_ANGEBOTE_XML = " + json.dumps(offers_xml, ensure_ascii=False) + ";\n"
+    "/* AUTOMATISCH ERZEUGT aus " + " und ".join(OFFER_SOURCES) + " (python3 tools/sync-fallback.py).\n"
+    "   Nicht von Hand ändern. Wird nur genutzt, wenn weder das Backend noch die XML-Dateien per fetch()\n"
+    "   geladen werden können (Öffnen per Doppelklick). */\n"
+    "window.PATHMATCH_ANGEBOTE_XML = " + json.dumps(offers, ensure_ascii=False, indent=0) + ";\n"
 )
 offers_target = root / "data" / "angebote-fallback.js"
 offers_target.write_text(offers_out, encoding="utf-8")
-print(f"{offers_target.relative_to(root)} geschrieben ({len(offers_out)} Zeichen)")
+print(f"{offers_target.relative_to(root)} geschrieben ({len(offers_out)} Zeichen, Listen: {', '.join(OFFER_SOURCES)})")

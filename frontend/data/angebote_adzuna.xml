@@ -1,0 +1,778 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ECHTE ANGEBOTE von Adzuna (https://www.adzuna.at), abgerufen am 2026-12-17.
+  Erzeugt mit tools/adzuna_angebote.py, Suchen: lehrling|Oberösterreich; lehre|Linz; praktikum|Oberösterreich; praktikum|Linz; software|Linz; junior|Linz; grafik|Oberösterreich; elektrotechnik|Oberösterreich
+  Aufbau wie angebote_dummy.xml. Anleitung und Feld-Zuordnung: docs/adzuna-api-anleitung.md
+
+  Hinweise:
+    - MatchBasis ist 0: echte Inserate haben keine Demo-Übereinstimmung, die rechnet später das Matching.
+    - Gruende, Erfuellt und Fehlt liefert Adzuna nicht.
+    - Bewerbung ist der Link zum Inserat bei Adzuna (laut Adzuna-Bedingungen muss man sich darüber bewerben,
+      und neben den Angeboten muss ein verlinktes Adzuna-Logo stehen).
+    - Orte, deren PLZ nicht in unseren Listen steht, sind mit dem Kommentar "PLZ fehlt" markiert:
+      bitte von Hand nachtragen (generate_seed.py braucht die PLZ). In dieser Liste schon erledigt.
+-->
+<Angebote>
+  <Angebot>
+    <Kennung>adzuna-6000048356</Kennung>
+    <Titel>Lehrling Bürokauffrau/-mann</Titel>
+    <Untertitel>befristet</Untertitel>
+    <Art>Lehre</Art>
+    <Fachbereich>Wirtschaft</Fachbereich>
+    <Anbieter>Landwirtschaftskammer Oberösterreich</Anbieter>
+    <Ort>
+      <PLZ>4840</PLZ>
+      <Name>Vöcklabruck</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.012512</Breitengrad>
+      <Laengengrad>13.649566</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-12-11</AktualisiertAm>
+    <MatchBasis>0</MatchBasis>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Quelle</Bezeichnung>
+        <Wert>Adzuna</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>https://www.adzuna.at/land/ad/6000048356?se=hiwTTdf58RGibrMDDdm1XQ&amp;utm_medium=api&amp;utm_source=ae71887e&amp;v=17B76E8F3F24C6437339587B0096C708421009B2</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>adzuna-6001482373</Kennung>
+    <Titel>Lehrling Bürokauffrau/-mann</Titel>
+    <Untertitel>befristet</Untertitel>
+    <Art>Lehre</Art>
+    <Fachbereich>Wirtschaft</Fachbereich>
+    <Anbieter>Landwirtschaftskammer Oberösterreich</Anbieter>
+    <Ort>
+      <PLZ>4020</PLZ>
+      <Name>Linz</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.290256</Breitengrad>
+      <Laengengrad>14.293495</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-12-12</AktualisiertAm>
+    <MatchBasis>0</MatchBasis>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Quelle</Bezeichnung>
+        <Wert>Adzuna</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>https://www.adzuna.at/land/ad/6001482373?se=hiwTTdf58RGibrMDDdm1XQ&amp;utm_medium=api&amp;utm_source=ae71887e&amp;v=21CAED62F8A855D07FB521F1BB9CBC5B531E1B39</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>adzuna-6007100459</Kennung>
+    <Titel>Lehrling Elektrotechnik - Elektro- &amp; Gebäudetechnik (m/w/d)</Titel>
+    <Untertitel>befristet</Untertitel>
+    <Art>Lehre</Art>
+    <Fachbereich>Technik</Fachbereich>
+    <Anbieter>EBG GmbH</Anbieter>
+    <Ort>
+      <PLZ>4560</PLZ>
+      <Name>Kirchdorf an der Krems</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>47.904049</Breitengrad>
+      <Laengengrad>14.122057</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-12-16</AktualisiertAm>
+    <MatchBasis>0</MatchBasis>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Quelle</Bezeichnung>
+        <Wert>Adzuna</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>https://www.adzuna.at/land/ad/6007100459?se=hiwTTdf58RGibrMDDdm1XQ&amp;utm_medium=api&amp;utm_source=ae71887e&amp;v=E77D3DA7678E99093DAC9B9C4C0CD7ED35130DFA</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>adzuna-5989210903</Kennung>
+    <Titel>Lehrling Versicherungskauffrau_mann im Außendienst</Titel>
+    <Untertitel>befristet</Untertitel>
+    <Art>Lehre</Art>
+    <Fachbereich>Wirtschaft</Fachbereich>
+    <Anbieter>Generali Versicherung AG</Anbieter>
+    <Ort>
+      <PLZ>4020</PLZ>
+      <Name>Linz</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.290256</Breitengrad>
+      <Laengengrad>14.293495</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-12-04</AktualisiertAm>
+    <MatchBasis>0</MatchBasis>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Quelle</Bezeichnung>
+        <Wert>Adzuna</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>https://www.adzuna.at/land/ad/5989210903?se=hiwTTdf58RGibrMDDdm1XQ&amp;utm_medium=api&amp;utm_source=ae71887e&amp;v=D0DCCC653A6E0FC9CA57EEE5FE724567996E034E</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>adzuna-6003934102</Kennung>
+    <Titel>Lehrling Speditionskaufmann/-frau (m/w/d) Vollzeit (40 Std/Woche)</Titel>
+    <Untertitel>befristet</Untertitel>
+    <Art>Lehre</Art>
+    <Fachbereich>Wirtschaft</Fachbereich>
+    <Anbieter>PETSCHL-TRANSPORTE Österreich Gesellschaft mbH &amp; Co KG</Anbieter>
+    <Ort>
+      <PLZ>4320</PLZ>
+      <Name>Perg</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.24972</Breitengrad>
+      <Laengengrad>14.646944</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-12-14</AktualisiertAm>
+    <MatchBasis>0</MatchBasis>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Quelle</Bezeichnung>
+        <Wert>Adzuna</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>https://www.adzuna.at/land/ad/6003934102?se=hiwTTdf58RGibrMDDdm1XQ&amp;utm_medium=api&amp;utm_source=ae71887e&amp;v=35955B39F6A2ED6DE029BE3CC2975423453D1B43</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>adzuna-6004465646</Kennung>
+    <Titel>Lehre Kälteanlagentechniker/in</Titel>
+    <Untertitel>befristet</Untertitel>
+    <Art>Lehre</Art>
+    <Fachbereich>Technik</Fachbereich>
+    <Anbieter>JOHNSON CONTROLS, INC.</Anbieter>
+    <Ort>
+      <PLZ>4020</PLZ>
+      <Name>Linz</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.290256</Breitengrad>
+      <Laengengrad>14.293495</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-12-15</AktualisiertAm>
+    <MatchBasis>0</MatchBasis>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Quelle</Bezeichnung>
+        <Wert>Adzuna</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>https://www.adzuna.at/land/ad/6004465646?se=3iCTTtf58RGnyNp6in2TQg&amp;utm_medium=api&amp;utm_source=ae71887e&amp;v=491B9D6F0D47017CF7EB07C07E99A9AADFA4EBBA</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>adzuna-5998653993</Kennung>
+    <Titel>Lehre - Konstruktion (m/w/d)</Titel>
+    <Untertitel>befristet</Untertitel>
+    <Art>Lehre</Art>
+    <Fachbereich>Technik</Fachbereich>
+    <Anbieter>Andritz AG</Anbieter>
+    <Ort>
+      <PLZ>4020</PLZ>
+      <Name>Linz</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.290256</Breitengrad>
+      <Laengengrad>14.293495</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-12-11</AktualisiertAm>
+    <MatchBasis>0</MatchBasis>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Quelle</Bezeichnung>
+        <Wert>Adzuna</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>https://www.adzuna.at/land/ad/5998653993?se=3iCTTtf58RGnyNp6in2TQg&amp;utm_medium=api&amp;utm_source=ae71887e&amp;v=0D47DE69352116DF0797AC30E33B7B291E69C868</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>adzuna-5998654091</Kennung>
+    <Titel>Lehre - Maschinenbautechnik (m/w/d)</Titel>
+    <Untertitel>befristet</Untertitel>
+    <Art>Lehre</Art>
+    <Fachbereich>Technik</Fachbereich>
+    <Anbieter>Andritz AG</Anbieter>
+    <Ort>
+      <PLZ>4020</PLZ>
+      <Name>Linz</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.290256</Breitengrad>
+      <Laengengrad>14.293495</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-12-11</AktualisiertAm>
+    <MatchBasis>0</MatchBasis>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Quelle</Bezeichnung>
+        <Wert>Adzuna</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>https://www.adzuna.at/land/ad/5998654091?se=3iCTTtf58RGnyNp6in2TQg&amp;utm_medium=api&amp;utm_source=ae71887e&amp;v=A34D7FF1BADA1BB348A08A6CB32957A0D1C4D69A</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>adzuna-5997123818</Kennung>
+    <Titel>Lehre Einzelhandelskauffrau*mann (w/m/d) Oberösterreich</Titel>
+    <Untertitel>befristet</Untertitel>
+    <Art>Lehre</Art>
+    <Fachbereich>Wirtschaft</Fachbereich>
+    <Anbieter>Österreichische Post AG</Anbieter>
+    <Ort>
+      <PLZ>4020</PLZ>
+      <Name>Linz</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.290256</Breitengrad>
+      <Laengengrad>14.293495</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-12-10</AktualisiertAm>
+    <MatchBasis>0</MatchBasis>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Quelle</Bezeichnung>
+        <Wert>Adzuna</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>https://www.adzuna.at/land/ad/5997123818?se=3iCTTtf58RGnyNp6in2TQg&amp;utm_medium=api&amp;utm_source=ae71887e&amp;v=7AF59FF8421BF45B7981B296D9F65BF1955D773A</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>adzuna-5997123773</Kennung>
+    <Titel>Lehre Brief- und Paketlogistik Schwerpunkt Distribution (w/m/d) Oberösterreich</Titel>
+    <Untertitel>befristet</Untertitel>
+    <Art>Lehre</Art>
+    <Fachbereich>Wirtschaft</Fachbereich>
+    <Anbieter>Österreichische Post AG</Anbieter>
+    <Ort>
+      <PLZ>4020</PLZ>
+      <Name>Linz</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.290256</Breitengrad>
+      <Laengengrad>14.293495</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-12-10</AktualisiertAm>
+    <MatchBasis>0</MatchBasis>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Quelle</Bezeichnung>
+        <Wert>Adzuna</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>https://www.adzuna.at/land/ad/5997123773?se=3iCTTtf58RGnyNp6in2TQg&amp;utm_medium=api&amp;utm_source=ae71887e&amp;v=6BBEFBD066A2DD985F76DA294730BA397A1213A4</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>adzuna-6000789919</Kennung>
+    <Titel>Praktikum in der Softwareentwicklung/IT (w/m/d)</Titel>
+    <Untertitel>befristet</Untertitel>
+    <Art>Praktikum</Art>
+    <Fachbereich>Informatik</Fachbereich>
+    <Anbieter>Fabasoft International Services GmbH</Anbieter>
+    <Ort>
+      <PLZ>4020</PLZ>
+      <Name>Linz</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.290256</Breitengrad>
+      <Laengengrad>14.293495</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-12-12</AktualisiertAm>
+    <MatchBasis>0</MatchBasis>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Quelle</Bezeichnung>
+        <Wert>Adzuna</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>https://www.adzuna.at/land/ad/6000789919?se=csHzT9f58RGdMLHS8Wu_gw&amp;utm_medium=api&amp;utm_source=ae71887e&amp;v=F58943601A3251F26FFF828A4581CA8B3E0F3CC8</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>adzuna-5974102817</Kennung>
+    <Titel>Praktikum im Bereich Produktion (m/w/d)</Titel>
+    <Art>Praktikum</Art>
+    <Fachbereich>Technik</Fachbereich>
+    <Anbieter>Wabtec Corporation</Anbieter>
+    <Ort>
+      <PLZ>4076</PLZ>
+      <Name>St. Marienkirchen am Hausruck</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.187717</Breitengrad>
+      <Laengengrad>13.576539</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-11-21</AktualisiertAm>
+    <MatchBasis>0</MatchBasis>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Quelle</Bezeichnung>
+        <Wert>Adzuna</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>https://www.adzuna.at/land/ad/5974102817?se=csHzT9f58RGdMLHS8Wu_gw&amp;utm_medium=api&amp;utm_source=ae71887e&amp;v=D655FE80935228397F6046576557EB31EE964420</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>adzuna-5974102812</Kennung>
+    <Titel>Praktikum im Bereich Produktentwicklung (m/w/d)</Titel>
+    <Art>Praktikum</Art>
+    <Fachbereich>Technik</Fachbereich>
+    <Anbieter>Wabtec Corporation</Anbieter>
+    <Ort>
+      <PLZ>4076</PLZ>
+      <Name>St. Marienkirchen am Hausruck</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.187717</Breitengrad>
+      <Laengengrad>13.576539</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-11-21</AktualisiertAm>
+    <MatchBasis>0</MatchBasis>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Quelle</Bezeichnung>
+        <Wert>Adzuna</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>https://www.adzuna.at/land/ad/5974102812?se=csHzT9f58RGdMLHS8Wu_gw&amp;utm_medium=api&amp;utm_source=ae71887e&amp;v=EDFC0B42A811A18A5FFBE206045A37294D99493F</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>adzuna-5974102820</Kennung>
+    <Titel>Praktikum im Bereich Lagerlogistik (m/w/d)</Titel>
+    <Art>Praktikum</Art>
+    <Fachbereich>Wirtschaft</Fachbereich>
+    <Anbieter>Wabtec Corporation</Anbieter>
+    <Ort>
+      <PLZ>4076</PLZ>
+      <Name>St. Marienkirchen am Hausruck</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.187717</Breitengrad>
+      <Laengengrad>13.576539</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-11-21</AktualisiertAm>
+    <MatchBasis>0</MatchBasis>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Quelle</Bezeichnung>
+        <Wert>Adzuna</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>https://www.adzuna.at/land/ad/5974102820?se=csHzT9f58RGdMLHS8Wu_gw&amp;utm_medium=api&amp;utm_source=ae71887e&amp;v=A51AEBA617351C8DA13EA6C0AD480980ACC095CE</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>adzuna-5992550877</Kennung>
+    <Titel>Student:in in der Steuerberatung - Schwerpunkt KMU (m/w/d)</Titel>
+    <Art>Job</Art>
+    <Fachbereich>Wirtschaft</Fachbereich>
+    <Anbieter>BDO</Anbieter>
+    <Ort>
+      <PLZ>4020</PLZ>
+      <Name>Linz</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.290256</Breitengrad>
+      <Laengengrad>14.293495</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-12-06</AktualisiertAm>
+    <MatchBasis>0</MatchBasis>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Gehalt (brutto/Jahr)</Bezeichnung>
+        <Wert>2.800 – 3.799 €</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Quelle</Bezeichnung>
+        <Wert>Adzuna</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>https://www.adzuna.at/details/5992550877?utm_medium=api&amp;utm_source=ae71887e</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>adzuna-5999164667</Kennung>
+    <Titel>Software Engineer – Content Services (w/m/d)</Titel>
+    <Art>Job</Art>
+    <Fachbereich>Informatik</Fachbereich>
+    <Anbieter>Fabasoft International Services GmbH</Anbieter>
+    <Ort>
+      <PLZ>4020</PLZ>
+      <Name>Linz</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.290256</Breitengrad>
+      <Laengengrad>14.293495</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-12-11</AktualisiertAm>
+    <MatchBasis>0</MatchBasis>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Quelle</Bezeichnung>
+        <Wert>Adzuna</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>https://www.adzuna.at/land/ad/5999164667?se=ysAbU9f58RGibrMDDdm1XQ&amp;utm_medium=api&amp;utm_source=ae71887e&amp;v=4F8FAEF8F0717AD45BDB87310FEE21CA830ADF85</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>adzuna-6002838860</Kennung>
+    <Titel>Junior HKLS-Projektleiter (m/w/d)</Titel>
+    <Art>Job</Art>
+    <Fachbereich>Technik</Fachbereich>
+    <Anbieter>PKE Gebäudetechnik GmbH</Anbieter>
+    <Ort>
+      <PLZ>4020</PLZ>
+      <Name>Linz</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.290256</Breitengrad>
+      <Laengengrad>14.293495</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-12-13</AktualisiertAm>
+    <MatchBasis>0</MatchBasis>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Quelle</Bezeichnung>
+        <Wert>Adzuna</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>https://www.adzuna.at/land/ad/6002838860?se=alBtVNf58RGibrMDDdm1XQ&amp;utm_medium=api&amp;utm_source=ae71887e&amp;v=370E48D55FBF3C919F0D7C463C36DE57639DA19A</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>adzuna-5989832289</Kennung>
+    <Titel>Junior Sales Manager Linz Vollzeit Teilzeit (m/w/d)</Titel>
+    <Art>Job</Art>
+    <Fachbereich>Wirtschaft</Fachbereich>
+    <Anbieter>IFAS Personalmanagement GmbH</Anbieter>
+    <Ort>
+      <PLZ>4020</PLZ>
+      <Name>Linz</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.290256</Breitengrad>
+      <Laengengrad>14.293495</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-12-04</AktualisiertAm>
+    <MatchBasis>0</MatchBasis>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Quelle</Bezeichnung>
+        <Wert>Adzuna</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>https://www.adzuna.at/land/ad/5989832289?se=alBtVNf58RGibrMDDdm1XQ&amp;utm_medium=api&amp;utm_source=ae71887e&amp;v=17A5FB03A7A398913F85C1CB23AA2F019E64F14E</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>adzuna-5987102811</Kennung>
+    <Titel>Junior Mechanical Design Engineer (m/f/d)</Titel>
+    <Art>Job</Art>
+    <Fachbereich>Technik</Fachbereich>
+    <Anbieter>CycloTech</Anbieter>
+    <Ort>
+      <PLZ>4020</PLZ>
+      <Name>Linz</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.290256</Breitengrad>
+      <Laengengrad>14.293495</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-12-03</AktualisiertAm>
+    <MatchBasis>0</MatchBasis>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Quelle</Bezeichnung>
+        <Wert>Adzuna</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>https://www.adzuna.at/details/5987102811?utm_medium=api&amp;utm_source=ae71887e</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>adzuna-5986461012</Kennung>
+    <Titel>Junior Automation Engineer für die Prozessindustrie (m/w/d)</Titel>
+    <Untertitel>Vollzeit</Untertitel>
+    <Art>Job</Art>
+    <Fachbereich>Technik</Fachbereich>
+    <Anbieter>Siemens Personaldienstleistungen</Anbieter>
+    <Ort>
+      <PLZ>4020</PLZ>
+      <Name>Linz</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.290256</Breitengrad>
+      <Laengengrad>14.293495</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-12-02</AktualisiertAm>
+    <MatchBasis>0</MatchBasis>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Gehalt (brutto/Jahr)</Bezeichnung>
+        <Wert>45.600 €</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Quelle</Bezeichnung>
+        <Wert>Adzuna</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>https://www.adzuna.at/details/5986461012?utm_medium=api&amp;utm_source=ae71887e</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>adzuna-5991181993</Kennung>
+    <Titel>SAP Spezialist (m/w/d) mit Schwerpunkt Logistik</Titel>
+    <Art>Job</Art>
+    <Fachbereich>Informatik</Fachbereich>
+    <Anbieter>MANPOWER</Anbieter>
+    <Ort>
+      <PLZ>4020</PLZ>
+      <Name>Linz</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.290256</Breitengrad>
+      <Laengengrad>14.293495</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-12-05</AktualisiertAm>
+    <MatchBasis>0</MatchBasis>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Quelle</Bezeichnung>
+        <Wert>Adzuna</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>https://www.adzuna.at/land/ad/5991181993?se=alBtVNf58RGibrMDDdm1XQ&amp;utm_medium=api&amp;utm_source=ae71887e&amp;v=651A6A5BB9F3C539D6A54DADE0830131ADCA7402</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>adzuna-5994829820</Kennung>
+    <Titel>Grafikdesigner Digitale Medien (m/w/d)</Titel>
+    <Art>Job</Art>
+    <Fachbereich>Medien &amp; Design</Fachbereich>
+    <Anbieter>XXXLdigital - Part of XXXL Group</Anbieter>
+    <Ort>
+      <PLZ>4600</PLZ>
+      <Name>Wels</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.166893</Breitengrad>
+      <Laengengrad>14.016819</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-12-08</AktualisiertAm>
+    <MatchBasis>0</MatchBasis>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Quelle</Bezeichnung>
+        <Wert>Adzuna</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>https://www.adzuna.at/land/ad/5994829820?se=fLWuVdf58RGPc_XzyBVRNw&amp;utm_medium=api&amp;utm_source=ae71887e&amp;v=1F7E6119C1E6B817E107DC7273990680778ECCE9</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>adzuna-5977502512</Kennung>
+    <Titel>Lehre Buch- und Medienwirtschaft (m/w/d) - Linz Lentia</Titel>
+    <Art>Lehre</Art>
+    <Fachbereich>Wirtschaft</Fachbereich>
+    <Anbieter>Thalia Buch- und Medien GmbH</Anbieter>
+    <Ort>
+      <PLZ>4020</PLZ>
+      <Name>Linz</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.290256</Breitengrad>
+      <Laengengrad>14.293495</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-11-24</AktualisiertAm>
+    <MatchBasis>0</MatchBasis>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Quelle</Bezeichnung>
+        <Wert>Adzuna</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>https://www.adzuna.at/details/5977502512?utm_medium=api&amp;utm_source=ae71887e</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>adzuna-5977502445</Kennung>
+    <Titel>Lehre Buch- und Medienwirtschaft (m/w/d) - Wels Ringstrasse</Titel>
+    <Art>Lehre</Art>
+    <Fachbereich>Wirtschaft</Fachbereich>
+    <Anbieter>Thalia Buch- und Medien GmbH</Anbieter>
+    <Ort>
+      <PLZ>4600</PLZ>
+      <Name>Wels</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.166893</Breitengrad>
+      <Laengengrad>14.016819</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-11-24</AktualisiertAm>
+    <MatchBasis>0</MatchBasis>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Quelle</Bezeichnung>
+        <Wert>Adzuna</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>https://www.adzuna.at/details/5977502445?utm_medium=api&amp;utm_source=ae71887e</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>adzuna-5977502417</Kennung>
+    <Titel>Lehre Buch- und Medienwirtschaft (m/w/d) - Pasching Plus City</Titel>
+    <Art>Lehre</Art>
+    <Fachbereich>Wirtschaft</Fachbereich>
+    <Anbieter>Thalia Buch- und Medien GmbH</Anbieter>
+    <Ort>
+      <PLZ>4061</PLZ>
+      <Name>Pasching</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.249009</Breitengrad>
+      <Laengengrad>14.213143</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-11-24</AktualisiertAm>
+    <MatchBasis>0</MatchBasis>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Quelle</Bezeichnung>
+        <Wert>Adzuna</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>https://www.adzuna.at/details/5977502417?utm_medium=api&amp;utm_source=ae71887e</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>adzuna-5992550307</Kennung>
+    <Titel>Digital Content Creator (m/w/d) – Trainings &amp; E-Learnings im PLM-Umfeld</Titel>
+    <Untertitel>Vollzeit</Untertitel>
+    <Art>Job</Art>
+    <Fachbereich>Medien &amp; Design</Fachbereich>
+    <Anbieter>Fronius</Anbieter>
+    <Ort>
+      <PLZ>4600</PLZ>
+      <Name>Thalheim bei Wels</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.139481</Breitengrad>
+      <Laengengrad>14.03498</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-12-06</AktualisiertAm>
+    <MatchBasis>0</MatchBasis>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Gehalt (brutto/Jahr)</Bezeichnung>
+        <Wert>41.388 €</Wert>
+      </Fakt>
+      <Fakt>
+        <Bezeichnung>Quelle</Bezeichnung>
+        <Wert>Adzuna</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>https://www.adzuna.at/details/5992550307?utm_medium=api&amp;utm_source=ae71887e</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>adzuna-6002816098</Kennung>
+    <Titel>Elektrotechniker_in</Titel>
+    <Art>Job</Art>
+    <Fachbereich>Technik</Fachbereich>
+    <Anbieter>APS Group</Anbieter>
+    <Ort>
+      <PLZ>4020</PLZ>
+      <Name>Linz</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.290256</Breitengrad>
+      <Laengengrad>14.293495</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-12-13</AktualisiertAm>
+    <MatchBasis>0</MatchBasis>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Quelle</Bezeichnung>
+        <Wert>Adzuna</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>https://www.adzuna.at/land/ad/6002816098?se=qAjtVtf58RGdMLHS8Wu_gw&amp;utm_medium=api&amp;utm_source=ae71887e&amp;v=DF97954E6558DFF8502959B69659EB90765023D8</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>adzuna-5997921751</Kennung>
+    <Titel>Elektrotechniker*in für Umspannwerke</Titel>
+    <Art>Job</Art>
+    <Fachbereich>Technik</Fachbereich>
+    <Anbieter>LINZ AG</Anbieter>
+    <Ort>
+      <PLZ>4020</PLZ>
+      <Name>Linz</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.290256</Breitengrad>
+      <Laengengrad>14.293495</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-12-10</AktualisiertAm>
+    <MatchBasis>0</MatchBasis>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Quelle</Bezeichnung>
+        <Wert>Adzuna</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>https://www.adzuna.at/land/ad/5997921751?se=qAjtVtf58RGdMLHS8Wu_gw&amp;utm_medium=api&amp;utm_source=ae71887e&amp;v=AE44ECDC0C7DC74F1DE11FD4E8651A74F141408B</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>adzuna-5992650172</Kennung>
+    <Titel>Elektrotechniker:in, Instandhalter:in</Titel>
+    <Art>Job</Art>
+    <Fachbereich>Technik</Fachbereich>
+    <Anbieter>JOBS Experts Industrieservice GmbH</Anbieter>
+    <Ort>
+      <PLZ>4840</PLZ>
+      <Name>Vöcklabruck</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.012512</Breitengrad>
+      <Laengengrad>13.649566</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-12-06</AktualisiertAm>
+    <MatchBasis>0</MatchBasis>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Quelle</Bezeichnung>
+        <Wert>Adzuna</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>https://www.adzuna.at/land/ad/5992650172?se=qAjtVtf58RGdMLHS8Wu_gw&amp;utm_medium=api&amp;utm_source=ae71887e&amp;v=2CFAA0C6A25D3A28D8C6301217B7A2EDF27FA9DC</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>adzuna-6007103501</Kennung>
+    <Titel>Allrounder*in Elektrotechnik/HKLS</Titel>
+    <Untertitel>befristet</Untertitel>
+    <Art>Job</Art>
+    <Fachbereich>Technik</Fachbereich>
+    <Anbieter>Johannes Kepler Universität Linz</Anbieter>
+    <Ort>
+      <PLZ>4020</PLZ>
+      <Name>Linz</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.290256</Breitengrad>
+      <Laengengrad>14.293495</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-12-16</AktualisiertAm>
+    <MatchBasis>0</MatchBasis>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Quelle</Bezeichnung>
+        <Wert>Adzuna</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>https://www.adzuna.at/land/ad/6007103501?se=qAjtVtf58RGdMLHS8Wu_gw&amp;utm_medium=api&amp;utm_source=ae71887e&amp;v=2D89EB7221582DEBE2EFE249262E95C2B6ACA8EE</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>adzuna-6007103760</Kennung>
+    <Titel>Elektrotechniker*in - Stationsbau (Trafostationen)</Titel>
+    <Art>Job</Art>
+    <Fachbereich>Technik</Fachbereich>
+    <Anbieter>LINZ AG</Anbieter>
+    <Ort>
+      <PLZ>4020</PLZ>
+      <Name>Linz</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.290256</Breitengrad>
+      <Laengengrad>14.293495</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-12-16</AktualisiertAm>
+    <MatchBasis>0</MatchBasis>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Quelle</Bezeichnung>
+        <Wert>Adzuna</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>https://www.adzuna.at/land/ad/6007103760?se=qAjtVtf58RGdMLHS8Wu_gw&amp;utm_medium=api&amp;utm_source=ae71887e&amp;v=4E19A047117FAC6D2F55DD288F3A569685DDEE6C</Bewerbung>
+  </Angebot>
+  <Angebot>
+    <Kennung>adzuna-5989853076</Kennung>
+    <Titel>Elektrotechniker (m/w/d)</Titel>
+    <Art>Job</Art>
+    <Fachbereich>Technik</Fachbereich>
+    <Anbieter>TRANSFER Personalmanagement</Anbieter>
+    <Ort>
+      <PLZ>4642</PLZ>
+      <Name>Sattledt</Name>
+      <Bundesland>Oberösterreich</Bundesland>
+      <Breitengrad>48.071001</Breitengrad>
+      <Laengengrad>14.061018</Laengengrad>
+    </Ort>
+    <AktualisiertAm>2026-12-04</AktualisiertAm>
+    <MatchBasis>0</MatchBasis>
+    <Fakten>
+      <Fakt>
+        <Bezeichnung>Quelle</Bezeichnung>
+        <Wert>Adzuna</Wert>
+      </Fakt>
+    </Fakten>
+    <Bewerbung>https://www.adzuna.at/land/ad/5989853076?se=qAjtVtf58RGdMLHS8Wu_gw&amp;utm_medium=api&amp;utm_source=ae71887e&amp;v=5F23425D627E22F6768C1C97C2299B9783C78E8D</Bewerbung>
+  </Angebot>
+</Angebote>

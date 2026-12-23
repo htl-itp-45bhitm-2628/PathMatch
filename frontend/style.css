@@ -1016,10 +1016,15 @@ textarea.input { min-height: 160px; resize: vertical; line-height: 1.55; }
 @keyframes heart { 50% { transform: scale(1.3); } }
 
 /* Auswahl: andere Vorschläge treten zurück */
-.path.has-selection .stop:not(.is-selected) .stop-card,
-.path.has-selection .stop:not(.is-selected) .pnode { opacity: .42; }
-.path.has-selection .stop:not(.is-selected):hover .stop-card,
-.path.has-selection .stop:not(.is-selected):hover .pnode { opacity: 1; }
+.path.has-selection .stop:not(.is-selected) .stop-card { opacity: .42; }
+.path.has-selection .stop:not(.is-selected):hover .stop-card { opacity: 1; }
+/* Die Kreise bleiben selbst deckend (weißer Hintergrund), nur Ring und Zahl werden blasser.
+   Sonst scheint die Linie des Pfads durch den Kreis. */
+.pnode .ring svg, .pnode .ring-value { transition: opacity .35s; }
+.path.has-selection .stop:not(.is-selected) .pnode .ring svg,
+.path.has-selection .stop:not(.is-selected) .pnode .ring-value { opacity: .42; }
+.path.has-selection .stop:not(.is-selected):hover .pnode .ring svg,
+.path.has-selection .stop:not(.is-selected):hover .pnode .ring-value { opacity: 1; }
 
 /* Pfad: Animationszustände */
 .path.is-animating .stop:not(.is-in) .stop-card { opacity: 0; transform: translateX(-16px); }

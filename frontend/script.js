@@ -51,6 +51,11 @@
   var FIELDS = ['Informatik', 'Medien & Design', 'Technik', 'Wirtschaft'];
   var TYPES = ['Studium', 'Lehre', 'Praktikum', 'Job'];
   var TYPE_ICON = { Studium: 'i-cap', Lehre: 'i-tool', Praktikum: 'i-clock', Job: 'i-briefcase' };
+  // Jede Art hat ihre eigene Farbe (CSS-Klassen type-studium, type-lehre, ...). Unbekannte Arten bleiben im Standardblau.
+  var TYPE_CLASS = { Studium: 'type-studium', Lehre: 'type-lehre', Praktikum: 'type-praktikum', Job: 'type-job' };
+  function typeTag(o) {
+    return '<span class="tag ' + (TYPE_CLASS[o.type] || '') + '">' + icon(TYPE_ICON[o.type]) + esc(o.type) + '</span>';
+  }
   var DISTANCES = [['all', 'Ganz Österreich'], ['10', '10 km'], ['35', '35 km'], ['100', '100 km']];
 
   /* ---------- Angebote (Studium, Lehre, Praktikum, Job) ----------
@@ -1292,7 +1297,7 @@
     var baseType = applyFilters(all, 'type');
     $('#type-opts').innerHTML = ['Alle'].concat(TYPES).map(function (t) {
       var n = t === 'Alle' ? baseType.length : count(baseType, function (o) { return o.type === t; });
-      return '<button type="button" class="rail-opt" aria-pressed="' + (f.type === t) + '" data-type="' + t + '">' + t + ' <span class="count">' + n + '</span></button>';
+      return '<button type="button" class="rail-opt ' + (TYPE_CLASS[t] || '') + '" aria-pressed="' + (f.type === t) + '" data-type="' + t + '">' + t + ' <span class="count">' + n + '</span></button>';
     }).join('');
     var baseField = applyFilters(all, 'field');
     $('#field-opts').innerHTML = FIELDS.map(function (fl) {
@@ -1332,7 +1337,7 @@
     return '<li class="stop ' + side + (state.paneOpen.results && o.id === state.selectedId ? ' is-selected' : '') + '" data-id="' + o.id + '">' +
       '<div class="stop-card">' +
         '<button type="button" class="stop-open" data-open="' + o.id + '" aria-haspopup="dialog">' +
-          '<span class="tag">' + icon(TYPE_ICON[o.type]) + o.type + '</span>' +
+          typeTag(o) +
           '<span class="stop-title">' + esc(o.title) + '</span>' +
           '<span class="stop-sub">' + esc(o.provider) + '</span>' +
           '<span class="stop-place">' + icon('i-pin') + esc(o.city) + (o.km == null ? '' : ' · ' + kmText(o)) + '</span>' +
@@ -1578,7 +1583,7 @@
       o.gap.slice(0, 2).map(function (x) { return '<li class="gap">' + icon('i-info') + '<span>' + esc(x) + '</span></li>'; }).join('');
     var facts = o.facts.map(function (f) { return '<div class="d-fact"><span>' + esc(f[0]) + '</span><strong>' + esc(f[1]) + '</strong></div>'; }).join('');
     return '<div class="d-head">' +
-        '<div class="offer-meta"><span class="tag">' + icon(TYPE_ICON[o.type]) + o.type + '</span><span>' + esc(o.field) + '</span></div>' +
+        '<div class="offer-meta">' + typeTag(o) + '<span>' + esc(o.field) + '</span></div>' +
         '<h2 class="offer-title d-title" id="' + scope + '-title">' + esc(o.title) + '<span class="degree">' + esc(o.degree) + '</span></h2>' +
         '<p class="offer-provider">' + icon('i-pin') + '<span>' + esc(o.provider) + ', ' + esc(o.city) + (o.km == null ? '' : ' <span class="dist">· ' + o.km + '\u00a0km</span>') + '</span></p>' +
       '</div>' +
@@ -1877,7 +1882,7 @@
     $('#fav-grid').innerHTML = list.map(function (o) {
       return '<article class="fav-card" data-id="' + o.id + '">' +
         '<div class="fav-top">' + ring(o.match, { small: true }) +
-          '<span class="tag">' + icon(TYPE_ICON[o.type]) + o.type + '</span>' +
+          typeTag(o) +
           '<button type="button" class="icon-btn fav" aria-pressed="true" data-unfav="' + o.id + '" aria-label="' + esc(o.title) + ' aus Favoriten entfernen">' + icon('i-heart', 'i-heart-off') + icon('i-heart', 'i-fill i-heart-on') + '</button>' +
         '</div>' +
         '<h3 class="offer-title">' + esc(o.title) + '<span class="degree">' + esc(o.degree) + '</span></h3>' +

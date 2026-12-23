@@ -354,6 +354,12 @@ body.modal-open { overflow: hidden; }
   white-space: nowrap;
 }
 .tag .i { width: 14px; height: 14px; }
+/* Farben der Angebotsarten: Blau passt zur Seite, Grün, Violett und Orange sind abgetönt, damit sie nicht schreien */
+.type-studium   { --type-bg: #DCE9FF; --type-ink: #17479B; --type-accent: #478DFF; }
+.type-lehre     { --type-bg: #D3F0E6; --type-ink: #0A5C47; --type-accent: #2BB58A; }
+.type-praktikum { --type-bg: #E8E1FB; --type-ink: #4B2FA0; --type-accent: #8366E0; }
+.type-job       { --type-bg: #FFE3CC; --type-ink: #8A3F05; --type-accent: #F08A2E; }
+.tag[class*="type-"] { background: var(--type-bg); color: var(--type-ink); }
 .pill {
   display: inline-flex; align-items: center;
   padding: 4px 10px;
@@ -925,6 +931,8 @@ textarea.input { min-height: 160px; resize: vertical; line-height: 1.55; }
   transition: background-color .2s, border-color .2s, color .2s, transform .15s;
 }
 .rail-opt:hover { border-color: var(--sky); }
+/* Farbpunkt vor den Arten im Filter, passend zu den Labels der Angebote */
+.rail-opt[class*="type-"]::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--type-accent); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .85); flex: none; }
 .rail-opt:active { transform: scale(.96); }
 .rail-opt .count { font-size: 0.75rem; opacity: 0.75; font-variant-numeric: tabular-nums; }
 .rail-opt[aria-pressed="true"] { background: var(--sky); border-color: var(--sky); color: var(--navy); }

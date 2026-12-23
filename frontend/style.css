@@ -901,7 +901,7 @@ textarea.input { min-height: 160px; resize: vertical; line-height: 1.55; }
 .pane-body .d-head { padding-right: 0; }
 .pane-body .d-title { font-size: 1.375rem; }
 .pane-body .d-match { background: var(--white); }
-.pane-body .d-cat .select { background-color: var(--white); }
+.pane-body .d-cat .select { min-width: 150px; background-color: var(--white); }
 .pane-body .d-section { border-top-color: rgba(36, 75, 104, 0.12); }
 .d-head .offer-provider { flex-wrap: nowrap; align-items: flex-start; }
 .d-head .offer-provider .i { margin-top: 3px; }
@@ -992,13 +992,7 @@ textarea.input { min-height: 160px; resize: vertical; line-height: 1.55; }
 }
 .stop-card::after {
   content: ""; position: absolute; top: 50%; left: -19px; width: 18px; height: 2px;
-  background: var(--type-accent, var(--sky));
-}
-/* Farbstreifen am Kartenrand: zeigt auf einen Blick, ob es ein Studium, eine Lehre, ein Praktikum oder ein Job ist */
-.stop-card::before, .fav-card::before {
-  content: ""; position: absolute; left: 0; top: 16px; bottom: 16px; width: 5px;
-  border-radius: 0 4px 4px 0;
-  background: var(--type-accent, transparent);
+  background: var(--sky);
 }
 .stop-card:hover { border-color: var(--sky); box-shadow: var(--shadow-md); transform: translateY(-2px); }
 .stop:hover .ring-bar { stroke-width: 8; }
@@ -1035,9 +1029,6 @@ textarea.input { min-height: 160px; resize: vertical; line-height: 1.55; }
 /* Die Kreise bleiben selbst deckend (weißer Hintergrund), nur Ring und Zahl werden blasser.
    Sonst scheint die Linie des Pfads durch den Kreis. */
 .pnode .ring svg, .pnode .ring-value { transition: opacity .35s; }
-/* Auch die Linie des Pfads tritt zurück, sonst sticht sie neben den blassen Karten heraus */
-.path-line, .path-trail { transition: opacity .35s; }
-.path.has-selection .path-line, .path.has-selection .path-trail { opacity: .42; }
 .path.has-selection .stop:not(.is-selected) .pnode .ring svg,
 .path.has-selection .stop:not(.is-selected) .pnode .ring-value { opacity: .42; }
 .path.has-selection .stop:not(.is-selected):hover .pnode .ring svg,
@@ -1154,7 +1145,6 @@ textarea.input { min-height: 160px; resize: vertical; line-height: 1.55; }
 .drawer-body > :nth-child(n+6) { animation-delay: .25s; }
 .drawer-body.no-anim > * { animation: none; }
 .d-head { display: flex; flex-direction: column; gap: 10px; padding-right: 48px; }
-.d-head[class*="type-"] { padding-left: 16px; border-left: 5px solid var(--type-accent); border-radius: 3px; }
 .d-title { font-size: 1.625rem; }
 .d-match { display: flex; align-items: center; gap: 16px; padding: 14px 18px; border-radius: var(--r-card); background: var(--mist); }
 .d-match .ring { width: 64px; height: 64px; background: var(--white); border-radius: 50%; }
@@ -1175,12 +1165,10 @@ textarea.input { min-height: 160px; resize: vertical; line-height: 1.55; }
 .plabel .adzuna-credit { margin-top: 6px; align-self: flex-start; }
 .d-match strong { display: block; font-family: var(--font-display); font-size: 1.125rem; color: var(--navy); }
 .d-match span { font-size: 0.875rem; color: var(--muted); }
-/* Gemerkt-Button und Prioritäts-Auswahl stehen nebeneinander; erst auf sehr schmalen Bildschirmen rutscht die Auswahl darunter */
-.d-fav { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.d-fav { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .d-fav .btn[aria-pressed="true"] .i { color: var(--blue); }
-.d-cat { display: flex; flex-direction: column; align-items: stretch; gap: 4px; flex: 1 1 150px; min-width: 0; }
-.d-cat .label { font-size: 0.75rem; line-height: 1.2; }
-.d-cat .select { width: 100%; min-width: 0; }
+.d-cat { display: flex; align-items: center; gap: 10px; }
+.d-cat .select { width: auto; min-width: 190px; }
 .d-section { display: flex; flex-direction: column; gap: 10px; padding-top: 18px; border-top: 1px solid var(--line); }
 .d-section h3 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 1rem; color: var(--navy); }
 .d-note { margin: 0; display: flex; gap: 8px; font-size: 0.875rem; color: var(--navy); }

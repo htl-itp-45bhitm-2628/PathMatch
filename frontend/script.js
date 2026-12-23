@@ -1,7 +1,7 @@
 /* PathMatch – Click-Dummy
    Reines Vanilla-JS. Die Schul- und Hochschulliste kommt vom Backend (GET /api/schulen), ohne Backend aus den
    XML-Dateien in data/. Alle anderen Daten (Angebote, Matching) sind noch Beispieldaten.
-   Favoriten und Kategorien werden nur im Browser (localStorage) gemerkt. */
+   Favoriten und Prioritäten werden nur im Browser (localStorage) gemerkt. */
 (function () {
   'use strict';
 
@@ -493,7 +493,20 @@
     return ['Pflichtschulabschluss', 'Lehrabschluss'];
   }
 
+  // Prioritäten (früher "Kategorien"). Gespeichert wird weiter unter pathmatch.cats, damit bestehende Favoriten bleiben.
   var DEFAULT_CATS = ['Erste Wahl', 'Vielleicht', 'Später ansehen'];
+  // Jede Priorität hat eine Farbe: die drei Standard-Prioritäten fest, eigene der Reihe nach aus der Palette.
+  var PRIO_COLORS = { 'Erste Wahl': '#E0405A', 'Vielleicht': '#E9A400', 'Später ansehen': '#7D93A8' };
+  var PRIO_PALETTE = ['#17A2B8', '#C2409F', '#6F8F1F', '#8C5A3C', '#3F51B5', '#D9622B'];
+  var PRIO_NONE = '#B8C2CC';
+  function prioColor(name) {
+    if (!name) return PRIO_NONE;
+    if (PRIO_COLORS[name]) return PRIO_COLORS[name];
+    var custom = state.cats.filter(function (c) { return !PRIO_COLORS[c]; });
+    var i = custom.indexOf(name);
+    return PRIO_PALETTE[(i < 0 ? 0 : i) % PRIO_PALETTE.length];
+  }
+  function prioDot(name) { return '<span class="prio-dot' + (name ? '' : ' prio-dot--none') + '" style="--prio:' + prioColor(name) + '" aria-hidden="true"></span>'; }
   var DEFAULT_FAVS = { 'fhooe-se': 'Erste Wahl', 'jku-ai': 'Erste Wahl', 'nordlicht': 'Vielleicht', 'donaupixel': 'Später ansehen' };
   var GOAL_TEXT = { study: 'Studieren', work: 'Arbeiten', open: 'Ich weiß es noch nicht' };
 
@@ -1504,14 +1517,14 @@
       state.favs[oid] = cat;
       saveFavs();
       closePop();
-      toast(cat ? 'In „' + cat + '“ gespeichert.' : 'Ohne Kategorie gespeichert.');
+      toast(cat ? 'Priorität „' + cat + '“ gespeichert.' : 'Ohne Priorität gespeichert.');
       return;
     }
     var open = e.target.closest('[data-open]');
     if (open) showDetails('results', open.dataset.open);
   });
 
-  /* Favorit setzen + Kategorie-Auswahl */
+  /* Favorit setzen + Prioritäts-Auswahl */
   var pop = null;
   function closePop() {
     if (pop) { var li = pop.closest('.stop'); if (li) li.classList.remove('has-pop'); pop.remove(); pop = null; }
@@ -1523,12 +1536,12 @@
     pop.className = 'cat-pop';
     pop.dataset.for = id;
     pop.setAttribute('role', 'dialog');
-    pop.setAttribute('aria-label', 'Kategorie wählen');
+    pop.setAttribute('aria-label', 'Priorität wählen');
     pop.innerHTML = '<p class="cat-pop-title">' + icon('i-heart', 'i-fill') + 'Zu Favoriten hinzugefügt</p>' +
-      '<p class="cat-pop-sub">In welche Kategorie soll das Angebot?</p>' +
+      '<p class="cat-pop-sub">Welche Priorität soll das Angebot haben?</p>' +
       '<div class="cat-opts">' + state.cats.map(function (c) {
-        return '<button type="button" class="cat-opt" data-cat-opt="' + esc(c) + '">' + esc(c) + '</button>';
-      }).join('') + '<button type="button" class="cat-opt" data-cat-opt="">Ohne Kategorie</button></div>';
+        return '<button type="button" class="cat-opt" data-cat-opt="' + esc(c) + '">' + prioDot(c) + esc(c) + '</button>';
+      }).join('') + '<button type="button" class="cat-opt" data-cat-opt="">' + prioDot(null) + 'Ohne Priorität</button></div>';
     card.appendChild(pop);
     card.closest('.stop').classList.add('has-pop');
     var first = pop.querySelector('.cat-opt');
@@ -1565,7 +1578,7 @@
 
   /* ---------- Details: einklappbare rechte Spalte (Ergebnisse, Favoriten) oder Panel ---------- */
   function catOptions(selected) {
-    return '<option value="">Ohne Kategorie</option>' + state.cats.map(function (c) {
+    return '<option value="">Ohne Priorität</option>' + state.cats.map(function (c) {
       return '<option' + (selected === c ? ' selected' : '') + '>' + esc(c) + '</option>';
     }).join('');
   }
@@ -1591,7 +1604,7 @@
       '<div class="d-fav">' +
         '<button type="button" class="btn btn-sm ' + (fav ? 'btn-secondary' : 'btn-ghost') + '" data-dfav aria-pressed="' + fav + '">' +
           icon('i-heart', fav ? 'i-fill' : '') + (fav ? 'Gemerkt' : 'Merken') + '</button>' +
-        (fav ? '<div class="d-cat"><label class="label" for="' + scope + '-cat">Kategorie</label><select class="input select select--sm" id="' + scope + '-cat" data-dcat>' + catOptions(state.favs[o.id]) + '</select></div>' : '') +
+        (fav ? '<div class="d-cat prio-field" style="--prio:' + prioColor(state.favs[o.id]) + '"><label class="label" for="' + scope + '-cat">Priorität</label><select class="input select select--sm" id="' + scope + '-cat" data-dcat>' + catOptions(state.favs[o.id]) + '</select></div>' : '') +
       '</div>' +
       // Echte Inserate (Adzuna) haben keine Gründe und Anforderungen: leere Abschnitte gar nicht zeigen
       (why ? '<section class="d-section"><h3>Passt, weil</h3><div class="mini-chips">' + why + '</div></section>' : '') +
@@ -1698,7 +1711,7 @@
       if (!id) return;
       if (e.target.closest('[data-dfav]')) {
         if (isFav(id)) { delete state.favs[id]; toast('„' + OFFER_BY_ID[id].title + '“ aus Favoriten entfernt.'); }
-        else { state.favs[id] = null; toast('Gemerkt. Wähle eine Kategorie, wenn du möchtest.'); }
+        else { state.favs[id] = null; toast('Gemerkt. Wähle eine Priorität, wenn du möchtest.'); }
         saveFavs();
         syncHearts(id);
         if (state.screen === 'favorites') renderFavs();
@@ -1713,7 +1726,7 @@
       var id = body.dataset.id;
       state.favs[id] = e.target.value || null;
       saveFavs();
-      toast(e.target.value ? 'In „' + e.target.value + '“ gespeichert.' : 'Ohne Kategorie gespeichert.');
+      toast(e.target.value ? 'Priorität „' + e.target.value + '“ gespeichert.' : 'Ohne Priorität gespeichert.');
       if (state.screen === 'favorites') renderFavs();
       refreshDetails(id, body);
     });
@@ -1859,17 +1872,17 @@
     var ids = Object.keys(state.favs).filter(function (id) { return byId[id]; });
     var hasLoose = ids.some(function (id) { return !state.favs[id]; });
     var tabs = ['Alle'].concat(state.cats);
-    if (hasLoose) tabs.push('Ohne Kategorie');
+    if (hasLoose) tabs.push('Ohne Priorität');
     if (tabs.indexOf(state.favTab) === -1) state.favTab = 'Alle';
 
     var inTab = function (id, t) {
       if (t === 'Alle') return true;
-      if (t === 'Ohne Kategorie') return !state.favs[id];
+      if (t === 'Ohne Priorität') return !state.favs[id];
       return state.favs[id] === t;
     };
     $('#cat-tabs').innerHTML = tabs.map(function (t) {
       var n = ids.filter(function (id) { return inTab(id, t); }).length;
-      return '<button type="button" class="tab" aria-pressed="' + (state.favTab === t) + '" data-cat="' + esc(t) + '">' + esc(t) + ' <span class="count">' + n + '</span></button>';
+      return '<button type="button" class="tab" aria-pressed="' + (state.favTab === t) + '" data-cat="' + esc(t) + '">' + (t === 'Alle' ? '' : prioDot(t === 'Ohne Priorität' ? null : t)) + esc(t) + ' <span class="count">' + n + '</span></button>';
     }).join('');
 
     var list = ids.filter(function (id) { return inTab(id, state.favTab); })
@@ -1888,7 +1901,7 @@
         '<h3 class="offer-title">' + esc(o.title) + '<span class="degree">' + esc(o.degree) + '</span></h3>' +
         '<p class="offer-provider">' + icon('i-pin') + '<span>' + esc(o.provider) + ', ' + esc(o.city) + '</span></p>' +
         '<div class="fav-foot">' +
-          '<div class="field"><label class="label" for="cat-' + o.id + '">Kategorie</label>' +
+          '<div class="field prio-field" style="--prio:' + prioColor(state.favs[o.id]) + '"><label class="label" for="cat-' + o.id + '">Priorität</label>' +
           '<select class="input select select--sm" id="cat-' + o.id + '" data-assign="' + o.id + '">' + catOptions(state.favs[o.id]) + '</select></div>' +
           '<button type="button" class="btn btn-link" data-show="' + o.id + '">Details ansehen</button>' +
         '</div>' +
@@ -1903,7 +1916,7 @@
         $('#fav-empty-text').textContent = 'Markiere Vorschläge auf der Ergebnisseite mit dem Herz. Sie erscheinen dann hier.';
       } else {
         $('#fav-empty-title').textContent = 'In „' + state.favTab + '“ ist noch nichts';
-        $('#fav-empty-text').textContent = 'Ordne Favoriten über das Feld „Kategorie“ auf der Karte zu.';
+        $('#fav-empty-text').textContent = 'Setze Favoriten über das Feld „Priorität“ auf der Karte.';
       }
     }
     renderPane('favorites', prevSel !== state.favSelectedId);
@@ -1921,7 +1934,7 @@
     state.favs[sel.dataset.assign] = sel.value || null;
     saveFavs();
     renderFavs();
-    toast(sel.value ? 'In „' + sel.value + '“ verschoben.' : 'Kategorie entfernt.');
+    toast(sel.value ? 'Priorität „' + sel.value + '“ gesetzt.' : 'Priorität entfernt.');
   });
   $('#fav-grid').addEventListener('click', function (e) {
     var un = e.target.closest('[data-unfav]');
@@ -1949,7 +1962,7 @@
     renderFavs(); updateBadge(true);
   });
 
-  /* Neue Kategorie */
+  /* Neue Priorität */
   $('#new-cat').addEventListener('click', function () {
     $('#c-name').value = '';
     setError($('#c-name'), '');
@@ -1959,8 +1972,8 @@
     e.preventDefault();
     var input = $('#c-name');
     var name = input.value.trim().replace(/\s+/g, ' ');
-    var exists = state.cats.concat(['Alle', 'Ohne Kategorie']).some(function (c) { return c.toLowerCase() === name.toLowerCase(); });
-    var msg = !name ? 'Bitte gib einen Namen ein.' : exists ? 'Diese Kategorie gibt es schon.' : '';
+    var exists = state.cats.concat(['Alle', 'Ohne Priorität']).some(function (c) { return c.toLowerCase() === name.toLowerCase(); });
+    var msg = !name ? 'Bitte gib einen Namen ein.' : exists ? 'Diese Priorität gibt es schon.' : '';
     setError(input, msg);
     if (msg) { input.focus(); return; }
     state.cats.push(name);
@@ -1968,7 +1981,7 @@
     saveFavs();
     closeModal($('#modal-category'));
     renderFavs();
-    toast('Kategorie „' + name + '“ erstellt.');
+    toast('Priorität „' + name + '“ erstellt.');
   });
   $('#c-name').addEventListener('input', function (e) { if (e.target.getAttribute('aria-invalid')) setError(e.target, ''); });
 

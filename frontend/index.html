@@ -238,7 +238,7 @@
             <div class="how-text">
               <p class="how-kicker">Schritt 3</p>
               <h3 class="how-title">Passende <em>Ergebnisse</em></h3>
-              <p>Sieh dir deine Vorschläge an, merk dir die besten als Favoriten und ordne sie in Kategorien.</p>
+              <p>Sieh dir deine Vorschläge an, merk dir die besten als Favoriten und gib ihnen eine Priorität.</p>
             </div>
           </article>
         </div>
@@ -675,11 +675,11 @@
           <div class="page-title">
             <p class="eyebrow">Favoriten</p>
             <h1 class="h1" tabindex="-1">Deine <em>Favoriten</em>.</h1>
-            <p class="sub">Ordne gespeicherte Angebote in Kategorien. Klick auf eine Karte, um die Details zu sehen.</p>
+            <p class="sub">Gib gespeicherten Angeboten eine Priorität. Klick auf eine Karte, um die Details zu sehen.</p>
           </div>
           <div class="cat-bar">
-            <div class="tabs" id="cat-tabs" role="group" aria-label="Kategorien"></div>
-            <button type="button" class="btn btn-ghost btn-sm" id="new-cat"><svg class="i"><use href="#i-plus"/></svg>Neue Kategorie</button>
+            <div class="tabs" id="cat-tabs" role="group" aria-label="Prioritäten"></div>
+            <button type="button" class="btn btn-ghost btn-sm" id="new-cat"><svg class="i"><use href="#i-plus"/></svg>Neue Priorität</button>
           </div>
           <div class="fav-grid" id="fav-grid"></div>
           <div class="empty" id="fav-empty" hidden>
@@ -956,9 +956,9 @@
   <div class="modal-card">
     <button type="button" class="icon-btn icon-btn--plain modal-close" data-close aria-label="Schließen"><svg class="i"><use href="#i-x"/></svg></button>
     <form class="modal-form" id="form-category" novalidate>
-      <h2 class="h2" id="cat-title">Neue <em>Kategorie</em>.</h2>
+      <h2 class="h2" id="cat-title">Neue <em>Priorität</em>.</h2>
       <div class="field">
-        <label class="label" for="c-name">Name der Kategorie</label>
+        <label class="label" for="c-name">Name der Priorität</label>
         <input class="input" id="c-name" type="text" maxlength="24" placeholder="z. B. Bewerbung bis Jänner" autocomplete="off">
         <p class="error" id="c-name-err" hidden></p>
       </div>

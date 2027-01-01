@@ -1347,7 +1347,7 @@
 
   function stopHTML(o, i, animate) {
     var side = i % 2 === 0 ? 'stop--left' : 'stop--right';
-    return '<li class="stop ' + side + (state.paneOpen.results && o.id === state.selectedId ? ' is-selected' : '') + '" data-id="' + o.id + '">' +
+    return '<li class="stop ' + side + ' ' + (TYPE_CLASS[o.type] || '') + (state.paneOpen.results && o.id === state.selectedId ? ' is-selected' : '') + '" data-id="' + o.id + '">' +
       '<div class="stop-card">' +
         '<button type="button" class="stop-open" data-open="' + o.id + '" aria-haspopup="dialog">' +
           typeTag(o) +
@@ -1595,7 +1595,7 @@
     var reqs = o.ok.slice(0, 2).map(function (x) { return '<li class="ok">' + icon('i-check') + '<span>' + esc(x) + '</span></li>'; }).join('') +
       o.gap.slice(0, 2).map(function (x) { return '<li class="gap">' + icon('i-info') + '<span>' + esc(x) + '</span></li>'; }).join('');
     var facts = o.facts.map(function (f) { return '<div class="d-fact"><span>' + esc(f[0]) + '</span><strong>' + esc(f[1]) + '</strong></div>'; }).join('');
-    return '<div class="d-head">' +
+    return '<div class="d-head ' + (TYPE_CLASS[o.type] || '') + '">' +
         '<div class="offer-meta">' + typeTag(o) + '<span>' + esc(o.field) + '</span></div>' +
         '<h2 class="offer-title d-title" id="' + scope + '-title">' + esc(o.title) + '<span class="degree">' + esc(o.degree) + '</span></h2>' +
         '<p class="offer-provider">' + icon('i-pin') + '<span>' + esc(o.provider) + ', ' + esc(o.city) + (o.km == null ? '' : ' <span class="dist">· ' + o.km + '\u00a0km</span>') + '</span></p>' +
@@ -1893,7 +1893,7 @@
     if (state.favVisibleIds.indexOf(state.favSelectedId) === -1) state.favSelectedId = state.paneOpen.favorites && list.length ? list[0].id : null;
 
     $('#fav-grid').innerHTML = list.map(function (o) {
-      return '<article class="fav-card" data-id="' + o.id + '">' +
+      return '<article class="fav-card ' + (TYPE_CLASS[o.type] || '') + '" data-id="' + o.id + '">' +
         '<div class="fav-top">' + ring(o.match, { small: true }) +
           typeTag(o) +
           '<button type="button" class="icon-btn fav" aria-pressed="true" data-unfav="' + o.id + '" aria-label="' + esc(o.title) + ' aus Favoriten entfernen">' + icon('i-heart', 'i-heart-off') + icon('i-heart', 'i-fill i-heart-on') + '</button>' +

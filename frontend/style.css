@@ -992,7 +992,13 @@ textarea.input { min-height: 160px; resize: vertical; line-height: 1.55; }
 }
 .stop-card::after {
   content: ""; position: absolute; top: 50%; left: -19px; width: 18px; height: 2px;
-  background: var(--sky);
+  background: var(--type-accent, var(--sky));
+}
+/* Farbstreifen am Kartenrand: zeigt auf einen Blick, ob es ein Studium, eine Lehre, ein Praktikum oder ein Job ist */
+.stop-card::before, .fav-card::before {
+  content: ""; position: absolute; left: 0; top: 16px; bottom: 16px; width: 5px;
+  border-radius: 0 4px 4px 0;
+  background: var(--type-accent, transparent);
 }
 .stop-card:hover { border-color: var(--sky); box-shadow: var(--shadow-md); transform: translateY(-2px); }
 .stop:hover .ring-bar { stroke-width: 8; }
@@ -1145,6 +1151,7 @@ textarea.input { min-height: 160px; resize: vertical; line-height: 1.55; }
 .drawer-body > :nth-child(n+6) { animation-delay: .25s; }
 .drawer-body.no-anim > * { animation: none; }
 .d-head { display: flex; flex-direction: column; gap: 10px; padding-right: 48px; }
+.d-head[class*="type-"] { padding-left: 16px; border-left: 5px solid var(--type-accent); border-radius: 3px; }
 .d-title { font-size: 1.625rem; }
 .d-match { display: flex; align-items: center; gap: 16px; padding: 14px 18px; border-radius: var(--r-card); background: var(--mist); }
 .d-match .ring { width: 64px; height: 64px; background: var(--white); border-radius: 50%; }
